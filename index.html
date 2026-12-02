@@ -7,45 +7,60 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top">
-  <h1 id="title">Tamil Calendar</h1>
+<header>
+  <div>
+    <h1 id="title">Tamil Calendar</h1>
+    <p id="subtitle">Malaysia & Singapore • Drik Panchang</p>
+  </div>
   <button id="langBtn">EN | தமிழ்</button>
+</header>
+
+<div class="controls">
+  <div>
+    <label id="selectLabel">Select State</label>
+    <select id="stateSelect"></select>
+  </div>
+  <div>
+    <label id="dateLabel">Date</label>
+    <input type="date" id="dateInput" value="2026-12-03" min="2026-12-01" max="2026-12-31">
+  </div>
 </div>
+
+<div class="hero">
+  <p id="dateText"></p>
+  <h2 id="v_tithi_big"></h2>
+  <p id="v_nakshatra_big"></p>
+  <p id="v_masa"></p>
+</div>
+
+<div class="grid">
+  <div class="card"><span id="l_sunrise">Sunrise</span><b id="v_sunrise"></b></div>
+  <div class="card"><span id="l_sunset">Sunset</span><b id="v_sunset"></b></div>
+  <div class="card"><span id="l_moonrise">Moonrise</span><b id="v_moonrise"></b></div>
+  <div class="card"><span id="l_moonset">Moonset</span><b id="v_moonset"></b></div>
+</div>
+
+<div class="section"><h3 id="h_kalam">Kalam Times</h3></div>
+<div class="grid">
+  <div class="card red"><span id="l_rahu">Rahu Kalam</span><b id="v_rahu"></b></div>
+  <div class="card"><span id="l_yamagandam">Yamagandam</span><b id="v_yamagandam"></b></div>
+  <div class="card"><span id="l_gulika">Gulika Kalam</span><b id="v_gulika"></b></div>
+  <div class="card green"><span id="l_abhijit">Abhijit</span><b id="v_abhijit"></b></div>
+  <div class="card"><span id="l_brahma">Brahma Muhurta</span><b id="v_brahma"></b></div>
+  <div class="card"><span id="l_durmuhurta">Durmuhurta</span><b id="v_durmuhurta"></b></div>
+</div>
+
+<div class="section"><h3 id="h_details">Panchang Details</h3></div>
 <div class="box">
-  <label id="selectLabel">Select State</label>
-  <select id="stateSelect">
-    <option value="perlis">Perlis</option>
-    <option value="kedah">Kedah</option>
-    <option value="penang">Penang</option>
-    <option value="perak">Perak</option>
-    <option value="selangor">Selangor</option>
-    <option value="kl" selected>Kuala Lumpur</option>
-    <option value="putrajaya">Putrajaya</option>
-    <option value="negeri">Negeri Sembilan</option>
-    <option value="melaka">Melaka</option>
-    <option value="johor">Johor</option>
-    <option value="pahang">Pahang</option>
-    <option value="terengganu">Terengganu</option>
-    <option value="kelantan">Kelantan</option>
-    <option value="labuan">Labuan</option>
-    <option value="sabah">Sabah</option>
-    <option value="sarawak">Sarawak</option>
-    <option value="singapore">Singapore</option>
-  </select>
-  <input type="date" id="dateInput" value="2026-12-03">
-</div>
-<div class="box" id="result">
-  <h2 id="dateText"></h2>
   <p><b id="l_tithi">Tithi</b>: <span id="v_tithi"></span></p>
   <p><b id="l_nakshatra">Nakshatra</b>: <span id="v_nakshatra"></span></p>
   <p><b id="l_yoga">Yoga</b>: <span id="v_yoga"></span></p>
   <p><b id="l_karana">Karana</b>: <span id="v_karana"></span></p>
-  <p><b id="l_sunrise">Sunrise</b>: <span id="v_sunrise"></span></p>
-  <p><b id="l_sunset">Sunset</b>: <span id="v_sunset"></span></p>
-  <p><b id="l_rahu">Rahu Kalam</b>: <span id="v_rahu"></span></p>
-  <p><b id="l_yamagandam">Yamagandam</b>: <span id="v_yamagandam"></span></p>
-  <p><b id="l_gulika">Gulika Kalam</b>: <span id="v_gulika"></span></p>
+  <p><b id="l_paksha">Paksha</b>: <span id="v_paksha"></span></p>
+  <p><b id="l_samvatsara">Samvatsara</b>: <span id="v_samvatsara"></span></p>
+  <p><b id="l_ayana">Ayana</b>: <span id="v_ayana"></span> • <span id="v_ritu"></span></p>
 </div>
+<p class="note" id="note">Dec 2026 only for test. Full year coming next.</p>
 <script src="app.js"></script>
 </body>
 </html>
