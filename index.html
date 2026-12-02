@@ -1,1 +1,51 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamil Calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <h1 id="title">Tamil Calendar</h1>
+  <button id="langBtn">EN | தமிழ்</button>
+</div>
+<div class="box">
+  <label id="selectLabel">Select State</label>
+  <select id="stateSelect">
+    <option value="perlis">Perlis</option>
+    <option value="kedah">Kedah</option>
+    <option value="penang">Penang</option>
+    <option value="perak">Perak</option>
+    <option value="selangor">Selangor</option>
+    <option value="kl" selected>Kuala Lumpur</option>
+    <option value="putrajaya">Putrajaya</option>
+    <option value="negeri">Negeri Sembilan</option>
+    <option value="melaka">Melaka</option>
+    <option value="johor">Johor</option>
+    <option value="pahang">Pahang</option>
+    <option value="terengganu">Terengganu</option>
+    <option value="kelantan">Kelantan</option>
+    <option value="labuan">Labuan</option>
+    <option value="sabah">Sabah</option>
+    <option value="sarawak">Sarawak</option>
+    <option value="singapore">Singapore</option>
+  </select>
+  <input type="date" id="dateInput" value="2026-12-03">
+</div>
+<div class="box" id="result">
+  <h2 id="dateText"></h2>
+  <p><b id="l_tithi">Tithi</b>: <span id="v_tithi"></span></p>
+  <p><b id="l_nakshatra">Nakshatra</b>: <span id="v_nakshatra"></span></p>
+  <p><b id="l_yoga">Yoga</b>: <span id="v_yoga"></span></p>
+  <p><b id="l_karana">Karana</b>: <span id="v_karana"></span></p>
+  <p><b id="l_sunrise">Sunrise</b>: <span id="v_sunrise"></span></p>
+  <p><b id="l_sunset">Sunset</b>: <span id="v_sunset"></span></p>
+  <p><b id="l_rahu">Rahu Kalam</b>: <span id="v_rahu"></span></p>
+  <p><b id="l_yamagandam">Yamagandam</b>: <span id="v_yamagandam"></span></p>
+  <p><b id="l_gulika">Gulika Kalam</b>: <span id="v_gulika"></span></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
