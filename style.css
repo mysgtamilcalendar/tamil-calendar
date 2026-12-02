@@ -1,5 +1,22 @@
-body { font-family: Arial, sans-serif; background: #fff8e7; margin: 0; padding: 16px; }
-.top { display: flex; justify-content: space-between; align-items: center; }
-#langBtn { padding: 10px 14px; font-size: 16px; background: #ff6b00; color: white; border: none; border-radius: 8px; }
-.box { background: white; border-radius: 12px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-select, input { width: 100%; padding: 10px; margin-top: 8px; font-size: 16px; }
+body{font-family:Arial,sans-serif;background:#fff8e7;margin:0;padding:14px;color:#2b1a00}
+header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#7a1f1f,#ff6b00);color:white;padding:16px;border-radius:14px}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+#langBtn{background:white;color:#7a1f1f;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:15px}
+.controls{display:flex;gap:12px;margin-top:14px}
+.controls>div{flex:1;background:white;padding:12px;border-radius:12px}
+.controls label{font-size:13px;font-weight:bold}
+.controls select,.controls input{width:100%;padding:10px;margin-top:6px;font-size:16px;border:1px solid #ddd;border-radius:8px}
+.hero{background:linear-gradient(135deg,#fff3c4,#ffd166);padding:18px;border-radius:14px;margin-top:14px;text-align:center;border:2px solid #ff9d00}
+.hero h2{margin:6px 0;font-size:28px;color:#7a1f1f}
+.hero p{margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{background:white;padding:12px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.card span{display:block;font-size:13px;color:#666}
+.card b{display:block;font-size:17px;margin-top:4px}
+.card.red{border-left:5px solid #d32f2f}
+.card.green{border-left:5px solid #2e7d32}
+.section{margin-top:16px}
+.box{background:white;padding:14px;border-radius:12px}
+.box p{margin:8px 0}
+.note{text-align:center;color:#888;font-size:12px}
