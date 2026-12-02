@@ -1,1 +1,5 @@
-
+body { font-family: Arial, sans-serif; background: #fff8e7; margin: 0; padding: 16px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+#langBtn { padding: 10px 14px; font-size: 16px; background: #ff6b00; color: white; border: none; border-radius: 8px; }
+.box { background: white; border-radius: 12px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+select, input { width: 100%; padding: 10px; margin-top: 8px; font-size: 16px; }
