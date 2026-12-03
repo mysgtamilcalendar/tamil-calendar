@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🪔 Lagna & Rashi Chart - South / North</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#fff7e6;color:#2b1a12;padding-bottom:30px}
+header{background:linear-gradient(135deg,#4c1d95,#db2777,#f59e0b);color:#fff;padding:16px 12px 18px;text-align:center;border-radius:0 0 24px 24px}
+header h1{font-size:22px}header p{font-size:13px;opacity:.95}
+.clock{font-size:34px;font-weight:900;margin:8px 0 2px}
+.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.controls select,.controls input,.controls button{padding:9px 10px;border-radius:999px;border:none;font-size:13px}
+.controls button{font-weight:800;cursor:pointer;background:#fff;color:#7a1f1f}.controls button.active{background:#facc15}
+.wrap{max-width:1000px;margin:0 auto;padding:12px}
+.switch{display:flex;background:#fff;border-radius:999px;padding:5px;max-width:520px;margin:14px auto;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.switch button{flex:1;padding:13px 8px;border:none;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;background:transparent;color:#7a1f1f}
+.switch button.active{background:#7a1f1f;color:#fff}
+.switch small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.info{background:#fff;border-radius:16px;padding:14px;margin-top:10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);border:1px solid #ffe4b5}
+.info b{color:#7a1f1f;font-size:16px}.info span{color:#7a5a3a;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.07);border:1px solid #ffe4b5}
+.card h2{font-size:18px;color:#7a1f1f;text-align:center;margin-bottom:4px}
+.card p{text-align:center;color:#7a5a3a;font-size:12px;margin-bottom:10px}
+.south{display:grid;grid-template-columns:repeat(4,1fr);max-width:360px;margin:10px auto;border:3px solid #d97706;background:#fff8ec;border-radius:8px;overflow:hidden}
+.south div{border:1px solid #e7c9a0;min-height:70px;padding:6px;font-size:11px;line-height:1.35}
+.south .center{background:#facc15;text-align:center;display:flex;align-items:center;justify-content:center;font-weight:900;color:#7a1f1f;font-size:12px;line-height:1.3}
+.north{width:100%;max-width:360px;margin:10px auto;display:block}
+.planetTable{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.planetTable th{background:#7a1f1f;color:#fff;padding:8px 6px;text-align:left;font-size:12px}
+.planetTable td{padding:8px 6px;border-bottom:1px solid #f0e2c0}
+.planetTable tr:nth-child(even){background:#fff8ec}
+.pill{display:inline-block;background:#ffe9a8;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:3px}
+.detail{background:#fff8ec;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-top:12px}
+.warn{background:#fff3cd;border:1px solid #ffdf7e;border-radius:12px;padding:10px;font-size:12px;line-height:1.5;margin-top:10px}
+</style></head>
+<body>
+<header>
+<h1>🪔 ♈ Lagna & Rashi Chart • லக்னம் & ராசி</h1>
+<p>South Indian ↔ North Indian • Only these 2 styles • Switch anytime</p>
+<div class="clock" id="liveClock">--:--:--</div>
+<div id="liveDate" style="font-size:14px">Thu 03 Dec 2026</div>
+<div class="controls">
+<select id="state"></select>
+<input type="date" id="datePicker" value="2026-12-03" min="1940-01-01" max="2100-12-31">
+<input type="time" id="timePicker" value="20:53">
+<button id="btnEN">EN</button><button id="btnTA" class="active">தமிழ்</button>
+</div>
+<div class="controls"><label style="font-size:12px">Year 1940-2100: <select id="yearSel"></select> <select id="monthSel"></select> <button id="goBtn" style="background:#facc15">Go →</button></label></div>
+</header>
+
+<div class="wrap">
+<div class="switch">
+<button id="btnSouth" class="active">🟧 SOUTH INDIAN<small>சதுரம் • Square • Tamil Nadu Style</small></button>
+<button id="btnNorth">🔷 NORTH INDIAN<small>வைரம் • Diamond • North Style</small></button>
+</div>
+
+<div class="info">
+<b id="mainInfo">Lagna: Vrischika • Rashi: Kanya</b><br>
+<span id="subInfo">03 Dec 2026 • 08:53 PM • Kuala Lumpur • Tamil: Karthigai 17, Parabhava</span><br>
+<span id="pills"></span>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>♈ Lagna Kundali • லக்ன குண்டலி</h2><p id="lagnaTitle">Ascendant at selected Date + Time + Place</p><div id="lagnaChart"></div><div class="detail" id="lagnaDetail"></div></div>
+<div class="card"><h2>🌙 Rashi Kundali • ராசி குண்டலி</h2><p id="rashiTitle">Moon Chart • Chandra Lagna - Moon as centre</p><div id="rashiChart"></div><div class="detail" id="rashiDetail"></div></div>
+</div>
+
+<div class="card"><h2>🪐 Planet Positions • கிரக நிலைகள்</h2>
+<table class="planetTable"><thead><tr><th>Planet • கிரகம்</th><th>Rasi • ராசி</th><th>Degree</th><th>In Lagna Chart</th><th>In Rashi Chart</th></tr></thead><tbody id="planetBody"></tbody></table>
+<div class="detail" id="planetDetail"></div>
+</div>
+
+<div class="card"><h2>📿 Today Panchang - Small (for Chart)</h2><div class="detail" id="panchSmall"></div>
+<div class="warn">Lagna changes every ~2 hours. Change Time on top to see both charts move. Rashi Chart changes only when Moon moves to next Rasi (~2.5 days). South / North switch changes BOTH charts together. No East / West in this version - only South & North as you asked.</div>
+</div>
+</div>
+
+<script>
+const STATES=[{id:'kl',en:'Kuala Lumpur',ta:'கோலாலம்பூர்',lat:3.139,lon:101.686},{id:'putrajaya',en:'Putrajaya',ta:'புத்ராஜெயா',lat:2.926,lon:101.696},{id:'selangor',en:'Selangor',ta:'சிலாங்கூர்',lat:3.073,lon:101.518},{id:'penang',en:'Penang',ta:'பினாங்கு',lat:5.414,lon:100.329},{id:'perak',en:'Perak - Ipoh',ta:'பேராக்',lat:4.597,lon:101.09},{id:'kedah',en:'Kedah',ta:'கெடா',lat:6.124,lon:100.367},{id:'perlis',en:'Perlis',ta:'பெர்லிஸ்',lat:6.441,lon:100.198},{id:'kelantan',en:'Kelantan',ta:'கிளாந்தான்',lat:6.125,lon:102.238},{id:'terengganu',en:'Terengganu',ta:'தெரெங்கானு',lat:5.33,lon:103.14},{id:'pahang',en:'Pahang',ta:'பகாங்',lat:3.807,lon:103.326},{id:'johor',en:'Johor Bahru',ta:'ஜோகூர்',lat:1.492,lon:103.741},{id:'melaka',en:'Melaka',ta:'மலாக்கா',lat:2.189,lon:102.249},{id:'negerisembilan',en:'Negeri Sembilan',ta:'நெகிரி செம்பிலான்',lat:2.725,lon:101.942},{id:'sabah',en:'Sabah',ta:'சபா',lat:5.98,lon:116.073},{id:'sarawak',en:'Sarawak',ta:'சரவாக்',lat:1.553,lon:110.359},{id:'labuan',en:'Labuan',ta:'லாபுவான்',lat:5.276,lon:115.241},{id:'singapore',en:'Singapore',ta:'சிங்கப்பூர்',lat:1.352,lon:103.819}];
+const RASIS=[{n:1,en:'Mesha',ta:'மேஷம்',sym:'♈'},{n:2,en:'Rishabha',ta:'ரிஷபம்',sym:'♉'},{n:3,en:'Mithuna',ta:'மிதுனம்',sym:'♊'},{n:4,en:'Karka',ta:'கடகம்',sym:'♋'},{n:5,en:'Simha',ta:'சிம்மம்',sym:'♌'},{n:6,en:'Kanya',ta:'கன்னி',sym:'♍'},{n:7,en:'Thula',ta:'துலாம்',sym:'♎'},{n:8,en:'Vrischika',ta:'விருச்சிகம்',sym:'♏'},{n:9,en:'Dhanu',ta:'தனுசு',sym:'♐'},{n:10,en:'Makara',ta:'மகரம்',sym:'♑'},{n:11,en:'Kumbha',ta:'கும்பம்',sym:'♒'},{n:12,en:'Meena',ta:'மீனம்',sym:'♓'}];
+const TITHIS=[['Prathamai','பிரதமை'],['Dwitiyai','துவிதியை'],['Tritiyai','திருதியை'],['Chaturthi','சதுர்த்தி'],['Panchami','பஞ்சமி'],['Shashti','சஷ்டி'],['Saptami','சப்தமி'],['Ashtami','அஷ்டமி'],['Navami','நவமி'],['Dashami','தசமி'],['Ekadashi','ஏகாதசி'],['Dwadashi','துவாதசி'],['Trayodashi','திரயோதசி'],['Chaturdashi','சதுர்த்தசி'],['Pournami','பௌர்ணமி'],['Prathamai','பிரதமை'],['Dwitiyai','துவிதியை'],['Tritiyai','திருதியை'],['Chaturthi','சதுர்த்தி'],['Panchami','பஞ்சமி'],['Shashti','சஷ்டி'],['Saptami','சப்தமி'],['Ashtami','அஷ்டமி'],['Navami','நவமி'],['Dashami','தசமி'],['Ekadashi','ஏகாதசி'],['Dwadashi','துவாதசி'],['Trayodashi','திரயோதசி'],['Chaturdashi','சதுர்த்தசி'],['Amavasai','அமாவாசை']];
+const NAKS=[['Ashwini','அஸ்வினி'],['Bharani','பரணி'],['Krittika','கிருத்திகை'],['Rohini','ரோகிணி'],['Mrigashira','மிருகசீரிஷம்'],['Thiruvathirai','திருவாதிரை'],['Punarpoosam','புனர்பூசம்'],['Poosam','பூசம்'],['Ayilyam','ஆயில்யம்'],['Makam','மகம்'],['Pooram','பூரம்'],['Uthiram','உத்திரம்'],['Hastham','ஹஸ்தம்'],['Chithirai','சித்திரை'],['Swathi','சுவாதி'],['Visakam','விசாகம்'],['Anusham','அனுஷம்'],['Kettai','கேட்டை'],['Moolam','மூலம்'],['Pooradam','பூராடம்'],['Uthiradam','உத்திராடம்'],['Thiruvonam','திருவோணம்'],['Avittam','அவிட்டம்'],['Sathayam','சதயம்'],['Poorattathi','பூரட்டாதி'],['Uthirattathi','உத்திரட்டாதி'],['Revathi','ரேவதி']];
+const TAMIL_MONTHS=[['Chithirai','சித்திரை'],['Vaikasi','வைகாசி'],['Aani','ஆனி'],['Aadi','ஆடி'],['Aavani','ஆவணி'],['Purattasi','புரட்டாசி'],['Aippasi','ஐப்பசி'],['Karthigai','கார்த்திகை'],['Margazhi','மார்கழி'],['Thai','தை'],['Maasi','மாசி'],['Panguni','பங்குனி']];
+const WEEK_TA=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];const WEEK_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTH_TA=['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let lang='ta', style='South';const $=id=>document.getElementById(id);
+function norm(d){return ((d%360)+360)%360}
+function jdFrom(y,m,d,h){if(m<=2){y--;m+=12}let A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+h/24}
+function ayanamsa(jd){return 23.85+(jd-2451545)/365.25*0.013968}
+function sunLon(jd){let T=(jd-2451545)/36525;let L0=norm(280.46646+T*(36000.76983+T*0.0003032));let M=norm(357.52911+T*(35999.05029-T*0.0001537));let C=(1.914602-T*(0.004817+0.000014*T))*Math.sin(M*Math.PI/180)+(0.019993-0.000101*T)*Math.sin(2*M*Math.PI/180)+0.000289*Math.sin(3*M*Math.PI/180);return norm(L0+C-ayanamsa(jd))}
+function moonLon(jd){let T=(jd-2451545)/36525;let L=norm(218.3165+481267.8813*T);let M=norm(134.963+477198.8676*T);let Ms=norm(357.529+35999.050*T);let D=norm(297.850+445267.111*T);let lon=L+6.288*Math.sin(M*Math.PI/180)+1.274*Math.sin((2*D-M)*Math.PI/180)+0.658*Math.sin(2*D*Math.PI/180)+0.214*Math.sin(2*M*Math.PI/180)-0.186*Math.sin(Ms*Math.PI/180)-0.114*Math.sin((2*M-2*D)*Math.PI/180);return norm(lon-ayanamsa(jd))}
+function planetLon(jd,pl){let T=(jd-2451545)/36525,L;if(pl==='Mercury')L=norm(252.251+149472.6746*T);else if(pl==='Venus')L=norm(181.98+58517.8159*T);else if(pl==='Mars')L=norm(355.453+19140.2993*T);else if(pl==='Jupiter')L=norm(34.351+3034.9056*T);else if(pl==='Saturn')L=norm(50.077+1222.1138*T);else return 0;return norm(L-ayanamsa(jd))}
+function fmtTime(jd){let d=new Date((jd-2440587.5)*86400000);d=new Date(d.getTime()+8*3600*1000);let h=d.getUTCHours(),mi=d.getUTCMinutes();let ap=h>=12?'PM':'AM';let hh=h%12||12;return String(hh).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' '+ap}
+function findEnd(jd0,type){function val(jd){let s=sunLon(jd),mo=moonLon(jd);if(type==='tithi')return norm(mo-s);if(type==='nak')return norm(mo);return norm(s+mo)}let start=val(jd0),target;if(type==='tithi')target=(Math.floor(start/12)+1)*12;else target=(Math.floor(start/(360/27))+1)*(360/27);for(let i=0;i<=720;i++){let jd=jd0+i*0.05;let v=val(jd);let uv=v;if(uv<start)uv+=360;if(uv>=target)return {jd,upto:fmtTime(jd)}}return {jd:jd0+1,upto:'—'}}
+function fillStates(){let sel=$('state');sel.innerHTML='';STATES.forEach(s=>{let o=document.createElement('option');o.value=s.id;o.textContent=lang==='ta'?s.ta:s.en;sel.appendChild(o)});sel.value='kl';let ys=$('yearSel');ys.innerHTML='';for(let y=1940;y<=2100;y++){let o=document.createElement('option');o.value=y;o.textContent=y;if(y===2026)o.selected=true;ys.appendChild(o)}let ms=$('monthSel');ms.innerHTML='';MONTH_EN.forEach((mm,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=lang==='ta'?MONTH_TA[i]:mm;if(i===11)o.selected=true;ms.appendChild(o)})}
+function southHTML(centreRasi, centreLabel, planets, centreIsLagna){
+let rasiToPlanets={};planets.forEach(pl=>{let rn=Math.floor(pl.lon/30)+1;if(!rasiToPlanets[rn])rasiToPlanets[rn]=[];rasiToPlanets[rn].push(pl.short)});
+let posMap={12:0,1:1,2:2,3:3,11:4,4:7,10:8,5:11,9:12,8:13,7:14,6:15};
+let html='';for(let i=0;i<16;i++){if(i===5||i===6||i===9||i===10){if(i===5)html+=`<div class="center">🪔 ${centreLabel}<br>${RASIS[centreRasi-1].ta}<br>${RASIS[centreRasi-1].en}</div>`;continue}let rn=null;for(let k in posMap){if(posMap[k]===i)rn=parseInt(k)}let rObj=RASIS.find(r=>r.n===rn);let pls=rasiToPlanets[rn]||[];html+=`<div><b>${rObj.ta}</b> <span style="font-size:10px">${rObj.en} ${rObj.sym}</span>${rn===centreRasi?`<div style="color:#b91c1c;font-weight:900">▲ ${centreIsLagna?'LAGNA':'CHANDRA'}</div>`:''}<div>${pls.join('<br>')||'<span style="color:#ccc">—</span>'}</div></div>`}
+return `<div class="south">${html}</div>`;
+}
+function northHTML(centreRasi, centreLabel, planets){
+let rasiToPlanets={};planets.forEach(pl=>{let rn=Math.floor(pl.lon/30)+1;if(!rasiToPlanets[rn])rasiToPlanets[rn]=[];rasiToPlanets[rn].push(pl.short)});
+let boxes={1:[105,22],2:[165,58],3:[192,105],4:[165,152],5:[105,188],6:[45,152],7:[18,105],8:[45,58],9:[105,68],10:[138,105],11:[105,142],12:[72,105]};
+let svg=`<svg viewBox="0 0 210 210" class="north"><rect x="10" y="10" width="190" height="190" fill="#fff" stroke="#a31616" stroke-width="2.5"/><line x1="10" y1="10" x2="200" y2="200" stroke="#a31616" stroke-width="1.5"/><line x1="200" y1="10" x2="10" y2="200" stroke="#a31616" stroke-width="1.5"/><line x1="105" y1="10" x2="105" y2="200" stroke="#a31616" stroke-width="1.5"/><line x1="10" y1="105" x2="200" y2="105" stroke="#a31616" stroke-width="1.5"/>`;
+for(let rn=1;rn<=12;rn++){let [x,yy]=boxes[rn];let pls=rasiToPlanets[rn]||[];svg+=`<text x="${x}" y="${yy}" text-anchor="middle" font-size="9" font-weight="bold" fill="#7a1f1f">${rn} ${RASIS[rn-1].ta}</text><text x="${x}" y="${yy+11}" text-anchor="middle" font-size="8" fill="#222">${pls.join(' ')}</text>`;if(rn===centreRasi)svg+=`<text x="${x}" y="${yy+22}" text-anchor="middle" font-size="8" font-weight="bold" fill="#dc2626">▲ ${centreLabel}</text>`}
+svg+=`<text x="105" y="108" text-anchor="middle" font-size="16">卍</text></svg>`;
+return svg;
+}
+function render(){
+let dateStr=$('datePicker').value||'2026-12-03';let [y,m,d]=dateStr.split('-').map(Number);let state=STATES.find(s=>s.id===$('state').value)||STATES[0];let time=$('timePicker').value||'20:53';let [hh,mm]=time.split(':').map(Number);let jd=jdFrom(y,m,d,hh+mm/60);
+let s=sunLon(jd),mo=moonLon(jd);
+let T=(jd-2451545)/36525;let GMST=280.46061837+360.98564736629*(jd-2451545);let LST=norm(GMST+state.lon);let eps=23.44;let latR=state.lat*Math.PI/180;let ramc=LST*Math.PI/180;let epsR=eps*Math.PI/180;let asc=Math.atan2(Math.cos(ramc),-Math.sin(ramc)*Math.cos(epsR)*Math.tan(latR)-Math.sin(epsR)*Math.cos(ramc));let ascDeg=norm(asc*180/Math.PI+180-ayanamsa(jd));let lagnaRasi=Math.floor(ascDeg/30)+1;let moonRasi=Math.floor(mo/30)+1;
+let lagnaObj=RASIS.find(r=>r.n===lagnaRasi), moonObj=RASIS.find(r=>r.n===moonRasi);
+let planets=[{n:'Sun',ta:'சூரியன்',short:'Su சூரி',lon:s},{n:'Moon',ta:'சந்திரன்',short:'Mo சந்',lon:mo},{n:'Mars',ta:'செவ்வாய்',short:'Ma செவ்',lon:planetLon(jd,'Mars')},{n:'Mercury',ta:'புதன்',short:'Me புத',lon:planetLon(jd,'Mercury')},{n:'Jupiter',ta:'குரு',short:'Ju குரு',lon:planetLon(jd,'Jupiter')},{n:'Venus',ta:'சுக்கிரன்',short:'Ve சுக்',lon:planetLon(jd,'Venus')},{n:'Saturn',ta:'சனி',short:'Sa சனி',lon:planetLon(jd,'Saturn')},{n:'Rahu',ta:'ராகு',short:'Ra ராகு',lon:norm(mo+180)},{n:'Ketu',ta:'கேது',short:'Ke கேது',lon:norm(mo)}];
+// Top info
+$('mainInfo').textContent=`Lagna: ${lagnaObj.en} (${lagnaObj.ta}) ${lagnaObj.sym} • Rashi: ${moonObj.en} (${moonObj.ta}) ${moonObj.sym}`;
+let wd=new Date(y,m-1,d
