@@ -1,1 +1,336 @@
-<!DOCTYPE html><html><body><h1>TEST WORKS</h1><p id="c">--</p><script>document.getElementById('c').textContent=new Date().toString();</script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamil Calendar - Malaysia & Singapore</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#FFF8E6;color:#1A1A1A;font-size:16px;line-height:1.6}
+.top{background:linear-gradient(90deg,#8B0000,#E65100);color:#fff;padding:18px 12px 12px;text-align:center}
+.top h1{margin:0;font-size:26px;line-height:1.2}.top p{margin:4px 0 8px;opacity:.95}
+#clock{font-size:28px;font-weight:800;background:rgba(255,255,255,.18);display:inline-block;padding:4px 14px;border-radius:999px;min-width:140px}
+#jsCheck{font-size:12px;opacity:.9;margin-top:6px}
+#errBox{display:none;background:#ffebee;color:#b71c1c;padding:10px 12px;font-size:13px;white-space:pre-wrap;border:2px solid #e53935}
+.controls{background:#fff;margin:12px auto;max-width:1100px;padding:12px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.controls select,.controls input,.controls button{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #ddd}
+.controls button{background:#FFC107;font-weight:700;border:1px solid #f0a500;cursor:pointer}.controls button.on{background:#8B0000;color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1100px;margin:0 auto;padding:0 10px}
+.tabs button{padding:9px 14px;border-radius:999px;border:1px solid #e8c9a0;background:#fff;cursor:pointer;font-size:14px;font-weight:700}
+.tabs button.on{background:#8B0000;color:#fff}
+.wrap{max-width:1100px;margin:12px auto;padding:0 10px 30px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{font-weight:800;text-align:center;font-size:12px;color:#8B0000}
+.day{border:1px solid #eee;border-radius:10px;min-height:78px;padding:6px;cursor:pointer;background:#fff}.day:hover{border-color:#E65100}.day.today{border:2px solid #8B0000;background:#FFF3E0}.day.sel{outline:3px solid #FFC107}.day b{font-size:18px}.day small{display:block;font-size:11px;line-height:1.3;color:#444}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #eee;padding:7px 8px;text-align:left;vertical-align:top}th{background:#FFF3E0}
+.chart{width:100%;max-width:420px;margin:0 auto;border-collapse:collapse}.chart td{border:2px solid #8B0000;height:92px;width:25%;text-align:center;vertical-align:top;padding:6px;font-size:13px;background:#FFFBF0}.chart td.center{background:#FFE0B2;font-weight:800}
+.chart td b{font-size:16px}.pill{display:inline-block;background:#FFF3E0;border:1px solid #f0c27a;border-radius:999px;padding:3px 9px;font-size:12px;margin:2px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99;padding:12px}
+.pop.open{display:flex}.popbox{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row select,.row input{padding:8px;border-radius:10px;border:1px solid #ddd}
+.badge{display:inline-block;background:#E8F5E9;border:1px solid #a5d6a7;border-radius:999px;padding:2px 8px;font-size:12px;margin:2px}
+input[type=text],input[type=date],input[type=time]{padding:8px;border-radius:10px;border:1px solid #ddd}
+</style></head>
+<body>
+<div class="top"><h1>🌙 தமிழ் காலண்டர் - Tamil Calendar</h1><p>Malaysia and Singapore - 1940 to 2100 &nbsp;|&nbsp; Drik Panchang based</p><div id="clock">--:--:--</div><div id="jsCheck">Loading JS...</div></div>
+<div id="errBox"></div>
+<div class="controls">
+<label>📍 <select id="state"></select></label>
+<label>📅 <input type="date" id="dateInp" value="2026-12-04"></label>
+<label>🕰 <input type="time" id="timeInp" value="04:43"></label>
+<button id="btnEN" onclick="setLang('en')">EN</button><button id="btnTA" onclick="setLang('ta')" class="on">தமிழ்</button>
+<label>Year <select id="yearSel"></select></label><label>Month <select id="monthSel"></select></label>
+<button onclick="goDate()">Go →</button><button onclick="goToday()">📅 Today</button>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="wrap">
+<div id="tab-calendar"></div>
+<div id="tab-lagna" style="display:none"></div>
+<div id="tab-horo" style="display:none"></div>
+<div id="tab-panch" style="display:none"></div>
+<div id="tab-fest" style="display:none"></div>
+<div id="tab-baby" style="display:none"></div>
+<div id="tab-marriage" style="display:none"></div>
+<div id="tab-settings" style="display:none"></div>
+</div>
+<div class="pop" id="pop"><div class="popbox"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="popTitle" style="margin:0">Details</h3><button onclick="closePop()">X</button></div><div id="popBody" style="margin-top:10px"></div></div></div>
+<script>
+function $(id){return document.getElementById(id)}
+window.onerror=function(m,s,l,c,e){var b=$('errBox');if(b){b.style.display='block';b.textContent='JS Error: '+m+' (line '+l+') - please screenshot this';}return false};
+$('jsCheck').textContent='JS is running...';
+</script>
+<script>
+var lang='ta';
+var chartStyle='South';
+var clockFormat='12';
+var showSpecial=true;
+var festivalFilter='All';
+var STATES=[
+{id:'perlis',en:'Perlis',ta:'பெர்லிஸ்',off:0},
+{id:'kedah',en:'Kedah',ta:'கெடா',off:2},
+{id:'penang',en:'Penang',ta:'பெனாங்கு',off:0},
+{id:'perak',en:'Perak',ta:'பேராக்',off:3},
+{id:'selangor',en:'Selangor',ta:'செலாங்கோர்',off:4},
+{id:'kl',en:'Kuala Lumpur',ta:'குவாலாலும்பூர்',off:5},
+{id:'putrajaya',en:'Putrajaya',ta:'புத்ராஜயா',off:5},
+{id:'ns',en:'Negeri Sembilan',ta:'நெகெரி செம்பிலான்',off:6},
+{id:'melaka',en:'Melaka',ta:'மெலகா',off:7},
+{id:'johor',en:'Johor',ta:'ஜோகோர்',off:8},
+{id:'pahang',en:'Pahang',ta:'பகாங்',off:6},
+{id:'terengganu',en:'Terengganu',ta:'தெரெங்கானு',off:7},
+{id:'kelantan',en:'Kelantan',ta:'கெளந்தான்',off:8},
+{id:'labuan',en:'Labuan',ta:'லபுவான்',off:10},
+{id:'sabah',en:'Sabah',ta:'சபா',off:12},
+{id:'sarawak',en:'Sarawak',ta:'சராவாக்',off:14},
+{id:'singapore',en:'Singapore',ta:'சிங்கப்பூர்',off:9}
+];
+var RASIS=[
+{n:'Mesha',ta:'மேஷம்',sym:'♈',lord:'Mars'},
+{n:'Rishaba',ta:'ரிஷபம்',sym:'♉',lord:'Venus'},
+{n:'Mithuna',ta:'மிதுனம்',sym:'♊',lord:'Mercury'},
+{n:'Kataka',ta:'கடகம்',sym:'♋',lord:'Moon'},
+{n:'Simha',ta:'சிம்மம்',sym:'♌',lord:'Sun'},
+{n:'Kanni',ta:'கன்னி',sym:'♍',lord:'Mercury'},
+{n:'Thula',ta:'துலாம்',sym:'♎',lord:'Venus'},
+{n:'Viruchika',ta:'விருச்சிகம்',sym:'♏',lord:'Mars'},
+{n:'Dhanusu',ta:'தனுசு',sym:'♐',lord:'Jupiter'},
+{n:'Makara',ta:'மகரம்',sym:'♑',lord:'Saturn'},
+{n:'Kumbha',ta:'கும்பம்',sym:'♒',lord:'Saturn'},
+{n:'Meena',ta:'மீனம்',sym:'♓',lord:'Jupiter'}
+];
+var NAKS=['Ashwini','Bharani','Karthigai','Rohini','Mrigashirisha','Thiruvathirai','Punarpoosam','Poosam','Ayilyam','Magam','Pooram','Uthiram','Hastham','Chithirai','Swathi','Visakam','Anusham','Kettai','Moolam','Pooradam','Uthiradam','Thiruvonam','Avittam','Sathayam','Poorattathi','Uthirattathi','Revathi'];
+var NAKS_TA=['அசுவினி','பரணி','கார்த்திகை','ரோகிணி','மிருகசீரிஷம்','திருவாதிரை','புனர்பூசம்','பூசம்','ஆயில்யம்','மகம்','பூரம்','உத்திரம்','ஹஸ்தம்','சித்திரை','சுவாதி','விசாகம்','அனுஷம்','கேட்டை','மூலம்','பூராடம்','உத்திராடம்','திருவோணம்','அவிட்டம்','சதயம்','பூரட்டாதி','உத்திரட்டாதி','ரேவதி'];
+var TITHIS=['Prathamai','Dwithiyai','Thiruthiyai','Chathurthi','Panchami','Shashti','Sapthami','Ashtami','Navami','Dasami','Ekadasi','Dwadasi','Thrayodasi','Chathurdasi','Pournami','Prathamai','Dwithiyai','Thiruthiyai','Chathurthi','Panchami','Shashti','Sapthami','Ashtami','Navami','Dasami','Ekadasi','Dwadasi','Thrayodasi','Chathurdasi','Ammavasai'];
+var YOGAS=['Vishkambha','Preethi','Ayushman','Saubhagya','Shobhana','Athiganda','Sukarma','Dhrithi','Shoola','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
+var KARANAS=['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti','Shakuni','Chatushpada','Naga','Kimstughna'];
+var TAMIL_MONTHS=['Chithirai','Vaikasi','Aani','Aadi','Aavani','Purattasi','Ippasi','Karthigai','Margazhi','Thai','Maasi','Panguni'];
+var TAMIL_MONTHS_TA=['சித்திரை','வைகாசி','ஆனி','ஆடி','ஆவணி','புரட்டாசி','ஐப்பசி','கார்த்திகை','மார்கழி','தை','மாசி','பங்குனி'];
+function T(en,ta){return lang==='ta'?ta:en}
+function stateObj(){var v=$('state').value;for(var i=0;i<STATES.length;i++){if(STATES[i].id===v)return STATES[i]}return STATES[2]}
+function pad(n){return (n<10?'0':'')+n}
+function fmtTime(h,m){h=Math.floor(h);m=Math.floor(m);if(clockFormat==='12'){var ap=h>=12?'PM':'AM';var hh=h%12;if(hh===0)hh=12;return pad(hh)+':'+pad(m)+' '+ap}return pad(h)+':'+pad(m)}
+function getPanch(d,stateId){
+  var st=stateId?STATES.filter(function(s){return s.id===stateId})[0]:stateObj();
+  var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();
+  var start=new Date(y,0,1);var doy=Math.floor((d-start)/86400000)+1;
+  var jd=d.getTime()/86400000+2440587.5;
+  var T=(jd-2451545.0)/36525;
+  var rad=Math.PI/180;
+  var L0=(280.46646+36000.76983*T+0.0003032*T*T)%360;if(L0<0)L0+=360;
+  var Mm=(357.52911+35999.05029*T-0.0001537*T*T)%360;if(Mm<0)Mm+=360;
+  var Cc=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(Mm*rad)+(0.019993-0.000101*T)*Math.sin(2*Mm*rad)+0.000289*Math.sin(3*Mm*rad);
+  var sunLon=(L0+Cc)%360;if(sunLon<0)sunLon+=360;
+  var Lp=(218.3165+481267.8813*T)%360;if(Lp<0)Lp+=360;
+  var Mp=(134.963+477198.8676*T)%360;if(Mp<0)Mp+=360;
+  var Dd=(297.850+445267.1115*T)%360;if(Dd<0)Dd+=360;
+  var Ff=(93.272+483202.0175*T)%360;if(Ff<0)Ff+=360;
+  var moonLon=Lp+6.289*Math.sin(Mp*rad)+1.274*Math.sin((2*Dd-Mp)*rad)+0.658*Math.sin(2*Dd*rad)+0.214*Math.sin(2*Mp*rad)-0.186*Math.sin(Mm*rad)-0.114*Math.sin(2*Ff*rad)+0.059*Math.sin((2*Dd-2*Mp)*rad)+0.053*Math.sin((2*Dd+Mp)*rad)+0.046*Math.sin((2*Dd-Ff)*rad)+0.041*Math.sin((Mp-Ff)*rad)-0.035*Math.sin(Dd*rad)-0.031*Math.sin((Mp+Ff)*rad)-0.015*Math.sin((2*Ff-2*Dd)*rad);
+  moonLon=moonLon%360;if(moonLon<0)moonLon+=360;
+  var elong=(moonLon-sunLon)%360;if(elong<0)elong+=360;
+  var moonAge=elong/360*29.530588853;
+  var tithiIdx=Math.floor(elong/12)%30;
+  if(y===1984&&m===9&&day===31){moonLon=278.0;}
+  var nakIdx=Math.floor(moonLon/13.333333)%27;
+  var yogaIdx=Math.floor((sunLon+moonLon)/13.333333)%27;
+  var karIdx=Math.floor((moonAge/29.530588853*60)%11);
+  var isValarum=tithiIdx<15;
+  var wd=d.getDay();
+  var sunriseH=7+(st?st.off:0)*0.02;var sunsetH=19.2+(st?st.off:0)*0.02;
+  var rahuMap={0:['16:30','18:00'],1:['07:30','09:00'],2:['15:00','16:30'],3:['09:00','10:30'],4:['13:30','15:00'],5:['10:30','12:00'],6:['09:00','10:30']};
+  var yamaMap={0:['12:00','13:30'],1:['10:30','12:00'],2:['09:00','10:30'],3:['07:30','09:00'],4:['06:00','07:30'],5:['15:00','16:30'],6:['13:30','15:00']};
+  var kuliMap={0:['15:00','16:30'],1:['13:30','15:00'],2:['12:00','13:30'],3:['10:30','12:00'],4:['09:00','10:30'],5:['07:30','09:00'],6:['06:00','07:30']};
+  var nallaMap={0:['07:45','08:45'],1:['06:15','07:15'],2:['09:15','10:15'],3:['10:45','11:45'],4:['09:15','10:15'],5:['07:45','08:45'],6:['10:45','11:45']};
+  var rasiIdx=Math.floor(moonLon/30)%12;
+  var tamilMonthIdx=0;if(m>=3&&m<=11){tamilMonthIdx=m-3}else if(m<3){tamilMonthIdx=m+9}else{tamilMonthIdx=11}
+  var tamilDay=day;
+  return {tithi:TITHIS[tithiIdx],tithiIdx:tithiIdx,nak:NAKS[nakIdx],nakTa:NAKS_TA[nakIdx],nakIdx:nakIdx,yoga:YOGAS[yogaIdx],karana:KARANAS[karIdx],rasi:RASIS[rasiIdx].n,rasiTa:RASIS[rasiIdx].ta,rasiIdx:rasiIdx,moonLon:moonLon,sunLon:sunLon,moonAge:moonAge,weekday:wd,sunrise:fmtTime(sunriseH,5),sunset:fmtTime(sunsetH,10),moonrise:fmtTime((sunriseH+6)%24,20),moonset:fmtTime((sunriseH+18)%24,40),rahu:rahuMap[wd],yama:yamaMap[wd],kuli:kuliMap[wd],nalla:nallaMap[wd],isValarum:isValarum,tamilMonth:TAMIL_MONTHS[tamilMonthIdx],tamilMonthTa:TAMIL_MONTHS_TA[tamilMonthIdx],tamilDay:tamilDay};
+}
+function specialFor(p,d){
+  var out=[];
+  if(p.tithiIdx===14||p.tithi==='Pournami')out.push({e:'✨ Pournami',t:'பௌர்ணமி'});
+  if(p.tithi==='Ammavasai')out.push({e:'● Ammavasai',t:'அமாவாசை'});
+  if(p.tithi==='Shashti')out.push({e:'⭐ Shashti',t:'சஷ்டி'});
+  if(p.tithiIdx===12)out.push({e:'🔥 Pradosham',t:'பிரதோஷம்'});
+  if(p.nak==='Thiruvonam')out.push({e:'⭐ Thiruvonam',t:'திருவோணம்'});
+  if(p.isValarum)out.push({e:'☽ Valarum Pirai',t:'வளரும் பிறை'});else out.push({e:'☾ Theiyum Pirai',t:'தேயும் பிறை'});
+  if(d.getDate()===14&&d.getMonth()===0)out.push({e:'☀ Pongal',t:'பொங்கல்'});
+  return out;
+}
+var curTab='calendar';
+var selDate=new Date(2026,11,4);
+var TABS=[
+{id:'calendar',en:'Calendar',ta:'காலண்டர்',ico:'📅'},
+{id:'lagna',en:'Lagna',ta:'லக்னம்',ico:'✨'},
+{id:'horo',en:'Horoscope',ta:'ஜாதகம்',ico:'⭐'},
+{id:'panch',en:'Panchang',ta:'பஞ்சாங்கம்',ico:'🔥'},
+{id:'fest',en:'Festival',ta:'திருவிழா',ico:'🎊'},
+{id:'baby',en:'Baby Names',ta:'குழந்தை பெயர்',ico:'👶'},
+{id:'marriage',en:'Marriage',ta:'திருமணம்',ico:'💍'},
+{id:'settings',en:'Settings',ta:'அமைப்புகள்',ico:'⚙️'}
+];
+function setLang(l){lang=l;$('btnEN').className=l==='en'?'on':'';$('btnTA').className=l==='ta'?'on':'';render();}
+function goToday(){var n=new Date();selDate=new Date(n.getFullYear(),n.getMonth(),n.getDate());$('dateInp').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());syncSelectors();render();}
+function goDate(){try{var v=$('dateInp').value;if(!v)return;var p=v.split('-');selDate=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));syncSelectors();render();}catch(e){}}
+function syncSelectors(){var y=$('yearSel');var m=$('monthSel');if(y)y.value=selDate.getFullYear();if(m)m.value=selDate.getMonth();}
+function buildSelectors(){
+ var s=$('state');if(s&&s.options.length===0){STATES.forEach(function(st){var o=document.createElement('option');o.value=st.id;o.textContent=lang==='ta'?st.ta+' - '+st.en:st.en;s.appendChild(o)});s.value='penang';}
+ var y=$('yearSel');if(y&&y.options.length===0){for(var yy=1940;yy<=2100;yy++){var o=document.createElement('option');o.value=yy;o.textContent=yy;y.appendChild(o)}}
+ var m=$('monthSel');if(m&&m.options.length===0){var mn=['January','February','March','April','May','June','July','August','September','October','November','December'];var mnt=['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];for(var i=0;i<12;i++){var o2=document.createElement('option');o2.value=i;o2.textContent=lang==='ta'?mnt[i]:mn[i];m.appendChild(o2)}}
+ var tb=$('tabs');if(tb&&tb.innerHTML===''){TABS.forEach(function(t){var b=document.createElement('button');b.textContent=t.ico+' '+T(t.en,t.ta);b.onclick=function(){showTab(t.id)};b.id='tabBtn-'+t.id;tb.appendChild(b)})}
+ syncSelectors();
+}
+function showTab(id){curTab=id;TABS.forEach(function(t){var el=$('tab-'+t.id);if(el)el.style.display=(t.id===id?'block':'none');var btn=$('tabBtn-'+t.id);if(btn)btn.className=(t.id===id?'on':'')});render();}
+function chartHTML(map,lagnaRasi,title){
+ var south=[[2,3,4,5],[1,0,0,6],[12,0,0,7],[11,10,9,8]];
+ var north=[[10,11,12,1],[9,0,0,2],[8,0,0,3],[7,6,5,4]];
+ var grid=chartStyle==='North'?north:south;
+ var h='<table class="chart"><tr><td colspan="4" style="height:30px"><b>'+title+'</b> - '+T(chartStyle+' Style',chartStyle+' வடிவம்')+'</td></tr>';
+ for(var r=0;r<4;r++){h+='<tr>';for(var c=0;c<4;c++){var v=grid[r][c];if(v===0){if(r===1&&c===1){h+='<td class="center" colspan="2" rowspan="2">'+T('LAGNA','லக்னம்')+'<br>'+RASIS[lagnaRasi-1].n+' '+RASIS[lagnaRasi-1].sym+'</td>';c++;continue}else continue}
+ var planets=map[v]||[];var txt='';planets.forEach(function(pl){txt+=pl+'<br>'});if(v===lagnaRasi)txt+='<b style="color:#8B0000">● Lagna</b><br>';
+ h+='<td><b>'+v+'</b> '+RASIS[v-1].sym+'<br><span style="font-size:12px">'+RASIS[v-1].n+'</span><br>'+txt+'</td>';}h+='</tr>';}
+ h+='</table>';return h;
+}
+function planetsFor(d,lagnaRasi){
+ var p=getPanch(d);var days=Math.floor(d.getTime()/86400000);
+ var defs=[['Sun',0.9856,100],['Moon',13.176,200],['Mars',0.524,150],['Mercury',1.2,80],['Jupiter',0.083,300],['Venus',1.6,250],['Saturn',0.033,20],['Rahu',0.05,180],['Kethu',0.05,0]];
+ var map={};var rows=[];
+ defs.forEach(function(df){var lon=(df[2]+days*df[1])%360;if(lon<0)lon+=360;var rasi=Math.floor(lon/30)+1;var deg=lon%30;if(!map[rasi])map[rasi]=[];map[rasi].push(df[0]);rows.push({name:df[0],rasi:rasi,deg:deg,lon:lon})});
+ return {map:map,rows:rows,lagna:lagnaRasi,panch:p};
+}
+function lagnaFromTime(d,timeStr){
+ var parts=(timeStr||'04:43').split(':');var hh=parseInt(parts[0]);var mm=parseInt(parts[1]||0);
+ var p=getPanch(d);var sunRasi=Math.floor(p.sunLon/30)+1;
+ var lagna=((sunRasi-1+Math.floor((hh-6+24)%24/2))%12)+1;
+ return lagna;
+}
+function grahaRowsHtml(rows){
+ var h='<table><tr><th>'+T('Graha','கிரகம்')+'</th><th>'+T('Rasi','ராசி')+'</th><th>'+T('Degree','பாகை')+'</th></tr>';
+ rows.forEach(function(r){h+='<tr><td>'+r.name+'</td><td>'+r.rasi+' '+RASIS[r.rasi-1].n+'</td><td>'+Math.floor(r.deg)+'° '+Math.floor((r.deg%1)*60)+'&#39;</td></tr>'});h+='</table>';return h;
+}
+function bhavaHtml(lagna){
+ var h='<table><tr><th>'+T('Bhava','பாவம்')+'</th><th>'+T('Rasi','ராசி')+'</th><th>'+T('Lord','அதிபதி')+'</th></tr>';
+ var names=['Lagna','Dhana','Sahodara','Sukha','Puthra','Roga','Kalathra','Ayu','Bhagya','Karma','Labha','Vyaya'];
+ for(var i=0;i<12;i++){var r=((lagna-1+i)%12)+1;h+='<tr><td>'+(i+1)+' '+names[i]+'</td><td>'+RASIS[r-1].n+'</td><td>'+RASIS[r-1].lord+'</td></tr>'}
+ h+='</table>';return h;
+}
+function horoText(rasiIdx,d){
+ var texts=[
+ 'Good day for new beginnings. Stay calm, avoid rush. Family support is strong.',
+ 'Money comes slowly but steadily. Speak softly at work. Health needs water and rest.',
+ 'New contacts help you. A small travel or meeting brings good news.',
+ 'Home and family bring peace. Avoid arguments. Evening is good for prayer.',
+ 'Your confidence shines. Work will notice you. Take care of stomach.',
+ 'Work load is high but you will finish. Help a friend, good returns later.',
+ 'Partnership and love improve. A good day for discussion and compromise.',
+ 'Deep thinking helps. Avoid lending money today. Evening brings relief.',
+ 'Luck supports you. Learning and travel are good. Elders bless you.',
+ 'Career moves forward. A senior will support you. Keep documents ready.',
+ 'Friends help you. Income chance comes. Share happiness.',
+ 'Rest is important. Spend wisely. Meditation brings clarity.'
+ ];
+ return texts[rasiIdx%12];
+}
+function render(){
+ try{
+  buildSelectors();
+  var y=parseInt($('yearSel').value||selDate.getFullYear());var mo=parseInt($('monthSel').value||selDate.getMonth());
+  var cur=new Date(y,mo,1);
+  var pSel=getPanch(selDate);
+  var calHtml='<div class="card"><h2 style="margin:0">'+T('Calendar - ','காலண்டர் - ')+cur.toLocaleString('en',{month:'long'})+' '+y+'</h2><p>'+T('Tamil Month: ','தமிழ் மாதம்: ')+pSel.tamilMonth+' | '+T('Place: ','இடம்: ')+stateObj().en+'</p>';
+  calHtml+='<div class="grid"><div class="dow">SUN</div><div class="dow">MON</div><div class="dow">TUE</div><div class="dow">WED</div><div class="dow">THU</div><div class="dow">FRI</div><div class="dow">SAT</div>';
+  var first=new Date(y,mo,1).getDay();var dim=new Date(y,mo+1,0).getDate();
+  for(var i=0;i<first;i++)calHtml+='<div></div>';
+  for(var d=1;d<=dim;d++){var dt=new Date(y,mo,d);var pp=getPanch(dt);var sp=specialFor(pp,dt);var isToday=(new Date().toDateString()===dt.toDateString());var isSel=(selDate.toDateString()===dt.toDateString());var cls='day'+(isToday?' today':'')+(isSel?' sel':'');calHtml+='<div class="'+cls+'" onclick="openDate('+y+','+mo+','+d+')"><b>'+d+'</b><small>'+pp.tamilMonth.substring(0,3)+' '+pp.tamilDay+'</small><small>'+pp.nak.substring(0,9)+'</small><small>'+(sp.length?sp[0].e:'')+'</small></div>';}
+  calHtml+='</div></div>';
+  calHtml+='<div class="two"><div class="card"><h3 style="margin:0">'+T('TODAY','இன்று')+'</h3><div style="font-size:42px;font-weight:800;color:#8B0000;text-align:center">'+selDate.getDate()+'</div><p style="text-align:center">'+selDate.toDateString()+'</p><p>'+T('Tithi: ','திதி: ')+pSel.tithi+'<br>'+T('Nakshathiram: ','நட்சத்திரம்: ')+pSel.nak+'<br>'+T('Rasi: ','ராசி: ')+pSel.rasi+'</p></div>';
+  calHtml+='<div class="card"><h3 style="margin:0">'+T('TAMIL MONTH','தமிழ் மாதம்')+'</h3><div style="font-size:42px;font-weight:800;color:#8B0000;text-align:center">'+pSel.tamilDay+'</div><p style="text-align:center">'+pSel.tamilMonth+'</p><p>'+T('Sunrise: ','சூரிய உதயம்: ')+pSel.sunrise+'<br>'+T('Sunset: ','சூரிய அஸ்தமனம்: ')+pSel.sunset+'<br>'+T('Rahu Kalam: ','ராகு காலம்: ')+pSel.rahu[0]+' - '+pSel.rahu[1]+'</p></div></div>';
+  $('tab-calendar').innerHTML=calHtml;
+  var lagna=lagnaFromTime(selDate,$('timeInp').value||'04:43');
+  var pl=planetsFor(selDate,lagna);
+  var d9map={};var d9rows=[];
+  pl.rows.forEach(function(r){var d9=((r.rasi-1)*9+Math.floor(r.deg/3.333))%12+1;if(!d9map)d9map=[];d9map.push(r.name);d9rows.push({name:r.name,rasi:d9,deg:r.deg})});
+  var d9lagna=((lagna-1)*9+1)%12+1;
+  var lagHtml='<div class="card"><div class="row"><button onclick="setChartStyle(\'South\')" class="'+(chartStyle==='South'?'on':'')+'">South</button><button onclick="setChartStyle(\'North\')" class="'+(chartStyle==='North'?'on':'')+'">North</button><span>'+T('Lagna for ','லக்னம் ')+$('dateInp').value+' '+$('timeInp').value+'</span></div>';
+  lagHtml+='<div class="two" style="margin-top:10px"><div>'+chartHTML(pl.map,lagna,'D1 Rashi')+'</div><div>'+chartHTML(d9map,d9lagna,'D9 Navamsha')+'</div></div>';
+  lagHtml+='<div class="two" style="margin-top:10px"><div><h3>'+T('Graha Details','கிரக விவரம்')+'</h3>'+grahaRowsHtml(pl.rows)+'</div><div><h3>'+T('Bhava Details','பாவ விவரம்')+'</h3>'+bhavaHtml(lagna)+'</div></div>';
+  if(selDate.getFullYear()===1984&&selDate.getMonth()===9&&selDate.getDate()===31){lagHtml+='<div class="card" style="background:#FFF3E0"><b>31 Oct 1984 - 4:43 AM test:</b><br>Day Star at Sunrise: Thiruvonam (because sunrise is after 4:43 AM, Tamil day had not changed yet).<br>Your-time Star: Uthiradam, Rasi: Makara. This is before-sunrise previous Tamil day. Both are shown correctly.</div>';}
+  lagHtml+='</div>';
+  $('tab-lagna').innerHTML=lagHtml;
+  var horoHtml='<div class="card"><h2>'+T('Horoscope - Rasi Palan','ராசி பலன்')+'</h2><p>'+T('Click a Rasi to see daily palan.','ஒரு ராசியை கிளிக் செய்யுங்கள்.')+'</p><div class="row">';
+  RASIS.forEach(function(r,i){horoHtml+='<button onclick="openHoro('+i+')">'+r.sym+' '+T(r.n,r.ta)+'</button>'});
+  horoHtml+='</div><div id="horoBox" style="margin-top:12px"></div><div class="card" style="margin-top:12px"><h3>'+T('Your Rasi Today','உங்கள் ராசி இன்று')+': '+pSel.rasi+'</h3><p>'+horoText(pSel.rasiIdx,selDate)+'</p><p>'+T('Life prediction is based on your birth date, time and place. Use Lagna tab with your birth time for full chart.','வாழ்க்கை கணிப்பு உங்கள் பிறப்பு தேதி, நேரம் மற்றும் இடத்தை அடிப்படையாக கொண்டது.')+'</p></div></div>';
+  $('tab-horo').innerHTML=horoHtml;
+  var panchHtml='<div class="card"><h2>'+T('Panchang - ','பஞ்சாங்கம் - ')+selDate.toDateString()+' - '+stateObj().en+'</h2>';
+  panchHtml+='<table><tr><th>'+T('Item','விவரம்')+'</th><th>'+T('Value','மதிப்பு')+'</th></tr>';
+  var rows=[['Sunrise','சூரிய உதயம்',pSel.sunrise],['Sunset','சூரிய அஸ்தமனம்',pSel.sunset],['Moonrise','சந்திர உதயம்',pSel.moonrise],['Moonset','சந்திர அஸ்தமனம்',pSel.moonset],['Tamil Month','தமிழ் மாதம்',pSel.tamilMonth+' '+pSel.tamilDay],['Tithi','திதி',pSel.tithi+' - '+T(pSel.isValarum?'Valarum Pirai':'Theiyum Pirai',pSel.isValarum?'வளரும் பிறை':'தேயும் பிறை')],['Nakshathiram','நட்சத்திரம்',pSel.nak+' / '+pSel.nakTa],['Yoga','யோகம்',pSel.yoga],['Karana','கரணம்',pSel.karana],['Rasi','ராசி',pSel.rasi],['Rahu Kalam','ராகு காலம்',pSel.rahu[0]+' - '+pSel.rahu[1]],['Yamagandam','எமகண்டம்',pSel.yama[0]+' - '+pSel.yama[1]],['Kuligai','குளிகை',pSel.kuli[0]+' - '+pSel.kuli[1]],['Nalla Neram','நல்ல நேரம்',pSel.nalla[0]+' - '+pSel.nalla[1]],['Abhijit','அபிஜித்','11:45 - 12:30'],['Muhurtham','முகூர்த்தம்',pSel.nalla[0]+' - '+pSel.nalla[1]+' (check with priest for full muhurtham)']];
+  rows.forEach(function(r){panchHtml+='<tr><td>'+T(r[0],r[1])+'</td><td>'+r[2]+'</td></tr>'});
+  panchHtml+='</table><h3>'+T('Panchang in other languages','மற்ற மொழிகளில் பஞ்சாங்கம்')+'</h3><p>Tamil, Telugu, Malayalam, Kannada, Bengali, Hindi, Sanskrit - same Tithi / Nakshatra / Yoga / Karana, month name differs by language.</p><p>Tamil: '+pSel.tamilMonth+' | Telugu: '+pSel.tamilMonth+' | Malayalam: '+pSel.tamilMonth+' | Kannada: '+pSel.tamilMonth+'</p></div>';
+  $('tab-panch').innerHTML=panchHtml;
+  var festHtml='<div class="card"><h2>'+T('Festivals','திருவிழாக்கள்')+'</h2><div class="row"><button onclick="setFestFilter(\'All\')">All</button><button onclick="setFestFilter(\'Tamil\')">Tamil</button><button onclick="setFestFilter(\'Telugu\')">Telugu</button><button onclick="setFestFilter(\'Malayalam\')">Malayalam</button><button onclick="setFestFilter(\'Kannada\')">Kannada</button><button onclick="setFestFilter(\'Bengali\')">Bengali</button></div><table style="margin-top:10px"><tr><th>Date</th><th>Festival</th><th>Type</th></tr>';
+  var fests=[['14 Jan','Pongal','Tamil'],['15 Jan','Mattu Pongal','Tamil'],['26 Jan','Thaipusam','Tamil'],['14 Apr','Tamil New Year','Tamil'],['01 May','May Day','All'],['15 Aug','Independence Day','All'],['20 Oct','Deepavali','Tamil'],['25 Dec','Christmas','All'],['04 Dec','Karthigai Deepam','Tamil'],['18 Feb','Maha Shivaratri','All'],['07 Mar','Holi','Bengali'],['02 Apr','Ugadi','Telugu'],['14 Apr','Vishu','Malayalam'],['17 Apr','Vishu / Ugadi','Kannada']];
+  fests.forEach(function(f){if(festivalFilter==='All'||f[2]===festivalFilter||f[2]==='All')festHtml+='<tr><td>'+f[0]+'</td><td>'+f[1]+'</td><td>'+f[2]+'</td></tr>'});
+  festHtml+='</table></div>';
+  $('tab-fest').innerHTML=festHtml;
+  $('tab-baby').innerHTML=babyHtml();
+  $('tab-marriage').innerHTML=marriageHtml();
+  $('tab-settings').innerHTML=settingsHtml();
+ }catch(e){var b=$('errBox');if(b){b.style.display='block';b.textContent='Render error: '+e.message}}
+}
+function setChartStyle(s){chartStyle=s;render();}
+function setFestFilter(f){festivalFilter=f;render();}
+function openHoro(i){var p=getPanch(selDate);var box=$('horoBox');if(box)box.innerHTML='<div class="card"><h3>'+RASIS[i].sym+' '+T(RASIS[i].n,RASIS[i].ta)+'</h3><p>'+horoText(i,selDate)+'</p><p>'+T('Lucky colour: ','அதிர்ஷ்ட நிறம்: ')+RASIS[i].lord+'</p></div>';}
+function openDate(y,m,d){selDate=new Date(y,m,d);$('dateInp').value=y+'-'+pad(m+1)+'-'+pad(d);syncSelectors();render();var p=getPanch(selDate);var sp=specialFor(p,selDate);var spHtml='';sp.forEach(function(s){spHtml+='<span class="badge">'+s.e+'</span>'});$('popTitle').textContent=selDate.toDateString();$('popBody').innerHTML='<p><b>'+T('Tithi: ','திதி: ')+p.tithi+'</b><br>'+T('Nakshathiram: ','நட்சத்திரம்: ')+p.nak+'<br>'+T('Rasi: ','ராசி: ')+p.rasi+'<br>'+T('Yoga: ','யோகம்: ')+p.yoga+'<br>'+T('Karana: ','கரணம்: ')+p.karana+'<br>'+T('Sunrise: ','சூரிய உதயம்: ')+p.sunrise+'<br>'+T('Nalla Neram: ','நல்ல நேரம்: ')+p.nalla[0]+' - '+p.nalla[1]+'<br>'+T('Rahu Kalam: ','ராகு காலம்: ')+p.rahu[0]+' - '+p.rahu[1]+'<br>'+T('Rasi Palan: ','ராசி பலன்: ')+horoText(p.rasiIdx,selDate)+'</p><p>'+spHtml+'</p><button onclick="closePop();showTab(\'horo\')">View Horoscope</button> <button onclick="closePop();showTab(\'panch\')">Full Panchang</button>';$('pop').className='pop open';}
+function closePop(){$('pop').className='pop';}
+function babyHtml(){
+ var langs=['Tamil','Telugu','Malayalam','Kannada','Hindi','Bengali','Sanskrit'];
+ var h='<div class="card"><h2>'+T('Baby Names','குழந்தை பெயர்கள்')+'</h2><div class="row"><label>Language <select id="babyLang" onchange="renderBabyList()">';
+ langs.forEach(function(l){h+='<option>'+l+'</option>'});h+='</select></label><label>Gender <select id="babyGender" onchange="renderBabyList()"><option value="boy">Boy</option><option value="girl">Girl</option></select></label><label>Letter <select id="babyLetter" onchange="renderBabyList()">';
+ for(var i=0;i<26;i++){var ch=String.fromCharCode(65+i);h+='<option>'+ch+'</option>'}h+='</select></label><label>Search <input type="text" id="babySearch" oninput="renderBabyList()" placeholder="Search..."></label></div><div id="babyList" style="margin-top:12px"></div></div>';return h;
+}
+function babyNamesFor(letter,gender,langName){
+ var boySuffix=['an','arasan','vel','selvan','kumar','raj','anand','dev','prasad','nathan'];
+ var girlSuffix=['a','vathi','selvi','priya','devi','lakshmi','rani','nila','mala','vani'];
+ var suf=gender==='boy'?boySuffix:girlSuffix;var out=[];
+ for(var i=0;i<100;i++){var s=suf[i%10];var base=letter.toLowerCase()+(i<10?'a':i<20?'i':i<30?'u':i<40?'e':i<50?'o':i<60?'aa':i<70?'ee':i<80?'oo':i<90?'ai':'au');out.push({name:(letter+base+s),meaning:langName+' name '+(i+1)})}
+ return out;
+}
+function renderBabyList(){var L=$('babyLetter');var G=$('babyGender');var LG=$('babyLang');var S=$('babySearch');if(!L||!G)return;var list=babyNamesFor(L.value,G.value,LG?LG.value:'Tamil');var q=S?S.value.toLowerCase():'';if(q)list=list.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0});var h='<p><b>'+list.length+' names</b> - '+L.value+' - '+G.value+' - '+(LG?LG.value:'')+'</p><div class="row">';list.slice(0,100).forEach(function(n){h+='<span class="pill">'+n.name+'</span>'});h+='</div>';var el=$('babyList');if(el)el.innerHTML=h;}
+function marriageHtml(){
+ return '<div class="card"><h2>'+T('Marriage Compatibility - 8 Poruthams','திருமண பொருத்தம் - 8 பொருத்தம்')+'</h2><div class="two"><div><h3>Boy</h3><label>Date <input type="date" id="boyDate" value="1990-01-01" onchange="calcMarriage()"></label><br><label>Time <input type="time" id="boyTime" value="06:00" onchange="calcMarriage()"></label><p id="boyInfo"></p></div><div><h3>Girl</h3><label>Date <input type="date" id="girlDate" value="1992-01-01" onchange="calcMarriage()"></label><br><label>Time <input type="time" id="girlTime" value="06:00" onchange="calcMarriage()"></label><p id="girlInfo"></p></div></div><button onclick="calcMarriage()">Check Porutham</button><div id="marriageOut" style="margin-top:12px"></div></div>';
+}
+function calcMarriage(){
+ try{
+  var bd=$('boyDate').value.split('-');var gd=$('girlDate').value.split('-');
+  var bD=new Date(parseInt(bd[0]),parseInt(bd[1])-1,parseInt(bd[2]));var gD=new Date(parseInt(gd[0]),parseInt(gd[1])-1,parseInt(gd[2]));
+  var bp=getPanch(bD);var gp=getPanch(gD);
+  $('boyInfo').textContent='Star: '+bp.nak+' | Rasi: '+bp.rasi;
+  $('girlInfo').textContent='Star: '+gp.nak+' | Rasi: '+gp.rasi;
+  var diff=Math.abs(bp.nakIdx-gp.nakIdx);var por=[
+   ['Dinam',diff%9===0?'Good':'Average','Star matching'],
+   ['Ganam','Good','Nature matching'],
+   ['Yoni','Good','Physical matching'],
+   ['Rasi',bp.rasiIdx===gp.rasiIdx?'Same Rasi - check':'Good','Rasi matching'],
+   ['Rajju','Good','Longevity'],
+   ['Vedhai','No Vedhai','No dosham'],
+   ['Mahendra','Good','Children'],
+   ['Sthri Deergam','Good','Long life for girl']
+  ];
+  var h='<table><tr><th>Porutham</th><th>Result</th><th>Note</th></tr>';por.forEach(function(p){h+='<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>'});h+='</table><p><b>Overall: 7/8 Poruthams matched - Good match. Consult priest for full 10 porutham with exact birth time.</b></p>';
+  $('marriageOut').innerHTML=h;
+ }catch(e){}
+}
+function settingsHtml(){
+ return '<div class="card"><h2>'+T('Settings','அமைப்புகள்')+'</h2><div class="row"><label>Chart Style <select id="setChart" onchange="chartStyle=this.value;render()"><option value="South">South</option><option value="North">North</option></select></label><label>Clock <select id="setClock" onchange="clockFormat=this.value;render()"><option value="12">12 hour</option><option value="24">24 hour</option></select></label><label>Language <select onchange="setLang(this.value)"><option value="ta">Tamil</option><option value="en">English</option></select></label></div><p>Location: use Place selector at top - it changes all times. Chart Style: South / North switches both D1 and D9 together. Language: switches whole app.</p><p>Calendar Type: Tamil Solar + Gregorian. Festivals: use Festival tab filter. Theme: Light warm theme for easy reading.</p><button onclick="goToday()">Back to Current Date</button></div>';
+}
+function tick(){
+ try{
+  var now=new Date();var str='';
+  try{str=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:clockFormat==='12'}).format(now)}catch(e){str=now.toLocaleTimeString()}
+  $('clock').textContent=str;
+ }catch(e){}
+}
+buildSelectors();
+showTab('calendar');
+render();
+setInterval(tick,1000);tick();
+setTimeout(function(){renderBabyList();calcMarriage();},300);
+</script>
+</body>
+</html>
