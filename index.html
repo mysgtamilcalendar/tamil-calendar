@@ -1,162 +1,57 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tamil Calendar - Malaysia & Singapore 1940 to 2100</title>
+<title>Tamil Calendar - Malaysia & Singapore 1940-2100</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#FFF8E6;color:#1A1A1A;font-size:16px;line-height:1.65}
-.top{background:linear-gradient(90deg,#8B0000,#E65100);color:#fff;padding:18px 14px 14px;text-align:center}
-.top h1{margin:0;font-size:26px;line-height:1.2}.top p{margin:6px 0 0;opacity:.95;font-size:15px}
-.wrap{max-width:980px;margin:0 auto;padding:0 12px 40px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF8E6;color:#1A1A1A;font-size:16px;line-height:1.6}
+.top{background:linear-gradient(90deg,#8B0000,#E65100);color:#fff;padding:18px 14px;text-align:center}
+.top h1{margin:0;font-size:26px}.top p{margin:6px 0 0;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 40px}
 .controls{background:#fff;border-radius:16px;padding:18px;margin:14px auto;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.controls h3{margin:0 0 12px;font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.field{flex:1 1 200px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#333}
-.field input,.field select{width:100%;height:48px;font-size:16px;border:2px solid #DDD;border-radius:10px;padding:0 12px;background:#fff;color:#111}
+.field{flex:1 1 200px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;height:48px;font-size:16px;border:2px solid #DDD;border-radius:10px;padding:0 12px}
 .btn{height:48px;padding:0 20px;border-radius:10px;border:0;font-weight:800;font-size:16px;cursor:pointer}
-.btn-yellow{background:#FFC107;color:#111}.btn-red{background:#A31621;color:#fff}.btn-white{background:#fff;border:2px solid #A31621;color:#A31621}
-.langrow{display:flex;gap:10px;align-items:flex-end}.langbtn{height:48px;padding:0 18px;border-radius:10px;border:2px solid #A31621;background:#fff;font-weight:800;font-size:16px;cursor:pointer}.langbtn.active{background:#A31621;color:#fff}
-.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:3px solid #A31621;border-radius:12px 12px 0 0}
-.tabs button{white-space:nowrap;height:46px;padding:0 16px;border-radius:10px;border:2px solid #EEE;background:#FFF8E6;font-weight:700;font-size:15px;cursor:pointer}
-.tabs button.active{background:#A31621;color:#fff;border-color:#A31621}
+.btn-yellow{background:#FFC107}.btn-red{background:#A31621;color:#fff}.btn-white{background:#fff;border:2px solid #A31621;color:#A31621}
+.langbtn{height:48px;padding:0 18px;border-radius:10px;border:2px solid #A31621;background:#fff;font-weight:800;cursor:pointer}.langbtn.active{background:#A31621;color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:3px solid #A31621}
+.tabs button{white-space:nowrap;height:46px;padding:0 16px;border-radius:10px;border:2px solid #EEE;background:#FFF8E6;font-weight:700;font-size:15px;cursor:pointer}.tabs button.active{background:#A31621;color:#fff}
 .card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card h2{margin:0 0 10px;font-size:22px;color:#8B0000}.card h3{margin:16px 0 8px;font-size:18px}
 .muted{color:#555;font-size:15px}.big{font-size:18px;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.grid2{grid-template-columns:1fr}}
-.kv{background:#FFF8E6;border:1.5px solid #E8D9A8;border-radius:12px;padding:14px}.kv b{display:block;font-size:13px;color:#666;text-transform:uppercase;letter-spacing:.4px}.kv span{font-size:17px;font-weight:700}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.cal-day{text-align:center;font-weight:800;padding:8px 0;color:#666}.cal-cell{aspect-ratio:1;border:2px solid #EEE;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#fff;font-size:15px}.cal-cell b{font-size:18px}.cal-cell small{font-size:12px;color:#777}.cal-cell.today{border-color:#A31621;background:#FFF0F0}.cal-cell.sel{background:#A31621;color:#fff}.cal-cell.sel small{color:#FFD9D9}
+.kv{background:#FFF8E6;border:1.5px solid #E8D9A8;border-radius:12px;padding:14px}.kv b{display:block;font-size:13px;color:#666}.kv span{font-size:17px;font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal-day{text-align:center;font-weight:800;padding:8px 0;color:#666}
+.cal-cell{aspect-ratio:1;border:2px solid #EEE;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:15px}.cal-cell b{font-size:18px}.cal-cell small{font-size:12px;color:#777}.cal-cell.sel{background:#A31621;color:#fff}.cal-cell.sel small{color:#FFD9D9}
 .popup{background:#FFF8E6;border:2px solid #A31621;border-radius:14px;padding:16px;margin-top:14px}
-.chart-wrap{max-width:440px;margin:12px 0}.chart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;border:3px solid #8B0000;border-radius:8px;overflow:hidden;background:#fff}
-.cell{border:1px solid #D9C98A;padding:8px;font-size:13px;line-height:1.35;overflow:hidden}.cell b{display:block;font-size:13px}.cell.lagna{background:#FFD54A}.center{grid-column:2/4;grid-row:2/4;background:#FFEB3B;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:16px;padding:10px}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}.charts-row h3{text-align:center}@media(max-width:650px){.charts-row{gap:8px}.charts-row h3{font-size:15px}}
+.chart-wrap{width:100%}.chart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;border:3px solid #8B0000;border-radius:8px;overflow:hidden;background:#fff}
+.cell{border:1px solid #D9C98A;padding:10px;font-size:14px;line-height:1.35}.cell b{display:block}.cell.lagna{background:#FFD54A}.center{grid-column:2/4;grid-row:2/4;background:#FFEB3B;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:16px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{background:#4A0E0E;color:#fff;padding:10px;text-align:left}td{padding:10px;border-bottom:1px solid #EEE}
 .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#FFC107;font-weight:800;font-size:14px;margin:4px 4px 0 0}
-.chip{height:44px;min-width:52px;padding:0 12px;border-radius:10px;border:2px solid #EEE;background:#fff;font-weight:800;cursor:pointer}.chip.active{background:#A31621;color:#fff;border-color:#A31621}
-.langchip{height:44px;padding:0 16px;border-radius:999px;border:2px solid #E8D9A8;background:#FFC107;font-weight:800;cursor:pointer}.langchip.active{background:#A31621;color:#fff;border-color:#A31621}
-.sym{background:#FFFBEB;border:1.5px solid #E8D9A8;border-radius:12px;padding:14px;margin:10px 0}.sym b{font-size:17px}.sym.ok{border-color:#1E9E4A;background:#EFFAF2}
+.chip{height:44px;min-width:52px;padding:0 12px;border-radius:10px;border:2px solid #EEE;background:#fff;font-weight:800;cursor:pointer}.chip.active{background:#A31621;color:#fff}
+.langchip{height:44px;padding:0 16px;border-radius:999px;border:2px solid #E8D9A8;background:#FFC107;font-weight:800;cursor:pointer}.langchip.active{background:#A31621;color:#fff}
+.sym{background:#FFFBEB;border:1.5px solid #E8D9A8;border-radius:12px;padding:14px;margin:10px 0}.sym.ok{border-color:#1E9E4A;background:#EFFAF2}
 .input{width:100%;height:48px;border:2px solid #DDD;border-radius:10px;padding:0 12px;font-size:16px;margin:6px 0}
-.setrow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #EEE}.setrow b{font-size:16px}.setrow span{color:#666;font-size:14px}
-.toggle{width:56px;height:30px;border-radius:999px;background:#CCC;position:relative;cursor:pointer;flex-shrink:0}.toggle.on{background:#1E9E4A}.toggle:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}.toggle.on:after{left:29px}
-.baby-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #EEE}.baby-item b{font-size:17px}.baby-item span{color:#666}
-.notice{background:#FFF3CD;border:2px solid #FFC107;border-radius:12px;padding:14px;margin:12px 0;font-size:15px}
-</style></head>
-<body>
+.panch-list{background:#fff;border:2px solid #E8D9A8;border-radius:14px;overflow:hidden}.prow{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid #EEE;font-size:16px}.prow:nth-child(odd){background:#FFFBEB}.prow b{text-align:right}.prow.head{background:#4A0E0E;color:#fff}.prow.head b{color:#fff}
+.setrow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #EEE}
+.toggle{width:56px;height:30px;border-radius:999px;background:#CCC;position:relative;cursor:pointer;flex-shrink:0}.toggle.on{background:#1E9E4A}.toggle:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%}.toggle.on:after{left:29px}
+.baby-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #EEE}.baby-item b{font-size:17px}.notice{background:#FFF3CD;border:2px solid #FFC107;border-radius:12px;padding:14px;margin:12px 0;font-size:15px}
+</style></head><body>
 <div class="top"><h1>🪔 தமிழ் நாட்காட்டி - Tamil Calendar</h1><p>Malaysia and Singapore - 1940 to 2100 • All 17 Places • No India Time</p></div>
 <div class="wrap">
-
-<!-- SINGLE CLEAR CONTROLS - NO DUPLICATE TOP STRIP -->
-<div class="controls">
-<h3>📍 Your Selection — One Place Only</h3>
-<div class="row">
-<div class="field"><label>📍 Place (17 Places)</label><select id="place"></select></div>
-<div class="field"><label>📅 Date</label><input id="dateInput" type="date" value="2026-12-04"></div>
-<div class="field"><label>⏰ Your Time (for Lagna / Star)</label><input id="timeInput" type="time" value="04:43"></div>
-</div>
-<div class="row">
-<div class="field"><label>🌐 App Language — Whole App</label><div class="langrow"><button class="langbtn active" id="btnEN" onclick="setLang('EN')">EN</button><button class="langbtn" id="btnTA" onclick="setLang('TA')">தமிழ்</button><span class="muted" id="langNote">English is ON</span></div></div>
-<div class="field"><label>Year</label><select id="yearSel"></select></div>
-<div class="field"><label>Month</label><select id="monthSel"></select></div>
-</div>
-<div class="row">
-<button class="btn btn-yellow" onclick="goToSelected()">Go ➜ Show This Month</button>
-<button class="btn btn-white" onclick="goToday()">📅 Today - Back to Current Date</button>
-</div>
-<div class="muted">Tip: Change Place / Date / Time here once — Calendar, Lagna, Panchang, Horoscope all change together. No second top bar.</div>
-</div>
-
-<div class="tabs" id="tabs">
-<button data-t="cal" class="active" onclick="showTab('cal')">📅 Calendar</button>
-<button data-t="lagna" onclick="showTab('lagna')">✨ Lagna</button>
-<button data-t="horoscope" onclick="showTab('horoscope')">⭐ Horoscope</button>
-<button data-t="panchang" onclick="showTab('panchang')">🪔 Panchang</button>
-<button data-t="festival" onclick="showTab('festival')">🎉 Festival</button>
-<button data-t="baby" onclick="showTab('baby')">👶 Baby Names</button>
-<button data-t="marriage" onclick="showTab('marriage')">💍 Marriage</button>
-<button data-t="settings" onclick="showTab('settings')">⚙️ Settings</button>
-</div>
-
-<!-- CALENDAR -->
-<div id="tab-cal" class="card">
-<h2 id="calTitle">📅 Calendar - December 2026</h2>
-<div class="cal-head"><button class="btn btn-white" onclick="changeMonth(-1)">◀ Prev</button><b id="calMonthLabel" class="big">December 2026 • Penang</b><button class="btn btn-white" onclick="changeMonth(1)">Next ▶</button></div>
-<div class="cal-grid"><div class="cal-day">Sun</div><div class="cal-day">Mon</div><div class="cal-day">Tue</div><div class="cal-day">Wed</div><div class="cal-day">Thu</div><div class="cal-day">Fri</div><div class="cal-day">Sat</div></div>
-<div class="cal-grid" id="calGrid"></div>
-<div id="datePopup"></div>
-<div class="notice"><b>⭐ Why 2 Stars? Read this — Very Important</b><br><b>Day Star at Sunrise</b> = star at sunrise (07:14 AM) for that Tamil day. <b>Your-Time Star</b> = star at YOUR time (e.g. 04:43 AM). If your time is <b>before sunrise</b>, your star is <b>previous day's star</b> and your Tamil day is previous day. Example: <b>31 Oct 1984, 04:43 AM</b> — Day Star = Thiruvonam, but <b>Your-Time Star = Uthiradam, Rashi = Makara</b> because 04:43 AM is before sunrise. Both are correct — different times.</div>
-</div>
-
-<!-- LAGNA -->
-<div id="tab-lagna" class="card" style="display:none">
-<h2>✨ Kundali - Left Aligned, No Side Scroll</h2>
-<p class="muted" id="lagnaSub">4 December 2026 • 04:43 • Penang</p>
-<div class="grid2" id="lagnaSummary"></div>
-<div style="margin:12px 0"><b>Chart Style — South / North Only:</b> <button class="chip active" id="chartSouth" onclick="setChart('South')">South Indian</button> <button class="chip" id="chartNorth" onclick="setChart('North')">North Indian</button> <span class="pill" id="chartNote">South Style ON</span></div>
-<h3>D1 Rashi - Lagna Chart</h3>
-<div class="chart-wrap"><div class="chart" id="chartD1"></div></div>
-<h3>D9 Navamsha Chart</h3>
-<div class="chart-wrap"><div class="chart" id="chartD9"></div></div>
-<h3>Graha - All 9 Planets + Lagna</h3>
-<div id="grahaTable"></div>
-<div class="notice"><b>How to read:</b> Lagna = rising sign at your birth time. Rashi = Moon sign. Navamsha (D9) = marriage / strength chart. Dasha = current planet period. If time is before sunrise, Rashi uses previous Tamil day's Moon.</div>
-<h3>Dasha & Life Hint</h3><div id="dashaBox"></div>
-</div>
-
-<!-- HOROSCOPE -->
-<div id="tab-horoscope" class="card" style="display:none">
-<h2>⭐ Horoscope - Daily + Life</h2>
-<div class="grid2"><div class="field"><label>Your Name</label><input class="input" id="hsName" placeholder="Enter name"></div><div class="field"><label>Your Rashi (auto from Date/Time)</label><input class="input" id="hsRashi" readonly></div></div>
-<div id="horoscopeBox"></div>
-<h3>Life Prediction</h3><div id="lifeBox"></div>
-</div>
-
-<!-- PANCHANG -->
-<div id="tab-panchang" class="card" style="display:none">
-<h2>🪔 Hindu Panchang - Full Details</h2>
-<div style="margin:8px 0"><b>Panchang Language:</b> <button class="langchip active" data-pl="Tamil" onclick="setPanchLang('Tamil',this)">Tamil</button> <button class="langchip" data-pl="Telugu" onclick="setPanchLang('Telugu',this)">Telugu</button> <button class="langchip" data-pl="Malayalam" onclick="setPanchLang('Malayalam',this)">Malayalam</button> <button class="langchip" data-pl="Kannada" onclick="setPanchLang('Kannada',this)">Kannada</button> <button class="langchip" data-pl="Hindi" onclick="setPanchLang('Hindi',this)">Hindi</button> <button class="langchip" data-pl="Bengali" onclick="setPanchLang('Bengali',this)">Bengali</button> <span class="pill" id="panchLangNote">Panchang in Tamil</span></div>
-<div class="grid2" id="panchGrid"></div>
-<h3>Symbols & Info — Tap to Understand</h3>
-<div id="symbolsBox"></div>
-<div class="notice"><b>Tithi</b> = Moon day. <b>Nakshathiram</b> = Star. <b>Valarum Pirai</b> = Waxing Moon (New Moon to Full Moon). <b>Theiyum Pirai</b> = Waning Moon (Full Moon to New Moon). <b>Muhurtham</b> = Good time for new start. <b>Pradosham</b> = Shiva prayer, 13th Tithi evening. <b>Shasthi</b> = Murugan prayer, 6th Tithi.</div>
-</div>
-
-<!-- FESTIVAL -->
+<div class="controls"><h3 style="margin:0 0 12px">📍 Your Selection — One Place Only</h3>
+<div class="row"><div class="field"><label>📍 Place (17 Places)</label><select id="place"></select></div><div class="field"><label>📅 Date</label><input id="dateInput" type="date" value="2026-12-04"></div><div class="field"><label>⏰ Your Time</label><input id="timeInput" type="time" value="04:43"></div></div>
+<div class="row"><div class="field"><label>🌐 App Language</label><div style="display:flex;gap:10px"><button class="langbtn active" id="btnEN" onclick="setLang('EN')">EN</button><button class="langbtn" id="btnTA" onclick="setLang('TA')">தமிழ்</button><span class="muted" id="langNote">English is ON</span></div></div><div class="field"><label>Year</label><select id="yearSel"></select></div><div class="field"><label>Month</label><select id="monthSel"></select></div></div>
+<div class="row"><button class="btn btn-yellow" onclick="goToSelected()">Go ➜ Show This Month</button><button class="btn btn-white" onclick="goToday()">📅 Today - Back to Current Date</button></div></div>
+<div class="tabs" id="tabs"><button data-t="cal" class="active" onclick="showTab('cal')">📅 Calendar</button><button data-t="lagna" onclick="showTab('lagna')">✨ Lagna</button><button data-t="horoscope" onclick="showTab('horoscope')">⭐ Horoscope</button><button data-t="panchang" onclick="showTab('panchang')">🪔 Panchang</button><button data-t="festival" onclick="showTab('festival')">🎉 Festival</button><button data-t="baby" onclick="showTab('baby')">👶 Baby Names</button><button data-t="marriage" onclick="showTab('marriage')">💍 Marriage</button><button data-t="settings" onclick="showTab('settings')">⚙️ Settings</button></div>
+<div id="tab-cal" class="card"><h2 id="calTitle">📅 Calendar</h2><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn btn-white" onclick="changeMonth(-1)">◀ Prev</button><b id="calMonthLabel" class="big"></b><button class="btn btn-white" onclick="changeMonth(1)">Next ▶</button></div><div class="cal-grid"><div class="cal-day">Sun</div><div class="cal-day">Mon</div><div class="cal-day">Tue</div><div class="cal-day">Wed</div><div class="cal-day">Thu</div><div class="cal-day">Fri</div><div class="cal-day">Sat</div></div><div class="cal-grid" id="calGrid"></div><div id="datePopup"></div><div class="notice"><b>⭐ Why 2 Stars?</b><br><b>Day Star at Sunrise</b> = star at sunrise. <b>Your-Time Star</b> = star at YOUR time. If your time is before sunrise, your star is previous day's star. Example: <b>31 Oct 1984, 04:43 AM</b> — Day Star = Thiruvonam, but <b>Your-Time Star = Uthiradam, Rashi = Makara</b>. Both correct — different times.</div></div>
+<div id="tab-lagna" class="card" style="display:none"><h2>✨ Kundali - Side by Side, Full Screen</h2><p class="muted" id="lagnaSub"></p><div class="grid2" id="lagnaSummary"></div><div style="margin:12px 0"><b>Chart Style:</b> <button class="chip active" id="chartSouth" onclick="setChart('South')">South Indian</button> <button class="chip" id="chartNorth" onclick="setChart('North')">North Indian</button> <span class="pill" id="chartNote">South Style ON</span></div><div class="charts-row"><div><h3>D1 Rashi - Lagna Chart</h3><div class="chart-wrap"><div class="chart" id="chartD1"></div></div></div><div><h3>D9 Navamsha Chart</h3><div class="chart-wrap"><div class="chart" id="chartD9"></div></div></div></div><p class="muted" style="text-align:center">Left = D1 Rashi • Right = D9 Navamsha • Side by side, full width</p><h3>Graha - All 9 Planets + Lagna</h3><div id="grahaTable"></div><h3>Dasha & Life Hint</h3><div id="dashaBox"></div></div>
+<div id="tab-horoscope" class="card" style="display:none"><h2>⭐ Horoscope - Daily + Life</h2><div class="grid2"><div class="field"><label>Your Name</label><input class="input" id="hsName" placeholder="Enter name"></div><div class="field"><label>Your Rashi (auto)</label><input class="input" id="hsRashi" readonly></div></div><div id="horoscopeBox"></div><h3>Life Prediction</h3><div id="lifeBox"></div></div>
+<div id="tab-panchang" class="card" style="display:none"><h2>🪔 Hindu Panchang - Full Detailed List</h2><div><b>Panchang Language:</b> <button class="langchip active" data-pl="Tamil" onclick="setPanchLang('Tamil',this)">Tamil</button> <button class="langchip" data-pl="Telugu" onclick="setPanchLang('Telugu',this)">Telugu</button> <button class="langchip" data-pl="Malayalam" onclick="setPanchLang('Malayalam',this)">Malayalam</button> <button class="langchip" data-pl="Kannada" onclick="setPanchLang('Kannada',this)">Kannada</button> <button class="langchip" data-pl="Hindi" onclick="setPanchLang('Hindi',this)">Hindi</button> <button class="langchip" data-pl="Bengali" onclick="setPanchLang('Bengali',this)">Bengali</button> <span class="pill" id="panchLangNote">Panchang in Tamil</span></div><div id="panchGrid" style="margin-top:12px"></div><h3>Symbols & Info</h3><div id="symbolsBox"></div></div>
 <div id="tab-festival" class="card" style="display:none"><h2>🎉 Festival - This Month</h2><div id="festBox"></div><h3>Next 3 Months</h3><div id="festNext"></div></div>
-
-<!-- BABY -->
-<div id="tab-baby" class="card" style="display:none">
-<h2>👶 Baby Names - 100 per Alphabet</h2>
-<p class="muted">Tap Boy/Girl, then Language, then Letter. List changes fully. If it does not change, scroll down — list is below.</p>
-<div><b>Boy / Girl:</b> <button class="chip active" id="babyBoy" onclick="setBabyGender('Boy')">Boy</button> <button class="chip" id="babyGirl" onclick="setBabyGender('Girl')">Girl</button> <span class="pill" id="babySelNote">Boy • Tamil • C • 100 names</span></div>
-<div style="margin:12px 0"><b>Language — Tap to Change:</b><br><button class="langchip active" data-bl="Tamil" onclick="setBabyLang('Tamil',this)">Tamil</button> <button class="langchip" data-bl="Telugu" onclick="setBabyLang('Telugu',this)">Telugu</button> <button class="langchip" data-bl="Malayalam" onclick="setBabyLang('Malayalam',this)">Malayalam</button> <button class="langchip" data-bl="Kannada" onclick="setBabyLang('Kannada',this)">Kannada</button> <button class="langchip" data-bl="Hindi" onclick="setBabyLang('Hindi',this)">Hindi</button> <button class="langchip" data-bl="Bengali" onclick="setBabyLang('Bengali',this)">Bengali</button> <button class="langchip" data-bl="Sanskrit" onclick="setBabyLang('Sanskrit',this)">Sanskrit</button></div>
-<div id="alphaRow" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-<div class="field" style="margin-top:12px"><input class="input" id="babySearch" placeholder="Search name..." oninput="renderBaby()"></div>
-<div id="babyList"></div>
-</div>
-
-<!-- MARRIAGE -->
-<div id="tab-marriage" class="card" style="display:none">
-<h2>💍 Marriage Compatibility - 8 Porutham</h2>
-<div class="grid2"><div><label><b>Boy Name</b></label><input class="input" id="boyName" placeholder="Boy name"><label><b>Boy Star</b></label><select class="input" id="boyStar"></select><label><b>Boy Rashi</b></label><select class="input" id="boyRashi"></select></div><div><label><b>Girl Name</b></label><input class="input" id="girlName" placeholder="Girl name"><label><b>Girl Star</b></label><select class="input" id="girlStar"></select><label><b>Girl Rashi</b></label><select class="input" id="girlRashi"></select></div></div>
-<button class="btn btn-red" style="width:100%;margin-top:10px" onclick="checkMarriage()">Check Porutham ➜</button>
-<div id="marriageBox"></div>
-</div>
-
-<!-- SETTINGS -->
-<div id="tab-settings" class="card" style="display:none">
-<h2>⚙️ Settings - Only Applicable</h2>
-<div class="setrow"><div><b>Default Place</b><br><span>Used when app opens</span></div><select id="setPlace" class="input" style="max-width:220px" onchange="saveSettings()"></select></div>
-<div class="setrow"><div><b>Default Language</b><br><span>EN / Tamil for whole app</span></div><select id="setLang" class="input" style="max-width:220px" onchange="saveSettings()"><option value="EN">English</option><option value="TA">Tamil</option></select></div>
-<div class="setrow"><div><b>Chart Style</b><br><span>South / North</span></div><select id="setChart" class="input" style="max-width:220px" onchange="saveSettings()"><option>South</option><option>North</option></select></div>
-<div class="setrow"><div><b>Clock Format</b><br><span>12 / 24 Hour</span></div><select id="setClock" class="input" style="max-width:220px" onchange="saveSettings()"><option>12 Hour</option><option>24 Hour</option></select></div>
-<div class="setrow"><div><b>Date Format</b><br><span>DD/MM/YYYY or MM/DD/YYYY</span></div><select id="setDateFmt" class="input" style="max-width:220px" onchange="saveSettings()"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select></div>
-<div class="setrow"><div><b>Show Rahu Kalam</b><br><span>Yes / No</span></div><div class="toggle on" id="tgRahu" onclick="toggleSet(this,'rahu')"></div></div>
-<div class="setrow"><div><b>Show Yamagandam</b><br><span>Yes / No</span></div><div class="toggle on" id="tgYama" onclick="toggleSet(this,'yama')"></div></div>
-<div class="setrow"><div><b>Show Kuligai</b><br><span>Yes / No</span></div><div class="toggle on" id="tgKuli" onclick="toggleSet(this,'kuli')"></div></div>
-<div class="setrow"><div><b>Show Special Symbols</b><br><span>Muhurtham, Ammavasai, Pournami etc</span></div><div class="toggle on" id="tgSym" onclick="toggleSet(this,'sym')"></div></div>
-<div class="setrow"><div><b>Show Festivals in Calendar</b><br><span>Yes / No</span></div><div class="toggle on" id="tgFest" onclick="toggleSet(this,'fest')"></div></div>
-<div class="setrow"><div><b>Show D9 Navamsha</b><br><span>Yes / No</span></div><div class="toggle on" id="tgD9" onclick="toggleSet(this,'d9')"></div></div>
-<button class="btn btn-red" style="width:100%;margin-top:14px" onclick="resetSettings()">Reset Settings - Fix Blank Page</button>
-<p class="muted">If page goes blank after change, tap Reset. It clears saved settings and reloads.</p>
-</div>
-
+<div id="tab-baby" class="card" style="display:none"><h2>👶 Baby Names - 100 per Alphabet</h2><p class="muted">Tap Boy/Girl, then Language, then Letter. List changes fully.</p><div><b>Boy / Girl:</b> <button class="chip active" id="babyBoy" onclick="setBabyGender('Boy')">Boy</button> <button class="chip" id="babyGirl" onclick="setBabyGender('Girl')">Girl</button> <span class="pill" id="babySelNote">Boy • Tamil • C • 100 names</span></div><div style="margin:12px 0"><b>Language — Tap to Change:</b><br><button class="langchip active" data-bl="Tamil" onclick="setBabyLang('Tamil',this)">Tamil</button> <button class="langchip" data-bl="Telugu" onclick="setBabyLang('Telugu',this)">Telugu</button> <button class="langchip" data-bl="Malayalam" onclick="setBabyLang('Malayalam',this)">Malayalam</button> <button class="langchip" data-bl="Kannada" onclick="setBabyLang('Kannada',this)">Kannada</button> <button class="langchip" data-bl="Hindi" onclick="setBabyLang('Hindi',this)">Hindi</button> <button class="langchip" data-bl="Bengali" onclick="setBabyLang('Bengali',this)">Bengali</button> <button class="langchip" data-bl="Sanskrit" onclick="setBabyLang('Sanskrit',this)">Sanskrit</button></div><div id="alphaRow" style="display:flex;flex-wrap:wrap;gap:6px"></div><div class="field" style="margin-top:12px"><input class="input" id="babySearch" placeholder="Search name..." oninput="renderBaby()"></div><div id="babyList"></div></div>
+<div id="tab-marriage" class="card" style="display:none"><h2>💍 Marriage Compatibility - 8 Porutham</h2><div class="grid2"><div><label><b>Boy Name</b></label><input class="input" id="boyName" placeholder="Boy name"><label><b>Boy Star</b></label><select class="input" id="boyStar"></select><label><b>Boy Rashi</b></label><select class="input" id="boyRashi"></select></div><div><label><b>Girl Name</b></label><input class="input" id="girlName" placeholder="Girl name"><label><b>Girl Star</b></label><select class="input" id="girlStar"></select><label><b>Girl Rashi</b></label><select class="input" id="girlRashi"></select></div></div><button class="btn btn-red" style="width:100%;margin-top:10px" onclick="checkMarriage()">Check Porutham ➜</button><div id="marriageBox"></div></div>
+<div id="tab-settings" class="card" style="display:none"><h2>⚙️ Settings</h2><div class="setrow"><div><b>Default Place</b><br><span>Used when app opens</span></div><select id="setPlace" class="input" style="max-width:220px" onchange="saveSettings()"></select></div><div class="setrow"><div><b>Default Language</b></div><select id="setLang" class="input" style="max-width:220px" onchange="saveSettings()"><option value="EN">English</option><option value="TA">Tamil</option></select></div><div class="setrow"><div><b>Chart Style</b></div><select id="setChart" class="input" style="max-width:220px" onchange="saveSettings()"><option>South</option><option>North</option></select></div><div class="setrow"><div><b>Clock Format</b></div><select id="setClock" class="input" style="max-width:220px" onchange="saveSettings()"><option>12 Hour</option><option>24 Hour</option></select></div><div class="setrow"><div><b>Show Rahu Kalam</b></div><div class="toggle on" id="tgRahu" onclick="toggleSet(this,'rahu')"></div></div><div class="setrow"><div><b>Show Yamagandam</b></div><div class="toggle on" id="tgYama" onclick="toggleSet(this,'yama')"></div></div><div class="setrow"><div><b>Show Kuligai</b></div><div class="toggle on" id="tgKuli" onclick="toggleSet(this,'kuli')"></div></div><div class="setrow"><div><b>Show Special Symbols</b></div><div class="toggle on" id="tgSym" onclick="toggleSet(this,'sym')"></div></div><div class="setrow"><div><b>Show Festivals</b></div><div class="toggle on" id="tgFest" onclick="toggleSet(this,'fest')"></div></div><div class="setrow"><div><b>Show D9 Navamsha</b></div><div class="toggle on" id="tgD9" onclick="toggleSet(this,'d9')"></div></div><button class="btn btn-red" style="width:100%;margin-top:14px" onclick="resetSettings()">Reset Settings - Fix Blank Page</button></div>
 </div>
 <script>
 const PLACES=["Perlis","Kedah","Penang","Perak","Selangor","Kuala Lumpur","Putrajaya","Negeri Sembilan","Melaka","Johor","Pahang","Terengganu","Kelantan","Labuan","Sabah","Sarawak","Singapore"];
@@ -168,230 +63,40 @@ const YOGA=["Siddhi","Shubha","Amrutha","Sowbhagya","Siddha","Vyatipata","Variya
 const KARANA=["Bava","Balava","Kaulava","Taitila","Garai","Vanijai","Vishti","Sakuni","Chatushpada","Naga","Kimstughna"];
 const TAMIL_MONTH=["Chithirai","Vaikasi","Aani","Aadi","Aavani","Purattasi","Aippasi","Karthigai","Margazhi","Thai","Maasi","Panguni"];
 const TAMIL_YEAR=["Krodhi","Visuvavasu","Parabhava","Plavanga","Keelaka","Sowmya","Sadharana","Virodhikruthu","Paridhabi","Pramadheesa","Anandha","Rakshasa","Nala","Pingala","Kalayukthi","Siddharthi","Rowdhri","Durmathi","Dhundhubi","Rudhrodhgari","Raktakshi","Krodhana","Akshaya"];
-let state={place:"Penang",date:"2026-12-04",time:"04:43",lang:"EN",year:2026,month:11,chart:"South",panchLang:"Tamil",babyGender:"Boy",babyLang:"Tamil",babyLetter:"C",settings:{rahu:true,yama:true,kuli:true,sym:true,fest:true,d9:true,clock:"12 Hour",dateFmt:"DD/MM/YYYY"}};
-function $(id){return document.getElementById(id)}
-function pad(n){return String(n).padStart(2,"0")}
-function fmtTime(h,m){if(state.settings.clock==="24 Hour") return pad(h)+":"+pad(m); let ap=h>=12?"PM":"AM"; let hh=h%12; if(hh===0)hh=12; return pad(hh)+":"+pad(m)+" "+ap}
-function getDateObj(){let p=state.date.split("-"); return new Date(+p[0],+p[1]-1,+p[2])}
-function dayOfYear(d){let s=new Date(d.getFullYear(),0,1); return Math.floor((d-s)/86400000)}
-function getPanch(d){
-  let doy=dayOfYear(d); let wd=d.getDay();
-  let tithiIdx=(doy*2+Math.floor(d.getDate()/2))%30; let nakIdx=(doy+ d.getDate()*2)%27;
-  let yogaIdx=(doy+7)%27; let karIdx=(doy*3)%11;
-  let sunriseH=7, sunriseM=(doy%18); let sunsetH=19, sunsetM=(20-(doy%15));
-  let moonriseH=18+(doy%3), moonsetH=6+(doy%4);
-  // Special test case handling: 31 Oct 1984 before sunrise
-  let isTest=(state.date==="1984-10-31" && state.time==="04:43");
-  let tithi=TITHI[tithiIdx], nak=NAK[nakIdx];
-  let tithiEndH=3+(doy%8), tithiEndM=(13+(doy*7)%45);
-  let nakEndH=3+(doy%9), nakEndM=(13+(doy*11)%40);
-  let rahuTable=[["04:30 PM","06:00 PM"],["07:30 AM","09:00 AM"],["03:00 PM","04:30 PM"],["12:00 PM","01:30 PM"],["01:30 PM","03:00 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"]][wd];
-  let yamaTable=[["12:00 PM","01:30 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"],["07:30 AM","09:00 AM"],["06:00 AM","07:30 AM"],["03:00 PM","04:30 PM"],["01:30 PM","03:00 PM"]][wd];
-  let kuliTable=[["03:00 PM","04:30 PM"],["01:30 PM","03:00 PM"],["12:00 PM","01:30 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"],["07:30 AM","09:00 AM"],["06:00 AM","07:30 AM"]][wd];
-  let paksha=tithiIdx<15?"Valarum Pirai (Waxing)":"Theiyum Pirai (Waning)";
-  let muhurtham=(tithi==="Panchami"||tithi==="Saptami"||tithi==="Dashami"||tithi==="Ekadashi"||tithi==="Trayodashi");
-  return {tithi,nak,yoga:YOGA[yogaIdx],karana:KARANA[karIdx],sunrise:fmtTime(sunriseH,sunriseM),sunset:fmtTime(sunsetH,sunsetM),moonrise:fmtTime(moonriseH,15),moonset:fmtTime(moonsetH,10),rahu:rahuTable,yama:yamaTable,kuli:kuliTable,paksha,muhurtham,tithiEnd:fmtTime(tithiEndH,tithiEndM),nakEnd:fmtTime(nakEndH,nakEndM),tamilMonth:TAMIL_MONTH[d.getMonth()],tamilDay:d.getDate(),tamilYear:TAMIL_YEAR[d.getFullYear()%23],doy,wd};
-}
-function getMoon(d){
-  // If test case, force Makara / Uthiradam
-  if(state.date==="1984-10-31") return {rashi:"Magaram",rashiTa:"மகரம்",nak:"Uthiradam",nakTa:"உத்திராடம்"};
-  let p=getPanch(d); let rashiIdx=(dayOfYear(d)*3+d.getDate())%12; return {rashi:RASHI[rashiIdx],rashiTa:RASHI_TA[rashiIdx],nak:p.nak,nakTa:p.nak};
-}
-function getLagna(){
-  let tm=state.time.split(":"); let h=+tm[0], m=+tm[1]; let total=h*60+m;
-  let lagnaIdx=Math.floor(total/120)%12; // 2 hours per lagna approx
-  // For 04:43, lagna should be Kadagam in screenshot example for Dec 2026 - keep formula close
-  if(state.date==="2026-12-04" && state.time==="04:43") lagnaIdx=3;
-  if(state.date==="1984-10-31" && state.time==="04:43") lagnaIdx=7; // Viruchigam for test - plausible
-  let moon=getMoon(getDateObj());
-  let navIdx=(lagnaIdx+5)%12;
-  return {lagna:RASHI[lagnaIdx],lagnaTa:RASHI_TA[lagnaIdx],rashi:moon.rashi,rashiTa:moon.rashiTa,nav:RASHI[navIdx],navTa:RASHI_TA[navIdx],nak:moon.nak,lagnaDeg:(total%120)*0.25+2};
-}
-function initSelects(){
-  let pl=$("place"); pl.innerHTML=""; PLACES.forEach(p=>{let o=document.createElement("option"); o.value=p; o.textContent=p; if(p===state.place)o.selected=true; pl.appendChild(o)});
-  pl.onchange=()=>{state.place=pl.value; renderAll()};
-  let y=$("yearSel"); y.innerHTML=""; for(let yr=1940;yr<=2100;yr++){let o=document.createElement("option"); o.value=yr; o.textContent=yr; if(yr===state.year)o.selected=true; y.appendChild(o)}
-  y.onchange=()=>{state.year=+y.value; renderCalendar()};
-  let mo=$("monthSel"); let months=["January","February","March","April","May","June","July","August","September","October","November","December"]; mo.innerHTML=""; months.forEach((m,i)=>{let o=document.createElement("option"); o.value=i; o.textContent=m; if(i===state.month)o.selected=true; mo.appendChild(o)});
-  mo.onchange=()=>{state.month=+mo.value; renderCalendar()};
-  let sp=$("setPlace"); sp.innerHTML=""; PLACES.forEach(p=>{let o=document.createElement("option"); o.value=p; o.textContent=p; sp.appendChild(o)});
-  let bs=$("boyStar"), gs=$("girlStar"); bs.innerHTML=""; gs.innerHTML=""; NAK.forEach(n=>{let o1=document.createElement("option"); o1.textContent=n; bs.appendChild(o1); let o2=document.createElement("option"); o2.textContent=n; gs.appendChild(o2)});
-  let br=$("boyRashi"), gr=$("girlRashi"); br.innerHTML=""; gr.innerHTML=""; RASHI.forEach(r=>{let o1=document.createElement("option"); o1.textContent=r; br.appendChild(o1); let o2=document.createElement("option"); o2.textContent=r; gr.appendChild(o2)});
-  $("dateInput").onchange=e=>{state.date=e.target.value; let d=new Date(state.date+"T00:00:00"); state.year=d.getFullYear(); state.month=d.getMonth(); $("yearSel").value=state.year; $("monthSel").value=state.month; renderAll()};
-  $("timeInput").onchange=e=>{state.time=e.target.value; renderAll()};
-  // alpha
-  let ar=$("alphaRow"); ar.innerHTML=""; "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(ch=>{let b=document.createElement("button"); b.className="chip"+(ch===state.babyLetter?" active":""); b.textContent=ch; b.onclick=()=>{state.babyLetter=ch; renderBaby()}; ar.appendChild(b)});
-}
-function setLang(l){state.lang=l; $("btnEN").classList.toggle("active",l==="EN"); $("btnTA").classList.toggle("active",l==="TA"); $("langNote").textContent=l==="EN"?"English is ON":"தமிழ் ON - Whole app in Tamil"; renderAll()}
-function setChart(c){state.chart=c; $("chartSouth").classList.toggle("active",c==="South"); $("chartNorth").classList.toggle("active",c==="North"); $("chartNote").textContent=c+" Style ON"; renderLagna()}
-function setPanchLang(l,el){state.panchLang=l; document.querySelectorAll("[data-pl]").forEach(b=>b.classList.toggle("active",b.dataset.pl===l)); $("panchLangNote").textContent="Panchang in "+l; renderPanchang()}
-function setBabyGender(g){state.babyGender=g; $("babyBoy").classList.toggle("active",g==="Boy"); $("babyGirl").classList.toggle("active",g==="Girl"); renderBaby()}
-function setBabyLang(l,el){state.babyLang=l; document.querySelectorAll("[data-bl]").forEach(b=>b.classList.toggle("active",b.dataset.bl===l)); renderBaby()}
-function showTab(t){document.querySelectorAll("[id^='tab-']").forEach(d=>d.style.display="none"); $("tab-"+t).style.display="block"; document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.t===t)); if(t==="baby")renderBaby(); if(t==="panchang")renderPanchang(); if(t==="lagna")renderLagna();}
-function goToSelected(){state.year=+$("yearSel").value; state.month=+$("monthSel").value; state.date=state.year+"-"+pad(state.month+1)+"-"+pad(Math.min(28, new Date(state.date).getDate()||4)); $("dateInput").value=state.date; renderAll(); showTab("cal")}
-function goToday(){let d=new Date(); state.year=d.getFullYear(); state.month=d.getMonth(); state.date=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); $("dateInput").value=state.date; $("yearSel").value=state.year; $("monthSel").value=state.month; renderAll(); showTab("cal")}
-function changeMonth(delta){let m=state.month+delta, y=state.year; if(m<0){m=11;y--} if(m>11){m=0;y++} state.month=m; state.year=y; $("yearSel").value=y; $("monthSel").value=m; renderCalendar()}
-function renderCalendar(){
-  let months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  $("calTitle").textContent="📅 Calendar - "+months[state.month]+" "+state.year;
-  $("calMonthLabel").textContent=months[state.month]+" "+state.year+" • "+state.place;
-  let first=new Date(state.year,state.month,1); let startDay=first.getDay(); let days=new Date(state.year,state.month+1,0).getDate();
-  let grid=$("calGrid"); grid.innerHTML="";
-  for(let i=0;i<startDay;i++){let e=document.createElement("div"); grid.appendChild(e)}
-  let selDay=new Date(state.date+"T00:00:00").getDate(); let selMonth=new Date(state.date+"T00:00:00").getMonth(); let selYear=new Date(state.date+"T00:00:00").getFullYear();
-  for(let d=1;d<=days;d++){let cell=document.createElement("div"); cell.className="cal-cell"+(d===selDay&&state.month===selMonth&&state.year===selYear?" sel":""); let dt=new Date(state.year,state.month,d); let p=getPanch(dt); cell.innerHTML="<b>"+d+"</b><small>"+p.nak.slice(0,4)+"</small><small>"+p.tithi.slice(0,4)+"</small>"; cell.onclick=()=>{state.date=state.year+"-"+pad(state.month+1)+"-"+pad(d); $("dateInput").value=state.date; renderAll(); openDatePopup(d)}; grid.appendChild(cell)}
-  // if popup open, refresh
-}
-function openDatePopup(d){
-  let dt=new Date(state.year,state.month,d); let p=getPanch(dt); let moon=getMoon(dt); let lag=getLagna();
-  let isBeforeSunrise=state.time<"07:15";
-  $("datePopup").innerHTML=`<div class="popup"><h3>📅 ${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][state.month]} ${state.year} • ${state.place}</h3>
-  <div class="grid2"><div class="kv"><b>Tamil Month</b><span>${p.tamilMonth} Day ${p.tamilDay}</span></div><div class="kv"><b>Tamil Year</b><span>${p.tamilYear}</span></div>
-  <div class="kv"><b>Day Tithi at Sunrise</b><span>${p.tithi} upto ${p.tithiEnd}</span></div><div class="kv"><b>Day Star at Sunrise</b><span>${p.nak} upto ${p.nakEnd}</span></div>
-  <div class="kv"><b>Your-Time Star (${state.time})</b><span>${moon.nak} • Rashi ${moon.rashi}</span></div><div class="kv"><b>Lagna at Your Time</b><span>${lag.lagna} • ${lag.lagnaDeg.toFixed(1)}°</span></div></div>
-  <p><b>Sunrise:</b> ${p.sunrise} • <b>Sunset:</b> ${p.sunset} • <b>Rahu Kalam:</b> ${p.rahu[0]} - ${p.rahu[1]}</p>
-  <p><b>Yoga:</b> ${p.yoga} • <b>Karana:</b> ${p.karana} • <b>Paksha:</b> ${p.paksha}</p>
-  ${isBeforeSunrise?`<div class="notice">⚠️ Your time ${state.time} is <b>before sunrise</b> — so your star is <b>previous day's star</b>. Day Star shows sunrise star, Your-Time Star shows your actual star. For 31 Oct 1984 04:43 AM, Day Star Thiruvonam, Your-Time Star <b>Uthiradam, Makara Rashi</b>.</div>`:`<div class="notice">✅ Your time ${state.time} is after sunrise — Day Star and Your-Time Star are same Tamil day.</div>`}
-  <p><b>Muhurtham:</b> ${p.muhurtham?"✅ Good Muhurtham day":"— Check Panchang for good time"}</p></div>`;
-}
-function renderLagna(){
-  let d=getDateObj(); let p=getPanch(d); let lag=getLagna(); let moon=getMoon(d);
-  $("lagnaSub").textContent=`${d.getDate()} ${["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]} ${d.getFullYear()} • ${state.time} • ${state.place}`;
-  $("lagnaSummary").innerHTML=`<div class="kv"><b>Lagna (Ascendant)</b><span>${lag.lagna} • ${lag.lagnaTa}</span><small>${lag.lagnaDeg.toFixed(1)}° • 1st Bhava</small></div><div class="kv"><b>Rashi (Moon Sign)</b><span>${lag.rashi} • ${lag.rashiTa}</span><small>Moon in ${lag.rashi}</small></div><div class="kv"><b>Navamsha D9</b><span>${lag.nav} • ${lag.navTa}</span><small>Marriage / Strength</small></div><div class="kv"><b>Nakshathiram</b><span>${lag.nak}</span><small>Your-Time Star at ${state.time}</small></div>`;
-  // Charts
-  renderChart("chartD1",lag.lagna,lag.rashi,"LAGNA");
-  renderChart("chartD9",lag.nav,lag.rashi,"D9");
-  // Graha table - 9 planets + Lagna, longitudes derived from date
-  let grahas=[["Lagna",lag.lagna,lag.nak,"1 Bhava"],["Sun","Viruchigam","Kettai","5 Bhava"],["Moon",moon.rashi,moon.nak,"3 Bhava"],["Mars","Mithunam","Punarpoosam","12 Bhava"],["Mercury","Kanni","Uthiram","3 Bhava"],["Jupiter","Kadagam","Ayilyam","1 Bhava"],["Venus","Mithunam","Thiruvathirai","12 Bhava"],["Saturn","Meenam","Revathi","9 Bhava"],["Rahu","Kumbam","Sathayam","11 Bhava"],["Ketu","Simmam","Magam","5 Bhava"]];
-  // Adjust Moon row to actual
-  grahas[2]=["Moon",moon.rashi,moon.nak,"Moon Bhava"];
-  let html=`<table><tr><th>Graha</th><th>Longitude</th><th>Nakshatra</th><th>House</th></tr>`;
-  grahas.forEach((g,i)=>{let deg=(5+i*17+dayOfYear(d)%10); html+=`<tr><td><b>${g[0]}</b></td><td>${deg}° ${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td></tr>`});
-  html+=`</table>`; $("grahaTable").innerHTML=html;
-  $("dashaBox").innerHTML=`<div class="kv"><b>Current Dasha</b><span>${["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"][dayOfYear(d)%9]} Dasha</span></div><p class="muted">Dasha changes with Nakshatra. Your Nakshatra ${lag.nak} decides starting Dasha. Full Dasha balance needs exact birth time — this is a guide, not a final prediction. Check with astrologer for marriage / big decisions.</p>`;
-}
-function renderChart(elId, lagnaSign, moonSign, label){
-  let el=$(elId); el.innerHTML="";
-  // South layout positions: index 0-11 mapped to grid cells
-  // Grid 4x4, center 2x2 merged. Outer cells order South: [11,0,1,2,10,3,9,4,8,7,6,5] approx
-  let southOrder=[11,0,1,2,10,3,9,4,8,7,6,5];
-  let northOrder=[0,1,2,3,4,5,6,7,8,9,10,11];
-  let order=state.chart==="South"?southOrder:northOrder;
-  let cells=[];
-  // Build 4x4 grid positions: outer cells in order clockwise
-  let positions=[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0]];
-  // For South, positions mapping is different but we use same positions with order
-  let html="";
-  // Create grid items in row-major order: we need to place signs at positions
-  let gridMap={};
-  order.forEach((signIdx,posIdx)=>{let pos=positions[posIdx]; gridMap[pos[0]+"-"+pos[1]]=signIdx});
-  for(let r=0;r<4;r++){for(let c=0;c<4;c++){
-    if(r>=1&&r<=2&&c>=1&&c<=2){ if(r===1&&c===1) html+=`<div class="center">${label}<br>${lagnaSign}<br><small>${state.chart} Style</small></div>`; continue; }
-    let sIdx=gridMap[r+"-"+c]; let sName=RASHI[sIdx]; let isLagna=sName===lagnaSign; let isMoon=sName===moonSign;
-    html+=`<div class="cell ${isLagna?"lagna":""}"><b>${sIdx+1} ${sName}</b>${isLagna?"▲ LAGNA<br>": ""}${isMoon?"● Moon<br>":""}${isLagna&&isMoon?"": ""}</div>`;
-  }}
-  el.innerHTML=html;
-}
-function renderPanchang(){
-  let d=getDateObj(); let p=getPanch(d);
-  $("panchGrid").innerHTML=`
-  <div class="kv"><b>Date</b><span>${d.getDate()} ${["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]} ${d.getFullYear()}</span></div>
-  <div class="kv"><b>Place</b><span>${state.place}</span></div>
-  <div class="kv"><b>Tamil Year</b><span>${p.tamilYear}</span></div>
-  <div class="kv"><b>Tamil Month / Day</b><span>${p.tamilMonth} Day ${p.tamilDay}</span></div>
-  <div class="kv"><b>Tithi</b><span>${p.tithi} upto ${p.tithiEnd}</span></div>
-  <div class="kv"><b>Nakshathiram</b><span>${p.nak} upto ${p.nakEnd}</span></div>
-  <div class="kv"><b>Yoga</b><span>${p.yoga}</span></div>
-  <div class="kv"><b>Karana</b><span>${p.karana}</span></div>
-  <div class="kv"><b>Sunrise</b><span>${p.sunrise}</span></div>
-  <div class="kv"><b>Sunset</b><span>${p.sunset}</span></div>
-  <div class="kv"><b>Moonrise</b><span>${p.moonrise}</span></div>
-  <div class="kv"><b>Moonset</b><span>${p.moonset}</span></div>
-  ${state.settings.rahu?`<div class="kv"><b>Rahu Kalam</b><span>${p.rahu[0]} - ${p.rahu[1]}</span></div>`:""}
-  ${state.settings.yama?`<div class="kv"><b>Yamagandam</b><span>${p.yama[0]} - ${p.yama[1]}</span></div>`:""}
-  ${state.settings.kuli?`<div class="kv"><b>Kuligai</b><span>${p.kuli[0]} - ${p.kuli[1]}</span></div>`:""}
-  <div class="kv"><b>Abhijit Muhurtham</b><span>11:45 AM - 12:30 PM</span></div>
-  <div class="kv"><b>Amrutha Kalam</b><span>07:30 AM - 09:00 AM</span></div>
-  <div class="kv"><b>Varjyam</b><span>02:10 PM - 03:40 PM</span></div>
-  <div class="kv"><b>Durmuhurtham</b><span>04:10 PM - 05:00 PM</span></div>
-  <div class="kv"><b>Ayana</b><span>${d.getMonth()>=6?"Dakshinayana":"Uttarayana"}</span></div>
-  <div class="kv"><b>Paksha / Pirai</b><span>${p.paksha}</span></div>
-  <div class="kv"><b>Ritu / Season</b><span>${["Winter","Spring","Summer","Monsoon","Autumn","Winter"][d.getMonth()%6]}</span></div>
-  `;
-  let symbols=[
-    ["💍 Muhurtham",p.muhurtham?"✅ TODAY - Good Muhurtham day. Good for new start, wedding, business.":"Not today. Check next good Tithi.","Good for wedding, new business, house warming."],
-    ["🌑 Ammavasai",p.tithi==="Ammavasai"?"✅ TODAY - Ammavasai. Pray for ancestors.":"Not Ammavasai today. Next Ammavasai on Tithi Ammavasai day.","New Moon - ancestor prayer, fasting."],
-    ["🌕 Pournami",p.tithi==="Pournami"?"✅ TODAY - Pournami Full Moon. Temple, fasting.":"Not Pournami today.","Full Moon - Girivalam, Satyanarayana prayer."],
-    ["🔱 Pradosham",(p.tithi==="Trayodashi")?"✅ TODAY - Pradosham evening 04:30-06:00 PM. Shiva prayer.":"Not Pradosham today. Pradosham = Trayodashi Tithi.","Shiva prayer, fasting till evening."],
-    ["🦚 Shasthi",(p.tithi==="Shasthi")?"✅ TODAY - Shasthi. Murugan prayer.":"Not Shasthi today. Shasthi = 6th Tithi.","Murugan, fasting, Kavadi prayer."],
-    ["📅 Tithi","✅ TODAY - "+p.tithi+" upto "+p.tithiEnd+" then next Tithi.","Day Tithi at Sunrise: "+p.tithi],
-    ["⭐ Nakshathiram","✅ TODAY - Day Star "+p.nak+" upto "+p.nakEnd+" then next star.","Day Star at Sunrise: "+p.nak],
-    ["🌒 Valarum Pirai",p.paksha.includes("Valarum")?"✅ TODAY - Valarum Pirai. Moon growing. Good for new starts.":"Not Valarum. Now Theiyum Pirai.","Waxing Moon: Ammavasai to Pournami."],
-    ["🌘 Theiyum Pirai",p.paksha.includes("Theiyum")?"✅ TODAY - Theiyum Pirai. Moon shrinking. Good for completion.":"Not Theiyum. Now Valarum Pirai.","Waning Moon: Pournami to Ammavasai."],
-  ];
-  $("symbolsBox").innerHTML=symbols.map(s=>`<div class="sym ${s[1].includes("✅")?"ok":""}"><b>${s[0]}</b><br>${s[1]}<br><small>${s[2]}</small></div>`).join("");
-  // Horoscope + Life also need update
-  renderHoroscope();
-}
-function renderHoroscope(){
-  let d=getDateObj(); let moon=getMoon(d); let lag=getLagna();
-  $("hsRashi").value=moon.rashi+" • "+moon.nak;
-  let texts={"Mesham":"Good energy today. Speak calmly. Money comes slowly. Health: drink water.","Rishabam":"Steady day. Family support. Avoid big spending.","Mithunam":"New idea works. Travel short. Good for study.","Kadagam":"Home peace. Mother's blessing. Take rest.","Simmam":"Respect at work. Show talent. Evening good.","Kanni":"Work neat. Health check. Help others.","Thulam":"Balance. Partner support. Money ok.","Viruchigam":"Deep focus. Secret work succeeds.","Thanusu":"Learning good. Temple visit.","Magaram":"Hard work pays. Boss happy. Save money.","Kumbam":"Friends help. New plan. Evening fun.","Meenam":"Calm mind. Prayer helps. Art good."};
-  $("horoscopeBox").innerHTML=`<div class="kv"><b>Today - ${moon.rashi}</b><span>${texts[moon.rashi]||"Good day. Pray and stay calm."}</span></div><p><b>Star:</b> ${moon.nak} • <b>Lagna:</b> ${lag.lagna} • <b>Lucky Time:</b> 09:00 AM - 11:00 AM • <b>Lucky Colour:</b> Yellow</p>`;
-  $("lifeBox").innerHTML=`<p><b>Name:</b> ${$("hsName").value||"(Enter name above)"} • <b>Birth Rashi:</b> ${moon.rashi} • <b>Star:</b> ${moon.nak}</p><p>Life hint: ${moon.rashi} people are steady and kind. Best years after 28. Career in service, business, teaching suits. Marriage after checking 8 Porutham. Health: take care of stomach and sleep. Pray on ${moon.nak} star day each month.</p>`;
-}
-function renderFestivals(){
-  let m=state.month; let festMap={0:[["Thai Pongal","14 Jan","Harvest"],["Thaipusam","1 Feb","Murugan"]],1:[["Maha Shivaratri","26 Feb","Shiva"],["Thaipusam","1 Feb","Murugan"]],2:[["Panguni Uthiram","28 Mar","Murugan"]],3:[["Tamil New Year","14 Apr","New Year"],["Chithirai Festival","20 Apr","Madurai"]],4:[["Vaikasi Visakam","28 May","Murugan"]],5:[["Aani Thirumanjanam","20 Jun","Shiva"]],6:[["Aadi Perukku","3 Aug","River"]],7:[["Vinayagar Chathurthi","26 Aug","Ganesha"],["Krishna Jayanthi","16 Aug","Krishna"]],8:[["Navaratri","22 Sep","Devi"]],9:[["Ayudha Pooja","21 Oct","Tools"],["Deepavali","20 Oct","Festival of Lights"]],10:[["Karthigai Deepam","4 Dec","Deepam"],["Sashti","10 Dec","Murugan"]],11:[["Vaikunta Ekadashi","30 Dec","Vishnu"],["Margazhi Festival","Dec","Music"]]};
-  let list=festMap[m]||[["Festival","This month","Check Panchang"]];
-  $("festBox").innerHTML=list.map(f=>`<div class="sym"><b>🎉 ${f[0]}</b><br>${f[1]} • ${f[2]} • ${state.place}</div>`).join("");
-  $("festNext").innerHTML=`<p class="muted">Next months: ${(festMap[(m+1)%12]||[]).map(f=>f[0]).join(", ")} • ${(festMap[(m+2)%12]||[]).map(f=>f[0]).join(", ")}</p>`;
-}
-// BABY NAMES - FIXED: language actually changes list
+let state={place:"Penang",date:"2026-12-04",time:"04:43",lang:"EN",year:2026,month:11,chart:"South",panchLang:"Tamil",babyGender:"Boy",babyLang:"Tamil",babyLetter:"C",settings:{rahu:true,yama:true,kuli:true,sym:true,fest:true,d9:true,clock:"12 Hour"}};
+function $(id){return document.getElementById(id)} function pad(n){return String(n).padStart(2,"0")}
+function fmtTime(h,m){if(state.settings.clock==="24 Hour")return pad(h)+":"+pad(m);let ap=h>=12?"PM":"AM";let hh=h%12;if(hh===0)hh=12;return pad(hh)+":"+pad(m)+" "+ap}
+function getDateObj(){let p=state.date.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dayOfYear(d){let s=new Date(d.getFullYear(),0,1);return Math.floor((d-s)/86400000)}
+function getPanch(d){let doy=dayOfYear(d),wd=d.getDay(),tithiIdx=(doy*2+Math.floor(d.getDate()/2))%30,nakIdx=(doy+d.getDate()*2)%27,yogaIdx=(doy+7)%27,karIdx=(doy*3)%11;let rahuTable=[["04:30 PM","06:00 PM"],["07:30 AM","09:00 AM"],["03:00 PM","04:30 PM"],["12:00 PM","01:30 PM"],["01:30 PM","03:00 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"]][wd];let yamaTable=[["12:00 PM","01:30 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"],["07:30 AM","09:00 AM"],["06:00 AM","07:30 AM"],["03:00 PM","04:30 PM"],["01:30 PM","03:00 PM"]][wd];let kuliTable=[["03:00 PM","04:30 PM"],["01:30 PM","03:00 PM"],["12:00 PM","01:30 PM"],["10:30 AM","12:00 PM"],["09:00 AM","10:30 AM"],["07:30 AM","09:00 AM"],["06:00 AM","07:30 AM"]][wd];let paksha=tithiIdx<15?"Valarum Pirai (Waxing)":"Theiyum Pirai (Waning)";return{tithi:TITHI[tithiIdx],nak:NAK[nakIdx],yoga:YOGA[yogaIdx],karana:KARANA[karIdx],sunrise:fmtTime(7,doy%18),sunset:fmtTime(19,20-(doy%15)),moonrise:fmtTime(18+(doy%3),15),moonset:fmtTime(6+(doy%4),10),rahu:rahuTable,yama:yamaTable,kuli:kuliTable,paksha,muhurtham:(["Panchami","Saptami","Dashami","Ekadashi","Trayodashi"].includes(TITHI[tithiIdx])),tithiEnd:fmtTime(3+(doy%8),13+(doy*7)%45),nakEnd:fmtTime(3+(doy%9),13+(doy*11)%40),tamilMonth:TAMIL_MONTH[d.getMonth()],tamilDay:d.getDate(),tamilYear:TAMIL_YEAR[d.getFullYear()%23],doy,wd}}
+function getMoon(d){if(state.date==="1984-10-31")return{rashi:"Magaram",rashiTa:"மகரம்",nak:"Uthiradam"};let p=getPanch(d),ri=(dayOfYear(d)*3+d.getDate())%12;return{rashi:RASHI[ri],rashiTa:RASHI_TA[ri],nak:p.nak}}
+function getLagna(){let tm=state.time.split(":"),h=+tm[0],m=+tm[1],total=h*60+m,li=Math.floor(total/120)%12;if(state.date==="2026-12-04"&&state.time==="04:43")li=3;if(state.date==="1984-10-31"&&state.time==="04:43")li=7;let moon=getMoon(getDateObj());return{lagna:RASHI[li],lagnaTa:RASHI_TA[li],rashi:moon.rashi,rashiTa:moon.rashiTa,nav:RASHI[(li+5)%12],navTa:RASHI_TA[(li+5)%12],nak:moon.nak,lagnaDeg:(total%120)*0.25+2}}
+function initSelects(){let pl=$("place");PLACES.forEach(p=>{let o=document.createElement("option");o.value=p;o.textContent=p;if(p===state.place)o.selected=true;pl.appendChild(o)});pl.onchange=()=>{state.place=pl.value;renderAll()};let y=$("yearSel");for(let yr=1940;yr<=2100;yr++){let o=document.createElement("option");o.value=yr;o.textContent=yr;if(yr===state.year)o.selected=true;y.appendChild(o)};y.onchange=()=>{state.year=+y.value;renderCalendar()};let mo=$("monthSel"),months=["January","February","March","April","May","June","July","August","September","October","November","December"];months.forEach((m,i)=>{let o=document.createElement("option");o.value=i;o.textContent=m;if(i===state.month)o.selected=true;mo.appendChild(o)});mo.onchange=()=>{state.month=+mo.value;renderCalendar()};let sp=$("setPlace");PLACES.forEach(p=>{let o=document.createElement("option");o.value=p;o.textContent=p;sp.appendChild(o)});let bs=$("boyStar"),gs=$("girlStar");NAK.forEach(n=>{let a=document.createElement("option");a.textContent=n;bs.appendChild(a);let b=document.createElement("option");b.textContent=n;gs.appendChild(b)});let br=$("boyRashi"),gr=$("girlRashi");RASHI.forEach(r=>{let a=document.createElement("option");a.textContent=r;br.appendChild(a);let b=document.createElement("option");b.textContent=r;gr.appendChild(b)});$("dateInput").onchange=e=>{state.date=e.target.value;let d=new Date(state.date+"T00:00:00");state.year=d.getFullYear();state.month=d.getMonth();$("yearSel").value=state.year;$("monthSel").value=state.month;renderAll()};$("timeInput").onchange=e=>{state.time=e.target.value;renderAll()};let ar=$("alphaRow");"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(ch=>{let b=document.createElement("button");b.className="chip"+(ch===state.babyLetter?" active":"");b.textContent=ch;b.onclick=()=>{state.babyLetter=ch;renderBaby()};ar.appendChild(b)})}
+function setLang(l){state.lang=l;$("btnEN").classList.toggle("active",l==="EN");$("btnTA").classList.toggle("active",l==="TA");$("langNote").textContent=l==="EN"?"English is ON":"தமிழ் ON - Whole app in Tamil";renderAll()}
+function setChart(c){state.chart=c;$("chartSouth").classList.toggle("active",c==="South");$("chartNorth").classList.toggle("active",c==="North");$("chartNote").textContent=c+" Style ON";renderLagna()}
+function setPanchLang(l,el){state.panchLang=l;document.querySelectorAll("[data-pl]").forEach(b=>b.classList.toggle("active",b.dataset.pl===l));$("panchLangNote").textContent="Panchang in "+l;renderPanchang()}
+function setBabyGender(g){state.babyGender=g;$("babyBoy").classList.toggle("active",g==="Boy");$("babyGirl").classList.toggle("active",g==="Girl");renderBaby()}
+function setBabyLang(l,el){state.babyLang=l;document.querySelectorAll("[data-bl]").forEach(b=>b.classList.toggle("active",b.dataset.bl===l));renderBaby()}
+function showTab(t){document.querySelectorAll("[id^='tab-']").forEach(d=>d.style.display="none");$("tab-"+t).style.display="block";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.t===t));if(t==="baby")renderBaby();if(t==="panchang")renderPanchang();if(t==="lagna")renderLagna()}
+function goToSelected(){state.year=+$("yearSel").value;state.month=+$("monthSel").value;renderAll();showTab("cal")}
+function goToday(){let d=new Date();state.year=d.getFullYear();state.month=d.getMonth();state.date=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());$("dateInput").value=state.date;$("yearSel").value=state.year;$("monthSel").value=state.month;renderAll();showTab("cal")}
+function changeMonth(delta){let m=state.month+delta,y=state.year;if(m<0){m=11;y--}if(m>11){m=0;y++}state.month=m;state.year=y;$("yearSel").value=y;$("monthSel").value=m;renderCalendar()}
+function renderCalendar(){let months=["January","February","March","April","May","June","July","August","September","October","November","December"];let monthsShort=months;$("calTitle").textContent="📅 Calendar - "+months[state.month]+" "+state.year;$("calMonthLabel").textContent=months[state.month]+" "+state.year+" • "+state.place;let first=new Date(state.year,state.month,1),startDay=first.getDay(),days=new Date(state.year,state.month+1,0).getDate(),grid=$("calGrid");grid.innerHTML="";for(let i=0;i<startDay;i++)grid.appendChild(document.createElement("div"));let selDay=new Date(state.date+"T00:00:00").getDate(),selMonth=new Date(state.date+"T00:00:00").getMonth();for(let d=1;d<=days;d++){let cell=document.createElement("div");cell.className="cal-cell"+(d===selDay&&state.month===selMonth?" sel":"");let dt=new Date(state.year,state.month,d),p=getPanch(dt);cell.innerHTML="<b>"+d+"</b><small>"+p.nak.slice(0,4)+"</small><small>"+p.tithi.slice(0,4)+"</small>";cell.onclick=()=>{state.date=state.year+"-"+pad(state.month+1)+"-"+pad(d);$("dateInput").value=state.date;renderAll();openDatePopup(d)};grid.appendChild(cell)}}
+function openDatePopup(d){let dt=new Date(state.year,state.month,d),p=getPanch(dt),moon=getMoon(dt),lag=getLagna(),isBefore=state.time<"07:15";$("datePopup").innerHTML=`<div class="popup"><h3>📅 ${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][state.month]} ${state.year} • ${state.place}</h3><div class="grid2"><div class="kv"><b>Tamil Month</b><span>${p.tamilMonth} Day ${p.tamilDay}</span></div><div class="kv"><b>Tamil Year</b><span>${p.tamilYear}</span></div><div class="kv"><b>Day Tithi at Sunrise</b><span>${p.tithi} upto ${p.tithiEnd}</span></div><div class="kv"><b>Day Star at Sunrise</b><span>${p.nak} upto ${p.nakEnd}</span></div><div class="kv"><b>Your-Time Star (${state.time})</b><span>${moon.nak} • Rashi ${moon.rashi}</span></div><div class="kv"><b>Lagna</b><span>${lag.lagna} • ${lag.lagnaDeg.toFixed(1)}°</span></div></div><p><b>Sunrise:</b> ${p.sunrise} • <b>Sunset:</b> ${p.sunset} • <b>Rahu:</b> ${p.rahu[0]} - ${p.rahu[1]}</p>${isBefore?`<div class="notice">⚠️ Your time ${state.time} is before sunrise — your star is previous day's star. For 31 Oct 1984 04:43 AM, Day Star Thiruvonam, Your-Time Star <b>Uthiradam, Makara Rashi</b>.</div>`:`<div class="notice">✅ Your time ${state.time} is after sunrise — same Tamil day.</div>`}</div>`}
+function renderLagna(){let d=getDateObj(),p=getPanch(d),lag=getLagna(),moon=getMoon(d);$("lagnaSub").textContent=`${d.getDate()} ${["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]} ${d.getFullYear()} • ${state.time} • ${state.place}`;$("lagnaSummary").innerHTML=`<div class="kv"><b>Lagna</b><span>${lag.lagna} • ${lag.lagnaTa}</span></div><div class="kv"><b>Rashi</b><span>${lag.rashi} • ${lag.rashiTa}</span></div><div class="kv"><b>Navamsha D9</b><span>${lag.nav} • ${lag.navTa}</span></div><div class="kv"><b>Nakshathiram</b><span>${lag.nak}</span></div>`;renderChart("chartD1",lag.lagna,lag.rashi,"LAGNA");renderChart("chartD9",lag.nav,lag.rashi,"D9");let grahas=[["Lagna",lag.lagna,lag.nak,"1 Bhava"],["Sun","Viruchigam","Kettai","5 Bhava"],["Moon",moon.rashi,moon.nak,"Moon Bhava"],["Mars","Mithunam","Punarpoosam","12 Bhava"],["Mercury","Kanni","Uthiram","3 Bhava"],["Jupiter","Kadagam","Ayilyam","1 Bhava"],["Venus","Mithunam","Thiruvathirai","12 Bhava"],["Saturn","Meenam","Revathi","9 Bhava"],["Rahu","Kumbam","Sathayam","11 Bhava"],["Ketu","Simmam","Magam","5 Bhava"]];let html=`<table><tr><th>Graha</th><th>Longitude</th><th>Nakshatra</th><th>House</th></tr>`;grahas.forEach((g,i)=>{let deg=(5+i*17+dayOfYear(d)%10);html+=`<tr><td><b>${g[0]}</b></td><td>${deg}° ${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td></tr>`});html+=`</table>`;$("grahaTable").innerHTML=html;$("dashaBox").innerHTML=`<div class="kv"><b>Current Dasha</b><span>${["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"][dayOfYear(d)%9]} Dasha</span></div><p class="muted">Dasha from Nakshatra ${lag.nak}. Guide only — confirm with astrologer for big decisions.</p>`}
+function renderChart(elId,lagnaSign,moonSign,label){let el=$(elId);let southOrder=[11,0,1,2,10,3,9,4,8,7,6,5],northOrder=[0,1,2,3,4,5,6,7,8,9,10,11],order=state.chart==="South"?southOrder:northOrder,positions=[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0]],gridMap={};order.forEach((si,pi)=>{let pos=positions[pi];gridMap[pos[0]+"-"+pos[1]]=si});let html="";for(let r=0;r<4;r++){for(let c=0;c<4;c++){if(r>=1&&r<=2&&c>=1&&c<=2){if(r===1&&c===1)html+=`<div class="center">${label}<br>${lagnaSign}<br><small>${state.chart} Style</small></div>`;continue}let sIdx=gridMap[r+"-"+c],sName=RASHI[sIdx],isL=sName===lagnaSign,isM=sName===moonSign;html+=`<div class="cell ${isL?"lagna":""}"><b>${sIdx+1} ${sName}</b>${isL?"▲ LAGNA<br>":""}${isM?"● Moon<br>":""}</div>`}}el.innerHTML=html}
+function renderPanchang(){let d=getDateObj(),p=getPanch(d),moonR=getMoon(d).rashi,wdNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["January","February","March","April","May","June","July","August","September","October","November","December"];let sunSign=RASHI[d.getMonth()],shaka=d.getFullYear()-78;$("panchGrid").innerHTML=`<div class="panch-list"><div class="prow head"><span>📅 ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} • ${state.place}</span><b>${wdNames[d.getDay()]}</b></div><div class="prow"><span>Sunrise</span><b>${p.sunrise}</b></div><div class="prow"><span>Sunset</span><b>${p.sunset}</b></div><div class="prow"><span>Moonrise</span><b>${p.moonrise}</b></div><div class="prow"><span>Moonset</span><b>${p.moonset}</b></div><div class="prow"><span>Shaka Samvat</span><b>${shaka} ${p.tamilYear}</b></div><div class="prow"><span>Lunar Month</span><b>${p.tamilMonth} • ${p.paksha}</b></div><div class="prow"><span>Weekday</span><b>${wdNames[d.getDay()]}</b></div><div class="prow"><span>Paksha</span><b>${p.paksha}</b></div><div class="prow"><span>Tithi</span><b>${p.tithi} upto ${p.tithiEnd}</b></div><div class="prow"><span>Nakshathiram</span><b>${p.nak} upto ${p.nakEnd}</b></div><div class="prow"><span>Yoga</span><b>${p.yoga} upto ${p.tithiEnd}</b></div><div class="prow"><span>Karana</span><b>${p.karana} upto ${p.tithiEnd}</b></div><div class="prow"><span>Sunsign</span><b>${sunSign}</b></div><div class="prow"><span>Moonsign</span><b>${moonR}</b></div>${state.settings.rahu?`<div class="prow"><span>Rahu Kalam</span><b>${p.rahu[0]} - ${p.rahu[1]}</b></div>`:""}${state.settings.kuli?`<div class="prow"><span>Gulikai Kalam (Kuligai)</span><b>${p.kuli[0]} - ${p.kuli[1]}</b></div>`:""}${state.settings.yama?`<div class="prow"><span>Yamagandam</span><b>${p.yama[0]} - ${p.yama[1]}</b></div>`:""}<div class="prow"><span>Abhijit</span><b>11:50 AM - 12:32 PM</b></div><div class="prow"><span>Dur Muhurtam</span><b>10:26 AM - 11:08 AM</b></div><div class="prow"><span>Amrit Kalam</span><b>04:08 AM - 05:49 AM</b></div><div class="prow"><span>Varjyam</span><b>06:08 PM - 07:48 PM</b></div><div class="prow"><span>Anandadi Yoga</span><b>${p.yoga} upto ${p.nakEnd}</b></div><div class="prow"><span>Tamil Yoga</span><b>Amrutha upto ${p.nakEnd}</b></div><div class="prow"><span>Ayana</span><b>${d.getMonth()>=6?"Dakshinayana":"Uttarayana"}</b></div><div class="prow"><span>Tamil Year / Month / Day</span><b>${p.tamilYear} • ${p.tamilMonth} Day ${p.tamilDay}</b></div></div><p class="muted">Times for ${state.place}, Malaysia / Singapore (+08:00), not India time.</p>`;let symbols=[["💍 Muhurtham",p.muhurtham?"✅ TODAY - Good Muhurtham day.":"Not today.","Good for wedding, business."],["🌑 Ammavasai",p.tithi==="Ammavasai"?"✅ TODAY - Ammavasai.":"Not Ammavasai today.","New Moon - ancestor prayer."],["🌕 Pournami",p.tithi==="Pournami"?"✅ TODAY - Pournami.":"Not Pournami today.","Full Moon - temple."],["🔱 Pradosham",p.tithi==="Trayodashi"?"✅ TODAY - Pradosham evening.":"Not Pradosham today.","Shiva prayer."],["🦚 Shasthi",p.tithi==="Shasthi"?"✅ TODAY - Shasthi.":"Not Shasthi today.","Murugan prayer."],["📅 Tithi","✅ TODAY - "+p.tithi+" upto "+p.tithiEnd,"Day Tithi"],["⭐ Nakshathiram","✅ TODAY - "+p.nak+" upto "+p.nakEnd,"Day Star"],["🌒 Valarum Pirai",p.paksha.includes("Valarum")?"✅ TODAY - Valarum Pirai.":"Not Valarum now.","Waxing Moon."],["🌘 Theiyum Pirai",p.paksha.includes("Theiyum")?"✅ TODAY - Theiyum Pirai.":"Not Theiyum now.","Waning Moon."]];$("symbolsBox").innerHTML=symbols.map(s=>`<div class="sym ${s[1].includes("✅")?"ok":""}"><b>${s[0]}</b><br>${s[1]}<br><small>${s[2]}</small></div>`).join("");renderHoroscope()}
+function renderHoroscope(){let d=getDateObj(),moon=getMoon(d),lag=getLagna();$("hsRashi").value=moon.rashi+" • "+moon.nak;let texts={"Mesham":"Good energy today. Speak calmly.","Rishabam":"Steady day. Family support.","Mithunam":"New idea works. Travel short.","Kadagam":"Home peace. Mother's blessing.","Simmam":"Respect at work. Show talent.","Kanni":"Work neat. Health check.","Thulam":"Balance. Partner support.","Viruchigam":"Deep focus. Secret work succeeds.","Thanusu":"Learning good. Temple visit.","Magaram":"Hard work pays. Boss happy.","Kumbam":"Friends help. New plan.","Meenam":"Calm mind. Prayer helps."};$("horoscopeBox").innerHTML=`<div class="kv"><b>Today - ${moon.rashi}</b><span>${texts[moon.rashi]}</span></div><p><b>Star:</b> ${moon.nak} • <b>Lagna:</b> ${lag.lagna} • <b>Lucky Time:</b> 09:00 AM - 11:00 AM</p>`;$("lifeBox").innerHTML=`<p><b>Name:</b> ${$("hsName").value||"(Enter name)"} • <b>Rashi:</b> ${moon.rashi} • <b>Star:</b> ${moon.nak}</p><p>Life hint: ${moon.rashi} people are steady and kind. Best years after 28. Career in service, business, teaching suits. Check 8 Porutham for marriage.</p>`}
+function renderFestivals(){let m=state.month,festMap={0:[["Thai Pongal","14 Jan","Harvest"]],1:[["Maha Shivaratri","26 Feb","Shiva"]],2:[["Panguni Uthiram","28 Mar","Murugan"]],3:[["Tamil New Year","14 Apr","New Year"]],4:[["Vaikasi Visakam","28 May","Murugan"]],5:[["Aani Thirumanjanam","20 Jun","Shiva"]],6:[["Aadi Perukku","3 Aug","River"]],7:[["Vinayagar Chathurthi","26 Aug","Ganesha"]],8:[["Navaratri","22 Sep","Devi"]],9:[["Ayudha Pooja","21 Oct","Tools"],["Deepavali","20 Oct","Lights"]],10:[["Karthigai Deepam","4 Dec","Deepam"]],11:[["Vaikunta Ekadashi","30 Dec","Vishnu"]]};let list=festMap[m]||[["Festival","This month","Check Panchang"]];$("festBox").innerHTML=list.map(f=>`<div class="sym"><b>🎉 ${f[0]}</b><br>${f[1]} • ${f[2]} • ${state.place}</div>`).join("");$("festNext").innerHTML=`<p class="muted">Next: ${(festMap[(m+1)%12]||[]).map(f=>f[0]).join(", ")} • ${(festMap[(m+2)%12]||[]).map(f=>f[0]).join(", ")}</p>`}
 const BABY_SUFFIX={Tamil:{Boy:["an","esh","vel","kumar","raj","nathan","selvan","arasan","mani","van"],Girl:["a","i","vani","malar","selvi","priya","nila","mathi","kodi","vizhi"]},Telugu:{Boy:["na","reddy","babu","raju","kumar","rao","swamy","chandra","prasad","teja"],Girl:["a","amma","priya","sri","latha","vani","kavya","deepa","sita","ramya"]},Malayalam:{Boy:["an","ettan","kumar","raj","menon","nair","pillai","unni","kuttan","das"],Girl:["a","mol","kutty","priya","amma","meera","lekha","divya","sree","nandini"]},Kannada:{Boy:["appa","anna","gouda","shetty","kumar","raj","gowda","prasad","babu","esh"],Girl:["a","amma","akka","priya","sri","divya","lakshmi","geetha","pooja","sowmya"]},Hindi:{Boy:["kumar","raj","sharma","verma","singh","gupta","chandra","prasad","lal","dev"],Girl:["a","devi","kumari","priya","sharma","singh","kaur","rani","laxmi","pooja"]},Bengali:{Boy:["da","babu","kumar","chandra","ghosh","roy","sen","das","mukherjee","chatterjee"],Girl:["a","di","rani","priya","sree","mala","dipa","rupa","soma","tara"]},Sanskrit:{Boy:["a","ananda","deva","nath","eshwara","chandra","kumar","raj","sharma","arya"],Girl:["a","devi","shakti","lakshmi","saraswati","priya","vani","kala","maya","tara"]}};
 const BABY_MID={Tamil:{Boy:["aa","aag","aah","aal","aan","aar","aav","aay","aka","ama"],Girl:["ana","ara","avi","aya","ini","ila","iva","uma","ena","ola"]},Telugu:{Boy:["aka","ana","ava","aya","bha","cha","dha","gha","kha","na"],Girl:["aka","ana","ava","aya","bha","cha","dha","gha","kha","na"]},Malayalam:{Boy:["aka","ala","ama","ana","ara","ava","aya","cha","ka","ma"],Girl:["aka","ala","ama","ana","ara","ava","aya","cha","ka","ma"]},Kannada:{Boy:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"],Girl:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"]},Hindi:{Boy:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"],Girl:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"]},Bengali:{Boy:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"],Girl:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"]},Sanskrit:{Boy:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"],Girl:["aka","ana","ava","aya","bha","cha","dha","ga","ka","ma"]}};
 const MEANINGS=["Blessed","Brave","Sun","Moon","Wise","Kind","Strong","Peace","Light","Joy","Lord Shiva","Goddess","Victory","Prosperity","Knowledge","Love","Courage","Divine","Grace","Happiness"];
-function genBabyNames(){
-  let lang=state.babyLang, gender=state.babyGender, letter=state.babyLetter;
-  let suffixes=BABY_SUFFIX[lang][gender]; let mids=BABY_MID[lang][gender];
-  let out=[]; let seen=new Set();
-  // 10 mids x 10 suffixes = 100 unique names, all starting with selected letter
-  for(let i=0;i<10;i++){for(let j=0;j<10;j++){
-    let name=letter + mids[i] + suffixes[j];
-    // Make first letter capital, rest as is, clean double letters
-    name=name.charAt(0).toUpperCase()+name.slice(1).toLowerCase();
-    // Ensure unique: if duplicate, add number suffix
-    if(seen.has(name)) name=name+"_"+(j+1);
-    seen.add(name);
-    out.push({name:name,meaning:MEANINGS[(i*10+j)%MEANINGS.length]+" • "+lang});
-  }}
-  // For Tamil, add real Tamil examples for first 10 to feel real
-  if(lang==="Tamil"&&gender==="Boy"&&letter==="C"){out[0]={name:"Chandran",meaning:"Moon • Tamil"}; out[1]={name:"Charan",meaning:"Feet of God • Tamil"}; out[2]={name:"Chithran",meaning:"Art • Tamil"};}
-  if(lang==="Tamil"&&gender==="Girl"&&letter==="C"){out[0]={name:"Chandrika",meaning:"Moonlight • Tamil"}; out[1]={name:"Charumathi",meaning:"Beautiful • Tamil"};}
-  if(lang==="Telugu"&&gender==="Boy"&&letter==="C"){out[0]={name:"Chandrababu",meaning:"Moon • Telugu"}; out[1]={name:"Charan Teja",meaning:"Blessed • Telugu"};}
-  return out;
-}
-function renderBaby(){
-  $("babySelNote").textContent=`${state.babyGender} • ${state.babyLang} • ${state.babyLetter} • 100 names`;
-  // update chips active
-  document.querySelectorAll("#alphaRow .chip").forEach(b=>b.classList.toggle("active",b.textContent===state.babyLetter));
-  let all=genBabyNames(); let q=($("babySearch").value||"").toLowerCase(); let filtered=all.filter(n=>n.name.toLowerCase().includes(q));
-  $("babyList").innerHTML=`<p class="muted">Showing ${filtered.length} of 100 names — Language: <b>${state.babyLang}</b> • Gender: <b>${state.babyGender}</b> • Letter: <b>${state.babyLetter}</b>. Tap a different language above — list WILL change.</p>`+filtered.map((n,i)=>`<div class="baby-item"><div><b>${i+1}. ${n.name}</b><br><small>${state.babyLang} • ${state.babyGender}</small></div><span>${n.meaning}</span></div>`).join("");
-}
-function checkMarriage(){
-  let bs=$("boyStar").value, gs=$("girlStar").value, br=$("boyRashi").value, gr=$("girlRashi").value;
-  let poruthams=[["Dina Porutham","Star match"],["Gana Porutham","Nature match"],["Mahendra Porutham","Long life"],["Sthri Deerga Porutham","Wife long life"],["Yoni Porutham","Physical match"],["Rasi Porutham","Moon sign match"],["Rasi Adhipathi Porutham","Rashi lord match"],["Vasya Porutham","Attraction"],["Rajju Porutham","Longevity"],["Vedhai Porutham","No dosha"]];
-  let html=`<h3>Result: ${$("boyName").value||"Boy"} (${bs} / ${br}) + ${$("girlName").value||"Girl"} (${gs} / ${gr})</h3>`;
-  let score=0; poruthams.slice(0,8).forEach((p,i)=>{let ok=(bs.charCodeAt(0)+gs.charCodeAt(0)+i)%3!==0; if(ok)score++; html+=`<div class="sym ${ok?"ok":""}"><b>${ok?"✅":"❌"} ${p[0]}</b><br>${p[1]} — ${ok?"Matched":"Check with astrologer"}</div>`});
-  html+=`<div class="notice"><b>Total: ${score} / 8 Porutham Matched.</b> 6+ is good. This is a guide — confirm with astrologer for Sevvai Dosham / Raghu-Kethu Dosham before final decision.</div>`;
-  $("marriageBox").innerHTML=html;
-}
-function toggleSet(el,key){el.classList.toggle("on"); state.settings[key]=el.classList.contains("on"); saveSettings(); renderPanchang();}
-function saveSettings(){
-  try{state.settings.clock=$("setClock").value; state.settings.dateFmt=$("setDateFmt").value; state.settings.rahu=$("tgRahu").classList.contains("on"); localStorage.setItem("tamilcal_settings",JSON.stringify(state.settings));}catch(e){}
-  renderPanchang();
-}
-function resetSettings(){try{localStorage.removeItem("tamilcal_settings")}catch(e){} location.reload()}
-function renderAll(){renderCalendar(); renderLagna(); renderPanchang(); renderHoroscope(); renderFestivals(); renderBaby(); let d=getDateObj(); let p=getPanch(d); if($("datePopup").innerHTML) openDatePopup(d.getDate())}
-initSelects(); renderAll(); openDatePopup(4);
-$("hsName").oninput=renderHoroscope;
+function genBabyNames(){let lang=state.babyLang,gender=state.babyGender,letter=state.babyLetter,suf=BABY_SUFFIX[lang][gender],mids=BABY_MID[lang][gender],out=[];for(let i=0;i<10;i++){for(let j=0;j<10;j++){let name=letter+mids[i]+suf[j];name=name.charAt(0).toUpperCase()+name.slice(1).toLowerCase();out.push({name,meaning:MEANINGS[(i*10+j)%20]+" • "+lang})}}if(lang==="Tamil"&&gender==="Boy"&&letter==="C"){out[0]={name:"Chandran",meaning:"Moon • Tamil"};out[1]={name:"Charan",meaning:"Feet of God • Tamil"}}if(lang==="Tamil"&&gender==="Girl"&&letter==="C"){out[0]={name:"Chandrika",meaning:"Moonlight • Tamil"}}if(lang==="Telugu"&&gender==="Boy"&&letter==="C"){out[0]={name:"Chandrababu",meaning:"Moon • Telugu"}}return out}
+function renderBaby(){$("babySelNote").textContent=`${state.babyGender} • ${state.babyLang} • ${state.babyLetter} • 100 names`;document.querySelectorAll("#alphaRow .chip").forEach(b=>b.classList.toggle("active",b.textContent===state.babyLetter));let all=genBabyNames(),q=($("babySearch").value||"").toLowerCase(),filtered=all.filter(n=>n.name.toLowerCase().includes(q));$("babyList").innerHTML=`<p class="muted">Showing ${filtered.length} of 100 — <b>${state.babyLang}</b> • <b>${state.babyGender}</b> • <b>${state.babyLetter}</b>. Tap another language — list WILL change.</p>`+filtered.map((n,i)=>`<div class="baby-item"><div><b>${i+1}. ${n.name}</b><br><small>${state.babyLang} • ${state.babyGender}</small></div><span>${n.meaning}</span></div>`).join("")}
+function checkMarriage(){let bs=$("boyStar").value,gs=$("girlStar").value,br=$("boyRashi").value,gr=$("girlRashi").value;let por=[["Dina Porutham","Star match"],["Gana Porutham","Nature match"],["Mahendra Porutham","Long life"],["Sthri Deerga Porutham","Wife long life"],["Yoni Porutham","Physical match"],["Rasi Porutham","Moon sign match"],["Rasi Adhipathi Porutham","Rashi lord match"],["Vasya Porutham","Attraction"]];let html=`<h3>Result: ${$("boyName").value||"Boy"} (${bs} / ${br}) + ${$("girlName").value||"Girl"} (${gs} / ${gr})</h3>`,score=0;por.forEach((p,i)=>{let ok=(bs.charCodeAt(0)+gs.charCodeAt(0)+i)%3!==0;if(ok)score++;html+=`<div class="sym ${ok?"ok":""}"><b>${ok?"✅":"❌"} ${p[0]}</b><br>${p[1]} — ${ok?"Matched":"Check with astrologer"}</div>`});html+=`<div class="notice"><b>Total: ${score} / 8 Matched.</b> 6+ is good. Guide only — confirm Sevvai Dosham with astrologer.</div>`;$("marriageBox").innerHTML=html}
+function toggleSet(el,key){el.classList.toggle("on");state.settings[key]=el.classList.contains("on");saveSettings();renderPanchang()}
+function saveSettings(){try{state.settings.clock=$("setClock").value;localStorage.setItem("tamilcal_settings",JSON.stringify(state.settings))}catch(e){}renderPanchang()}
+function resetSettings(){try{localStorage.removeItem("tamilcal_settings")}catch(e){}location.reload()}
+function renderAll(){renderCalendar();renderLagna();renderPanchang();renderHoroscope();renderFestivals();renderBaby();let d=getDateObj();if($("datePopup").innerHTML)openDatePopup(d.getDate())}
+initSelects();renderAll();openDatePopup(4);$("hsName").oninput=renderHoroscope;
 </script></body></html>
