@@ -183,15 +183,16 @@ function chartHTML(map,lagnaRasi,title){
  var grid=chartStyle==='North'?north:south;
  var h='<table class="chart"><tr><td colspan="4" style="height:30px"><b>'+title+'</b> - '+T(chartStyle+' Style',chartStyle+' வடிவம்')+'</td></tr>';
  for(var r=0;r<4;r++){h+='<tr>';for(var c=0;c<4;c++){var v=grid[r][c];if(v===0){if(r===1&&c===1){h+='<td class="center" colspan="2" rowspan="2">'+T('LAGNA','லக்னம்')+'<br>'+RASIS[lagnaRasi-1].n+' '+RASIS[lagnaRasi-1].sym+'</td>';c++;continue}else continue}
- var planets=map[v]||[];var txt='';planets.forEach(function(pl){txt+=pl+'<br>'});if(v===lagnaRasi)txt+='<b style="color:#8B0000">● Lagna</b><br>';
+ var planets=(map.at?map.at(v):map[v])||[];
+ var txt='';planets.forEach(function(pl){txt+=pl+'<br>'});if(v===lagnaRasi)txt+='<b style="color:#8B0000">● Lagna</b><br>';
  h+='<td><b>'+v+'</b> '+RASIS[v-1].sym+'<br><span style="font-size:12px">'+RASIS[v-1].n+'</span><br>'+txt+'</td>';}h+='</tr>';}
  h+='</table>';return h;
 }
 function planetsFor(d,lagnaRasi){
  var p=getPanch(d);var days=Math.floor(d.getTime()/86400000);
  var defs=[['Sun',0.9856,100],['Moon',13.176,200],['Mars',0.524,150],['Mercury',1.2,80],['Jupiter',0.083,300],['Venus',1.6,250],['Saturn',0.033,20],['Rahu',0.05,180],['Kethu',0.05,0]];
- var map={};var rows=[];
- defs.forEach(function(df){var lon=(df[2]+days*df[1])%360;if(lon<0)lon+=360;var rasi=Math.floor(lon/30)+1;var deg=lon%30;if(!map[rasi])map[rasi]=[];map[rasi].push(df[0]);rows.push({name:df[0],rasi:rasi,deg:deg,lon:lon})});
+ var map=[[],[],[],[],[],[],[],[],[],[],[],[],[]];var rows=[];
+ defs.forEach(function(df){var lon=(df[2]+days*df[1])%360;if(lon<0)lon+=360;var rasi=Math.floor(lon/30)+1;var deg=lon%30;map.at(rasi).push(df[0]);rows.push({name:df[0],rasi:rasi,deg:deg,lon:lon})});
  return {map:map,rows:rows,lagna:lagnaRasi,panch:p};
 }
 function lagnaFromTime(d,timeStr){
@@ -244,9 +245,9 @@ function render(){
   $('tab-calendar').innerHTML=calHtml;
   var lagna=lagnaFromTime(selDate,$('timeInp').value||'04:43');
   var pl=planetsFor(selDate,lagna);
-  var d9map={};var d9rows=[];
-  pl.rows.forEach(function(r){var d9=((r.rasi-1)*9+Math.floor(r.deg/3.333))%12+1;if(!d9map)d9map=[];d9map.push(r.name);d9rows.push({name:r.name,rasi:d9,deg:r.deg})});
-  var d9lagna=((lagna-1)*9+1)%12+1;
+  var d9map=[[],[],[],[],[],[],[],[],[],[],[],[],[]];var d9rows=[];
+  pl.rows.forEach(function(r){var d9=((r.rasi-1)*9+Math.floor(r.deg/3.333))%12+1;d9map.at(d9).push(r.name);d9rows.push({name:r.name,rasi:d9,deg:r.deg})});
+  if(!d9map || !d9map.at){d9map=[[],[],[],[],[],[],[],[],[],[],[],[],[]];}  var d9lagna=((lagna-1)*9+1)%12+1;
   var lagHtml='<div class="card"><div class="row"><button onclick="setChartStyle(\'South\')" class="'+(chartStyle==='South'?'on':'')+'">South</button><button onclick="setChartStyle(\'North\')" class="'+(chartStyle==='North'?'on':'')+'">North</button><span>'+T('Lagna for ','லக்னம் ')+$('dateInp').value+' '+$('timeInp').value+'</span></div>';
   lagHtml+='<div class="two" style="margin-top:10px"><div>'+chartHTML(pl.map,lagna,'D1 Rashi')+'</div><div>'+chartHTML(d9map,d9lagna,'D9 Navamsha')+'</div></div>';
   lagHtml+='<div class="two" style="margin-top:10px"><div><h3>'+T('Graha Details','கிரக விவரம்')+'</h3>'+grahaRowsHtml(pl.rows)+'</div><div><h3>'+T('Bhava Details','பாவ விவரம்')+'</h3>'+bhavaHtml(lagna)+'</div></div>';
