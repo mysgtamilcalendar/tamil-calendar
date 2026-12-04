@@ -158,6 +158,72 @@ body.modalOpen{overflow:hidden}
  #tab-panch td,#tab-panch th,#tab-fest td,#tab-fest th{padding:8px 6px;font-size:12px}
 }
 
+
+/* ===== Premium masthead, date controls & navigation ===== */
+/* PREMIUM HEADER + DATE CONTROLS + NAVIGATION
+   Paste this entire block immediately before </style> in index.html.
+   No HTML or JavaScript changes are required. */
+
+.top{
+ position:relative;isolation:isolate;overflow:hidden;min-height:188px;
+ padding:24px 18px 22px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:7px;text-align:center;
+ color:#fff9ed;
+ background:
+  radial-gradient(ellipse at 14% 10%,rgba(255,205,105,.22),transparent 28%),
+  radial-gradient(ellipse at 88% 85%,rgba(255,143,55,.25),transparent 30%),
+  linear-gradient(118deg,#3e0908 0%,#75120d 37%,#a82c12 72%,#d75a19 100%);
+ border-bottom:5px solid #eab63d;
+ box-shadow:0 7px 22px rgba(81,22,10,.16)
+}
+.top:before,.top:after{position:absolute;z-index:-1;pointer-events:none;line-height:1}
+.top:before{content:"☾";left:clamp(18px,8vw,130px);top:18px;font-size:clamp(70px,10vw,130px);color:rgba(255,224,157,.10);transform:rotate(-18deg)}
+.top:after{content:"✦  ·  ✧       ✧  ·  ✦";right:clamp(12px,7vw,110px);top:30px;font-size:clamp(17px,2vw,26px);letter-spacing:10px;color:rgba(255,236,190,.28)}
+.top h1{position:relative;margin:0;font-size:clamp(23px,2.5vw,34px);font-weight:850;letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top p{margin:1px 0 5px;color:#ffe8bd;font-size:13px;letter-spacing:1.2px}
+#clock{font-size:clamp(21px,2vw,27px);font-weight:850;letter-spacing:.5px;color:#fff9e9;background:linear-gradient(135deg,rgba(43,9,6,.72),rgba(106,25,9,.72));border:1px solid rgba(255,218,133,.8);box-shadow:0 0 0 4px rgba(255,218,133,.10),0 7px 20px rgba(0,0,0,.18);display:inline-flex;align-items:center;justify-content:center;min-width:164px;padding:7px 18px;border-radius:999px;margin-top:4px;font-variant-numeric:tabular-nums}
+#js{font-size:11px;color:#ffe3b1;letter-spacing:.6px}
+
+.ctl{
+ position:relative;background:linear-gradient(180deg,#fffefa,#fff7e8);
+ padding:13px clamp(10px,2vw,24px);display:flex;flex-wrap:wrap;gap:9px 10px;
+ justify-content:center;align-items:center;border-bottom:1px solid #ecd6ad;
+ box-shadow:0 4px 14px rgba(91,48,15,.06)
+}
+.ctl label{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:5px 9px;background:#fff;border:1px solid #efdfc6;border-radius:12px;color:#765035;font-size:12px;font-weight:750;box-shadow:0 2px 5px rgba(80,45,15,.035)}
+.ctl label select,.ctl label input{min-width:0;max-width:150px;background:#fffdf9;border:1px solid #e6d8c4;border-radius:8px;padding:7px 9px;color:#39271d;font-size:13px;outline:none}
+.ctl label select:focus,.ctl label input:focus{border-color:#c58a28;box-shadow:0 0 0 3px rgba(229,174,60,.16)}
+.ctl label input[type=date]{width:142px}
+.ctl label input[type=time]{width:112px}
+.ctl>span{padding:5px 9px;border-radius:9px;background:#fff1e8;color:#9b321d!important;font-weight:650}
+.ctl>button{min-height:40px;padding:8px 14px;border:1px solid #e2ad35;border-radius:11px;background:linear-gradient(180deg,#ffdb72,#f6b91d);color:#51270d;font-weight:850;font-size:13px;box-shadow:0 3px 8px rgba(130,79,7,.12);cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
+.ctl>button:hover{transform:translateY(-2px);box-shadow:0 6px 13px rgba(130,79,7,.2);filter:saturate(1.08)}
+.ctl>button.on{background:linear-gradient(135deg,#7c170f,#a82b18);border-color:#7c170f;color:#fff8e8}
+
+.tabs{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px 12px 14px;background:linear-gradient(180deg,#fff8e8,#fbf0d9);border-bottom:1px solid #ecd7b0}
+.tabs button{min-height:40px;padding:9px 16px;border-radius:999px;border:1px solid #e7c995;background:rgba(255,255,255,.9);color:#60351f;font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(87,48,14,.045);cursor:pointer;transition:all .17s ease}
+.tabs button:hover{transform:translateY(-2px);border-color:#c58a35;background:#fff3d5;box-shadow:0 5px 12px rgba(87,48,14,.1)}
+.tabs button.on{background:linear-gradient(135deg,#64140e,#a52817);border-color:#8e2518;color:#fff9ed;box-shadow:0 4px 11px rgba(112,29,15,.2)}
+.tabs button:focus-visible,.ctl button:focus-visible{outline:3px solid #e8b43d;outline-offset:3px}
+
+@media(max-width:700px){
+ .top{min-height:160px;padding:20px 12px}
+ .top:before{left:5px;top:24px;font-size:70px}
+ .top:after{right:5px;top:20px;letter-spacing:3px}
+ .top h1{max-width:94%;font-size:22px}
+ .ctl{gap:7px;padding:10px 8px}
+ .ctl label{min-height:38px;padding:4px 7px}
+ .tabs{gap:6px;padding:9px 6px}
+ .tabs button{min-height:37px;padding:8px 11px;font-size:12px}
+}
+@media(max-width:430px){
+ .top h1{font-size:19px}
+ .top p{font-size:11px}
+ .ctl label{font-size:11px}
+ .ctl label input[type=date]{width:126px}
+ .tabs button{padding:7px 9px;font-size:11px}
+}
+
 </style></head><body><div class="top"><h1>🌙 தமிழ் காலண்டர் - Tamil Calendar</h1><p>Malaysia & Singapore - 1940 to 2100</p><div id="clock">--:--:--</div><div id="js">Loading...</div></div><div id="err"></div><div class="ctl"><label>📍 <select id="state"><option value="perlis">Perlis</option><option value="kedah">Kedah</option><option value="penang" selected>Penang</option><option value="perak">Perak</option><option value="selangor">Selangor</option><option value="kl">Kuala Lumpur</option><option value="putrajaya">Putrajaya</option><option value="ns">Negeri Sembilan</option><option value="melaka">Melaka</option><option value="johor">Johor</option><option value="pahang">Pahang</option><option value="terengganu">Terengganu</option><option value="kelantan">Kelantan</option><option value="labuan">Labuan</option><option value="sabah">Sabah</option><option value="sarawak">Sarawak</option><option value="singapore">Singapore</option></select></label><label>📅 <input type="date" id="dateInp" value="2026-12-04"></label><label>🕰 <input type="time" id="timeInp" value=""></label><span style="font-size:12px;color:#8B0000">* No default - enter your time</span><button id="btnEN" onclick="setLang('en')">EN</button><button id="btnTA" onclick="setLang('ta')" class="on">தமிழ்</button><label>Year <select id="yearSel"></select></label><label>Month <select id="monthSel"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label><button onclick="goDate()">Go →</button><button onclick="goToday()">📅 Today</button></div><div class="tabs"><button id="b-calendar" class="on" onclick="showTab('calendar')">📅 Calendar</button><button id="b-lagna" onclick="showTab('lagna')">✨ Lagna</button><button id="b-horo" onclick="showTab('horo')">⭐ Horoscope</button><button id="b-panch" onclick="showTab('panch')">🔥 Panchang</button><button id="b-fest" onclick="showTab('fest')">🎊 Festival</button><button id="b-baby" onclick="showTab('baby')">👶 Baby Names</button><button id="b-marriage" onclick="showTab('marriage')">💍 Marriage</button><button id="b-settings" onclick="showTab('settings')">⚙️ Settings</button></div><div class="wrap"><div id="tab-calendar"><div class="card"><p>Loading...</p></div></div><div id="tab-lagna" style="display:none"></div><div id="tab-horo" style="display:none"></div><div id="tab-panch" style="display:none"></div><div id="tab-fest" style="display:none"></div><div id="tab-baby" style="display:none"></div><div id="tab-marriage" style="display:none"></div><div id="tab-settings" style="display:none"></div></div><div class="pop" id="pop"><div class="popbox"><div class="popHead"><h3 id="popTitle" style="margin:0">Details</h3><button onclick="closePop()">X</button></div><p style="text-align:center;background:#FFF3E0;padding:8px;margin:0;font-weight:700">⬇ Scroll down for full info ⬇</p><div id="popBody"></div></div></div><script>
 function $(id){return document.getElementById(id)}
 window.onerror=function(m,s,l){var b=$('err');if(b){b.style.display='block';b.textContent='Error: '+m+' line '+l}return false};
