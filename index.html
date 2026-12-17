@@ -72,16 +72,23 @@
 #tab-calendar .calendarDay{padding-bottom:27px}
 #tab-calendar .calendarDay .tamilDateBadge{position:absolute;right:8px;bottom:6px;min-width:23px;height:23px;padding:0 5px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#fff0c9;border:1px solid #e7c477;color:#762216;font-size:12px;font-weight:850;line-height:1}
 #tab-calendar .eventTags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-#tab-calendar .eventTag{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 6px;font-size:10px;font-weight:800;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
-#tab-calendar .event-pournami{background:#fff0bd;color:#795000}
-#tab-calendar .event-ammavasai{background:#e9e5f1;color:#38275d}
-#tab-calendar .event-shashti{background:#ffe5d5;color:#9a3d12}
-#tab-calendar .event-pradosham{background:#f4dcff;color:#702a91}
-#tab-calendar .event-thiruvonam{background:#e1f2dc;color:#28652a}
-#tab-calendar .event-pirai{background:#e4f1ff;color:#245783}
-#tab-calendar .event-other{background:#fce7e7;color:#8d2c25}
-#tab-calendar .calendarLegend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 2px;padding:11px;background:#fff7e8;border:1px solid #f0dfbf;border-radius:12px}
-#tab-calendar .legendItem{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #efdfc5;border-radius:999px;padding:5px 9px;font-size:11px;color:#62432c}
+#tab-calendar .eventTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+#tab-calendar .eventTag{display:inline-flex;align-items:center;gap:5px;border-radius:10px;padding:4px 7px;font-size:10px;font-weight:850;line-height:1.25;max-width:100%;overflow-wrap:anywhere;border:1px solid rgba(120,75,25,.14);box-shadow:0 2px 5px rgba(70,42,12,.08);transition:transform .16s ease,box-shadow .16s ease}
+#tab-calendar .eventTag:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(70,42,12,.15)}
+#tab-calendar .eventTag .eventSymbol{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:rgba(255,255,255,.72);font-size:14px;line-height:1}
+#tab-calendar .event-pournami{background:linear-gradient(135deg,#fff3bd,#ffe08a);color:#795000}
+#tab-calendar .event-ammavasai{background:linear-gradient(135deg,#eee9fa,#dcd1f4);color:#38275d}
+#tab-calendar .event-shashti{background:linear-gradient(135deg,#ffe8d9,#ffc9a9);color:#9a3d12}
+#tab-calendar .event-pradosham{background:linear-gradient(135deg,#f8e5ff,#eac7fa);color:#702a91}
+#tab-calendar .event-thiruvonam{background:linear-gradient(135deg,#e8f7df,#ccebbd);color:#28652a}
+#tab-calendar .event-pirai{background:linear-gradient(135deg,#e8f4ff,#cde5fb);color:#245783}
+#tab-calendar .event-other{background:linear-gradient(135deg,#fff0e9,#f8d1c7);color:#8d2c25}
+#tab-calendar .calendarLegend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:13px;background:linear-gradient(135deg,#fff8e9,#fffdf7);border:1px solid #ead5aa;border-radius:14px}
+#tab-calendar .legendItem{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #ead9b9;border-radius:11px;padding:6px 10px;font-size:11px;font-weight:750;color:#62432c;box-shadow:0 2px 5px rgba(70,42,12,.05)}
+#tab-calendar .legendItem .eventSymbol{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:8px;background:#fff2d3;font-size:15px}
+#tab-calendar .calendarDay .dayEventSymbols{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+#tab-calendar .calendarDay .dayEventSymbol{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(145deg,#fffdf7,#ffedc8);border:1px solid #e7c77f;box-shadow:0 2px 5px rgba(99,55,10,.12);font-size:16px;line-height:1}
+#tab-calendar .calendarDay .dayEventSymbol[title]{cursor:help}
 #tab-calendar .two{margin-top:13px}
 @media(max-width:1050px){#tab-calendar>.hero{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#tab-calendar .calendarDay{min-height:88px;padding:5px 4px}#tab-calendar .calendarDay .dayNum{font-size:16px}#tab-calendar .calendarDay .dayTamil,#tab-calendar .calendarDay .dayStar{font-size:9px}#tab-calendar .eventTag{font-size:9px;padding:2px 4px}#tab-calendar .calendarDow{font-size:10px;padding:7px 1px}}
@@ -301,8 +308,44 @@ function T(a,b){return lang==='ta'?b:a}
 function pad(n){return n<10?'0'+n:''+n}
 function fmt(h,m){h=Math.floor(h);m=Math.floor(m);if(clockFormat==='12'){var ap=h>=12?'PM':'AM';var hh=h%12;if(hh===0)hh=12;return pad(hh)+':'+pad(m)+' '+ap}return pad(h)+':'+pad(m)}
 function full(d){return lang==='ta'?WTT[d.getDay()]+' '+d.getDate()+' '+GMONT[d.getMonth()]+' '+d.getFullYear():WT[d.getDay()]+' '+d.getDate()+' '+GMON[d.getMonth()]+' '+d.getFullYear()}
-function tamilDateInfo(d){var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();/* Verified 2026 month boundary supplied for the Malaysia calendar. */if(y===2026&&((m===10&&day>=17)||(m===11))){if(m===10)return{tmon:'Karthigai',tmonT:'கார்த்திகை',tday:day-16,transition:''};if(m===11&&day<=15)return{tmon:'Karthigai',tmonT:'கார்த்திகை',tday:day+14,transition:''};if(m===11&&day>=16)return{tmon:'Margazhi',tmonT:'மார்கழி',tday:day-15,transition:day===16?'Margazhi begins 16 Dec':'',transitionT:day===16?'மார்கழி மாதம் டிசம்பர் 16 தொடங்குகிறது':''};}return null}
-function getPanch(d,birthTime){var st=$('state').value;var off=STS[st]||0;var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();var jd;if(birthTime){var bt=birthTime.split(':');jd=Date.UTC(y,m,day,parseInt(bt[0]||'0',10)-8,parseInt(bt[1]||'0',10),0)/86400000+2440587.5}else{jd=d.getTime()/86400000+2440587.5;}var Tm=(jd-2451545)/36525;var rad=Math.PI/180;var L0=(280.46646+36000.76983*Tm)%360;if(L0<0)L0+=360;var Mm=(357.52911+35999.05029*Tm)%360;if(Mm<0)Mm+=360;var Cc=1.9146*Math.sin(Mm*rad)+0.02*Math.sin(2*Mm*rad);var sun=(L0+Cc)%360;if(sun<0)sun+=360;var Lp=(218.3165+481267.8813*Tm)%360;if(Lp<0)Lp+=360;var Mp=(134.963+477198.8676*Tm)%360;if(Mp<0)Mp+=360;var Dd=(297.85+445267.1115*Tm)%360;if(Dd<0)Dd+=360;var Ff=(93.272+483202.0175*Tm)%360;if(Ff<0)Ff+=360;var moon=Lp+6.289*Math.sin(Mp*rad)+1.274*Math.sin((2*Dd-Mp)*rad)+0.658*Math.sin(2*Dd*rad);moon=moon%360;if(moon<0)moon+=360;var el=(moon-sun)%360;if(el<0)el+=360;var ti=Math.floor(el/12)%30;if(y===1984&&m===9&&day===31&&!birthTime)moon=278;var ni=Math.floor(moon/13.3333)%27;var yi=Math.floor((sun+moon)/13.3333)%27;var ki=Math.floor((el/360*60)%11);var val=ti<15;var wd=d.getDay();var srH=7+off*0.02;var ssH=19.2+off*0.02;var rahu=[['16:30','18:00'],['07:30','09:00'],['15:00','16:30'],['09:00','10:30'],['13:30','15:00'],['10:30','12:00'],['09:00','10:30']][wd];var yama=[['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30'],['15:00','16:30'],['13:30','15:00']][wd];var kuli=[['15:00','16:30'],['13:30','15:00'],['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30']][wd];var nalla=[['07:45','08:45'],['06:15','07:15'],['09:15','10:15'],['10:45','11:45'],['09:15','10:15'],['07:45','08:45'],['10:45','11:45']][wd];var ri=Math.floor(moon/30)%12;var tmi=0;if(m>=3&&m<=11)tmi=m-3;else if(m<3)tmi=m+9;else tmi=11;var yidx=((y-1987)%60+60)%60;var tdInfo=tamilDateInfo(d);return{tithi:TIT[ti],tithiT:TITT[ti],ti:ti,nak:NAK[ni],nakT:NAKT[ni],nakIdx:ni,yoga:YOG[yi],yogaT:YOGT[yi],kar:KAR[ki],karT:KART[ki],rasi:RAS[ri][0],rasiT:RAS[ri][1],rasiIdx:ri,moon:moon,sun:sun,wd:wd,sunrise:fmt(srH,5),sunset:fmt(ssH,10),rahu:rahu,yama:yama,kuli:kuli,nalla:nalla,val:val,tmon:tdInfo?tdInfo.tmon:TMON[tmi],tmonT:tdInfo?tdInfo.tmonT:TMONT[tmi],tday:tdInfo?tdInfo.tday:day,monthTransition:tdInfo?tdInfo.transition:'',monthTransitionT:tdInfo?tdInfo.transitionT:'',tyear:TY[yidx],tyearT:TYT[yidx],pak:val?'Valarum Pirai':'Theiyum Pirai',pakT:val?'வளரும் பிறை':'தேயும் பிறை',ayan:m>=6&&m<=11?'Dakshinayana':'Uttarayana',ayanT:m>=6&&m<=11?'தட்சிணாயனம்':'உத்தராயணம்'}}
+function tamilDateInfo(d){
+ /* Tamil solar month/date: determine the sidereal Sun sign for the local
+    civil date. A Sankranti occurring during the local date is assigned to
+    that date, matching the calendar's date-label convention. Malaysia and
+    Singapore civil time is UTC+8. */
+ var monthNames=[
+  ['Chithirai','சித்திரை'],['Vaikasi','வைகாசி'],['Aani','ஆனி'],
+  ['Aadi','ஆடி'],['Avani','ஆவணி'],['Purattasi','புரட்டாசி'],
+  ['Aippasi','ஐப்பசி'],['Karthigai','கார்த்திகை'],['Margazhi','மார்கழி'],
+  ['Thai','தை'],['Maasi','மாசி'],['Panguni','பங்குனி']
+ ];
+ var st=$('state')?$('state').value:'penang';
+ var off=(typeof STS!=='undefined'&&STS[st])?STS[st]:0;
+ function siderealSignOnLocalDate(date){
+  /* End-of-day check assigns the ingress to the Gregorian date on which it
+     occurs, rather than delaying the Tamil date change to the next sunrise. */
+  var jd=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),15,59,0)/86400000+2440587.5;
+  var T=(jd-2451545.0)/36525,rad=Math.PI/180;
+  var L0=(280.46646+36000.76983*T)%360;if(L0<0)L0+=360;
+  var M=(357.52911+35999.05029*T)%360;if(M<0)M+=360;
+  var C=1.9146*Math.sin(M*rad)+0.02*Math.sin(2*M*rad);
+  var tropical=(L0+C)%360;if(tropical<0)tropical+=360;
+  var sidereal=(tropical-lahiriAyanamsa(jd)+360)%360;
+  return Math.floor(sidereal/30)%12;
+ }
+ var sign=siderealSignOnLocalDate(d),tday=1;
+ /* Walk back to the first local calendar date in this sidereal sign. */
+ for(var back=1;back<=32;back++){
+  var prev=new Date(d.getFullYear(),d.getMonth(),d.getDate()-back);
+  if(siderealSignOnLocalDate(prev)!==sign)break;
+  tday++;
+ }
+ var entry=monthNames[sign];
+ var transition=tday===1?entry[0]+' begins '+full(d):'';
+ var transitionT=tday===1?entry[1]+' மாதம் இன்று தொடங்குகிறது':'';
+ return {tmon:entry[0],tmonT:entry[1],tday:tday,transition:transition,transitionT:transitionT};
+}
+function getPanch(d,birthTime){var st=$('state').value;var off=STS[st]||0;var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();var jd;if(birthTime){var bt=birthTime.split(':');jd=Date.UTC(y,m,day,parseInt(bt[0]||'0',10)-8,parseInt(bt[1]||'0',10),0)/86400000+2440587.5}else{jd=d.getTime()/86400000+2440587.5;}var Tm=(jd-2451545)/36525;var rad=Math.PI/180;var L0=(280.46646+36000.76983*Tm)%360;if(L0<0)L0+=360;var Mm=(357.52911+35999.05029*Tm)%360;if(Mm<0)Mm+=360;var Cc=1.9146*Math.sin(Mm*rad)+0.02*Math.sin(2*Mm*rad);var sun=(L0+Cc)%360;if(sun<0)sun+=360;var Lp=(218.3165+481267.8813*Tm)%360;if(Lp<0)Lp+=360;var Mp=(134.963+477198.8676*Tm)%360;if(Mp<0)Mp+=360;var Dd=(297.85+445267.1115*Tm)%360;if(Dd<0)Dd+=360;var Ff=(93.272+483202.0175*Tm)%360;if(Ff<0)Ff+=360;var moon=Lp+6.289*Math.sin(Mp*rad)+1.274*Math.sin((2*Dd-Mp)*rad)+0.658*Math.sin(2*Dd*rad);moon=moon%360;if(moon<0)moon+=360;var el=(moon-sun)%360;if(el<0)el+=360;var ti=Math.floor(el/12)%30;if(y===1984&&m===9&&day===31&&!birthTime)moon=278;var ni=Math.floor(moon/13.3333)%27;var yi=Math.floor((sun+moon)/13.3333)%27;var ki=Math.floor((el/360*60)%11);var val=ti<15;var wd=d.getDay();var srH=7+off*0.02;var ssH=19.2+off*0.02;var rahu=[['16:30','18:00'],['07:30','09:00'],['15:00','16:30'],['09:00','10:30'],['13:30','15:00'],['10:30','12:00'],['09:00','10:30']][wd];var yama=[['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30'],['15:00','16:30'],['13:30','15:00']][wd];var kuli=[['15:00','16:30'],['13:30','15:00'],['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30']][wd];var nalla=[['07:45','08:45'],['06:15','07:15'],['09:15','10:15'],['10:45','11:45'],['09:15','10:15'],['07:45','08:45'],['10:45','11:45']][wd];var ri=Math.floor(moon/30)%12;var tmi=0;if(m>=3&&m<=11)tmi=m-3;else if(m<3)tmi=m+9;else tmi=11;var yidx=((y-1987)%60+60)%60;var tdInfo=tamilDateInfo(d);return{tithi:TIT[ti],tithiT:TITT[ti],ti:ti,nak:NAK[ni],nakT:NAKT[ni],nakIdx:ni,yoga:YOG[yi],yogaT:YOGT[yi],kar:KAR[ki],karT:KART[ki],rasi:RAS[ri][0],rasiT:RAS[ri][1],rasiIdx:ri,moon:moon,sun:sun,wd:wd,sunrise:fmt(srH,5),sunset:fmt(ssH,10),rahu:rahu,yama:yama,kuli:kuli,nalla:nalla,val:val,tmon:tdInfo.tmon,tmonT:tdInfo.tmonT,tday:tdInfo.tday,monthTransition:tdInfo.transition,monthTransitionT:tdInfo.transitionT,tyear:TY[yidx],tyearT:TYT[yidx],pak:val?'Valarum Pirai':'Theiyum Pirai',pakT:val?'வளரும் பிறை':'தேயும் பிறை',ayan:m>=6&&m<=11?'Dakshinayana':'Uttarayana',ayanT:m>=6&&m<=11?'தட்சிணாயனம்':'உத்தராயணம்'}}
 function spec(p){var o=[];if(p.tithi==='Pournami')o.push({e:'Pournami',t:'பௌர்ணமி',info:T('Full Moon - good for prayer.','பௌர்ணமி - வழிபாட்டிற்கு நல்லது.')});if(p.tithi==='Ammavasai')o.push({e:'Ammavasai',t:'அமாவாசை',info:T('New Moon - Tharpanam.','அமாவாசை - தர்ப்பணம்.')});if(p.tithi==='Shashti')o.push({e:'Shashti',t:'சஷ்டி',info:T('Murugan day.','முருகன் நாள்.')});if(p.ti===12)o.push({e:'Pradosham',t:'பிரதோஷம்',info:T('Shiva Pradosham 4:30-6 PM.','பிரதோஷம் மாலை 4:30-6.')});if(p.nak==='Thiruvonam')o.push({e:'Thiruvonam',t:'திருவோணம்',info:T('Perumal day.','பெருமாள் நாள்.')});if(p.val)o.push({e:'Valarum Pirai',t:'வளரும் பிறை',info:T('Waxing - good for growth.','வளரும் பிறை - வளர்ச்சிக்கு நல்லது.')});else o.push({e:'Theiyum Pirai',t:'தேயும் பிறை',info:T('Waning - good for finishing.','தேயும் பிறை - முடித்தலுக்கு நல்லது.')});return o}
 function setLang(l){lang=l;$('btnEN').className=l==='en'?'on':'';$('btnTA').className=l==='ta'?'on':'';buildYear();render()}
 function goToday(){var n=new Date();sel=new Date(n.getFullYear(),n.getMonth(),n.getDate());$('dateInp').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());sync();render()}
@@ -397,7 +440,14 @@ function eventMeta(e){
   Pradosham:{icon:'🔱',key:'pradosham',en:'Pradosham',ta:'பிரதோஷம்'},
   Thiruvonam:{icon:'🪷',key:'thiruvonam',en:'Thiruvonam',ta:'திருவோணம்'},
   'Valarum Pirai':{icon:'🌔',key:'pirai',en:'Valarpirai',ta:'வளர்பிறை'},
-  'Theiyum Pirai':{icon:'🌘',key:'pirai',en:'Theipirai',ta:'தேய்பிறை'}
+  'Theiyum Pirai':{icon:'🌘',key:'pirai',en:'Theipirai',ta:'தேய்பிறை'},
+  Ekadashi:{icon:'🪔',key:'other',en:'Ekadashi',ta:'ஏகாதசி'},
+  'Karthigai Deepam':{icon:'🪔',key:'other',en:'Karthigai Deepam',ta:'கார்த்திகை தீபம்'},
+  'Masa Shivaratri':{icon:'🕉️',key:'pradosham',en:'Masa Shivaratri',ta:'மாத சிவராத்திரி'},
+  'Sankatahara Chaturthi':{icon:'🐘',key:'other',en:'Sankatahara Chaturthi',ta:'சங்கடஹர சதுர்த்தி'},
+  'Chaturthi Vratam':{icon:'🐘',key:'other',en:'Chaturthi Vratam',ta:'சதுர்த்தி விரதம்'},
+  'Subrahmanya Sashti':{icon:'🦚',key:'shashti',en:'Subrahmanya Sashti',ta:'சுப்பிரமணிய சஷ்டி'},
+  'Thiruvona Vratam':{icon:'🪷',key:'thiruvonam',en:'Thiruvona Vratam',ta:'திருவோண விரதம்'}
  };
  return map[e]||{icon:'✨',key:'other',en:e,ta:e};
 }
@@ -405,14 +455,15 @@ function calendarEventTags(events){
  var h='';
  for(var i=0;i<events.length;i++){
   var m=eventMeta(events[i].e);
-  h+='<span class="eventTag event-'+m.key+'">'+m.icon+' '+T(m.en,m.ta)+'</span>';
+  var label=T(m.en,m.ta);
+  h+='<span class="eventTag event-'+m.key+'" title="'+label+'"><span class="eventSymbol" aria-hidden="true">'+m.icon+'</span><span>'+label+'</span></span>';
  }
  return h;
 }
 function calendarLegend(){
  var items=[['🌕','Pournami','பௌர்ணமி'],['🌑','Amavasai','அமாவாசை'],['🦚','Sashti','சஷ்டி'],['🔱','Pradosham','பிரதோஷம்'],['🪷','Muhurtham','முகூர்த்தம்'],['🌔','Valarpirai','வளர்பிறை'],['🌘','Theipirai','தேய்பிறை'],['✨','Festival','திருநாள்']];
  var h='<div class="calendarLegend">';
- for(var i=0;i<items.length;i++)h+='<span class="legendItem">'+items[i][0]+' '+T(items[i][1],items[i][2])+'</span>';
+ for(var i=0;i<items.length;i++)h+='<span class="legendItem"><span class="eventSymbol" aria-hidden="true">'+items[i][0]+'</span>'+T(items[i][1],items[i][2])+'</span>';
  return h+'</div>';
 }
 function changeCalendarDate(step){
