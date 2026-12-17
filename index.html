@@ -138,7 +138,7 @@
 body.modalOpen{overflow:hidden}
 .pop{position:fixed;inset:0;z-index:999;background:rgba(34,16,10,.64);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:clamp(10px,3vh,28px)}
 .pop.open{display:flex}
-.popbox{width:min(960px,96vw);height:min(900px,92vh);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;background:#fffaf0;border:1px solid #e5c58b;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35);animation:popIn .2s ease-out}
+.popbox{width:min(920px,96vw);height:auto;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:#fffaf0;border:1px solid #e5c58b;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35);animation:popIn .2s ease-out}
 @keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .popHead{position:sticky;top:0;z-index:3;background:linear-gradient(110deg,#59160f,#9a2a16 70%,#c45a1e);color:#fff8e8;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #eab43b}
 .popHead h3{font-size:clamp(17px,2vw,22px);font-weight:800}
@@ -167,6 +167,23 @@ body.modalOpen{overflow:hidden}
 .rasiPanel p{color:#5d412d;line-height:1.6}
 .actionBtn{background:#8b1e16;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
 .actionBtn:hover{background:#b43a20}
+
+/* Expanded daily observance and muhurtham panels */
+.observanceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.observanceCard{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #ecd7ad;border-left:4px solid #c58b2b;border-radius:12px;background:linear-gradient(120deg,#fff8e8,#fffdf8)}
+.observanceCard .obsIcon{font-size:25px;line-height:1.2;flex:0 0 30px}
+.observanceCard b{display:block;color:#762719;font-size:13px;margin-bottom:4px}
+.observanceCard small{display:block;color:#765b42;font-size:11px;line-height:1.55}
+.obsKind{display:inline-block;margin-top:6px;padding:3px 7px;border-radius:99px;background:#f8ebc9;color:#7a4a1b;font-size:10px;font-weight:800}
+.muhurthamBox{border:1px solid #e8d4a8;border-radius:13px;background:#fffdf7;overflow:hidden}
+.muhurthamHead{padding:12px 14px;background:linear-gradient(110deg,#6b2116,#a94320);color:#fff8e8;font-weight:800}
+.muhurthamBody{padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.muhurthamItem{padding:10px;border:1px solid #eee0c8;border-radius:10px;background:#fff}
+.muhurthamItem small,.muhurthamItem b{display:block}
+.muhurthamItem small{color:#8b704e;font-size:11px;margin-bottom:4px}
+.muhurthamItem b{color:#503323;font-size:13px}
+.muhurthamNote{margin:0;padding:10px 13px;background:#fff4df;color:#79552f;font-size:11px;line-height:1.55;border-top:1px solid #ecd9b6}
+@media(max-width:620px){.observanceList,.muhurthamBody{grid-template-columns:1fr}}
 @media(max-width:620px){
  .pop{padding:8px;align-items:center}
  .popbox{width:100%;max-height:94vh;border-radius:15px}
@@ -295,34 +312,6 @@ body.modalOpen{overflow:hidden}
 .chandraAffected>span{font-size:20px}
 .chandraPanel p{font-size:12px;line-height:1.6;margin:11px 1px 7px}
 .chandraPanel .chandraNote{display:block;font-size:10px;line-height:1.5;color:#887762;border-top:1px dashed #dfcfb3;padding-top:8px}
-
-/* Daily Panchangam popup: fixed header + independently scrollable reading pane */
-.popHead{flex:0 0 auto;min-height:54px;padding:12px 18px;box-shadow:0 3px 12px rgba(50,20,10,.15)}
-#popBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-bottom:18px;scroll-behavior:smooth}
-#popBody::-webkit-scrollbar{width:10px}
-#popBody::-webkit-scrollbar-track{background:#f8edd9;border-radius:10px}
-#popBody::-webkit-scrollbar-thumb{background:#c89a4d;border:2px solid #f8edd9;border-radius:10px}
-.panchHero{margin:14px 18px 4px;padding:16px;border-radius:15px;background:linear-gradient(115deg,#5b170f,#8f2b19 62%,#bd682b);color:#fff8e8;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.panchHero strong{font-size:clamp(20px,3vw,27px);display:block}
-.panchHero small{display:block;color:#f6d9ad;margin-top:4px}
-.panchHero .heroTamil{font-size:18px;color:#ffdf9a;font-weight:800;text-align:right}
-.panchNote{margin:10px 18px;padding:10px 12px;border:1px solid #ead7b4;background:#fff8e9;border-radius:10px;color:#755b3e;font-size:12px;line-height:1.55}
-.popSec{padding:15px 18px}
-.popSec h4{display:flex;align-items:center;gap:8px}
-.detailItem{min-height:64px}
-.detailItem b{line-height:1.45}
-.detailItem .detailSub{font-size:10px;color:#927353;font-weight:500;margin-top:3px}
-.panchSectionLead{font-size:12px;color:#866d51;margin:-5px 0 10px;line-height:1.5}
-@media(max-width:620px){
- .pop{padding:7px}
- .popbox{width:100%;height:94vh;max-height:94vh;border-radius:14px}
- .popHead{padding:10px 12px}
- .panchHero{margin:10px 10px 2px;padding:13px}
- .panchNote{margin:8px 10px}
- .popSec{padding:12px 10px}
- .detailGrid,.specialGrid{grid-template-columns:1fr}
-}
-
 </style></head><body><div class="top"><h1>🌙 தமிழ் காலண்டர் - Tamil Calendar</h1><p>Malaysia & Singapore - 1940 to 2100</p><div id="clock">--:--:--</div><div id="js">Loading...</div></div><div id="err"></div><div class="ctl"><label>📍 <select id="state"><option value="perlis">Perlis</option><option value="kedah">Kedah</option><option value="penang" selected>Penang</option><option value="perak">Perak</option><option value="selangor">Selangor</option><option value="kl">Kuala Lumpur</option><option value="putrajaya">Putrajaya</option><option value="ns">Negeri Sembilan</option><option value="melaka">Melaka</option><option value="johor">Johor</option><option value="pahang">Pahang</option><option value="terengganu">Terengganu</option><option value="kelantan">Kelantan</option><option value="labuan">Labuan</option><option value="sabah">Sabah</option><option value="sarawak">Sarawak</option><option value="singapore">Singapore</option></select></label><div class="dateNav" aria-label="Date navigation"><button type="button" onclick="changeCalendarDate(-1)" aria-label="Previous day" title="Previous day">←</button><label>📅 <input type="date" id="dateInp" aria-label="Select date" onchange="goDate()"></label><button type="button" onclick="changeCalendarDate(1)" aria-label="Next day" title="Next day">→</button></div><label>🕰 <input type="time" id="timeInp" value=""></label><span style="font-size:12px;color:#8B0000">Enter your time</span><button id="btnEN" onclick="setLang('en')">EN</button><button id="btnTA" onclick="setLang('ta')" class="on">தமிழ்</button><label>Year <select id="yearSel"></select></label><label>Month <select id="monthSel"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label><button onclick="goDate()">Go →</button><button onclick="goToday()">📅 Today</button></div><div class="tabs"><button id="b-calendar" class="on" onclick="showTab('calendar')">📅 Calendar</button><button id="b-lagna" onclick="showTab('lagna')">✨ Lagna</button><button id="b-horo" onclick="showTab('horo')">⭐ Horoscope</button><button id="b-panch" onclick="showTab('panch')">🔥 Panchang</button><button id="b-fest" onclick="showTab('fest')">🎊 Festival</button><button id="b-baby" onclick="showTab('baby')">👶 Baby Names</button><button id="b-marriage" onclick="showTab('marriage')">💍 Marriage</button><button id="b-settings" onclick="showTab('settings')">⚙️ Settings</button></div><div class="wrap"><div id="tab-calendar"><div class="card"><p>Loading...</p></div></div><div id="tab-lagna" style="display:none"></div><div id="tab-horo" style="display:none"></div><div id="tab-panch" style="display:none"></div><div id="tab-fest" style="display:none"></div><div id="tab-baby" style="display:none"></div><div id="tab-marriage" style="display:none"></div><div id="tab-settings" style="display:none"></div></div><div class="pop" id="pop"><div class="popbox"><div class="popHead"><h3 id="popTitle" style="margin:0">Details</h3><button onclick="closePop()">X</button></div><p style="text-align:center;background:#FFF3E0;padding:8px;margin:0;font-weight:700">⬇ Scroll down for full info ⬇</p><div id="popBody"></div></div></div><script>
 function $(id){return document.getElementById(id)}
 window.onerror=function(m,s,l){var b=$('err');if(b){b.style.display='block';b.textContent='Error: '+m+' line '+l}return false};
@@ -385,7 +374,26 @@ function tamilDateInfo(d){
  return {tmon:entry[0],tmonT:entry[1],tday:tday,transition:transition,transitionT:transitionT};
 }
 function getPanch(d,birthTime){var st=$('state').value;var off=STS[st]||0;var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();var jd;if(birthTime){var bt=birthTime.split(':');jd=Date.UTC(y,m,day,parseInt(bt[0]||'0',10)-8,parseInt(bt[1]||'0',10),0)/86400000+2440587.5}else{jd=d.getTime()/86400000+2440587.5;}var Tm=(jd-2451545)/36525;var rad=Math.PI/180;var L0=(280.46646+36000.76983*Tm)%360;if(L0<0)L0+=360;var Mm=(357.52911+35999.05029*Tm)%360;if(Mm<0)Mm+=360;var Cc=1.9146*Math.sin(Mm*rad)+0.02*Math.sin(2*Mm*rad);var sun=(L0+Cc)%360;if(sun<0)sun+=360;var Lp=(218.3165+481267.8813*Tm)%360;if(Lp<0)Lp+=360;var Mp=(134.963+477198.8676*Tm)%360;if(Mp<0)Mp+=360;var Dd=(297.85+445267.1115*Tm)%360;if(Dd<0)Dd+=360;var Ff=(93.272+483202.0175*Tm)%360;if(Ff<0)Ff+=360;var moon=Lp+6.289*Math.sin(Mp*rad)+1.274*Math.sin((2*Dd-Mp)*rad)+0.658*Math.sin(2*Dd*rad);moon=moon%360;if(moon<0)moon+=360;var el=(moon-sun)%360;if(el<0)el+=360;var ti=Math.floor(el/12)%30;if(y===1984&&m===9&&day===31&&!birthTime)moon=278;var ni=Math.floor(moon/13.3333)%27;var yi=Math.floor((sun+moon)/13.3333)%27;var ki=Math.floor((el/360*60)%11);var val=ti<15;var wd=d.getDay();var srH=7+off*0.02;var ssH=19.2+off*0.02;var rahu=[['16:30','18:00'],['07:30','09:00'],['15:00','16:30'],['09:00','10:30'],['13:30','15:00'],['10:30','12:00'],['09:00','10:30']][wd];var yama=[['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30'],['15:00','16:30'],['13:30','15:00']][wd];var kuli=[['15:00','16:30'],['13:30','15:00'],['12:00','13:30'],['10:30','12:00'],['09:00','10:30'],['07:30','09:00'],['06:00','07:30']][wd];var nalla=[['07:45','08:45'],['06:15','07:15'],['09:15','10:15'],['10:45','11:45'],['09:15','10:15'],['07:45','08:45'],['10:45','11:45']][wd];var ri=Math.floor(moon/30)%12;var tmi=0;if(m>=3&&m<=11)tmi=m-3;else if(m<3)tmi=m+9;else tmi=11;var yidx=((y-1987)%60+60)%60;var tdInfo=tamilDateInfo(d);return{tithi:TIT[ti],tithiT:TITT[ti],ti:ti,nak:NAK[ni],nakT:NAKT[ni],nakIdx:ni,yoga:YOG[yi],yogaT:YOGT[yi],kar:KAR[ki],karT:KART[ki],rasi:RAS[ri][0],rasiT:RAS[ri][1],rasiIdx:ri,moon:moon,sun:sun,wd:wd,sunrise:fmt(srH,5),sunset:fmt(ssH,10),rahu:rahu,yama:yama,kuli:kuli,nalla:nalla,val:val,tmon:tdInfo.tmon,tmonT:tdInfo.tmonT,tday:tdInfo.tday,monthTransition:tdInfo.transition,monthTransitionT:tdInfo.transitionT,tyear:TY[yidx],tyearT:TYT[yidx],pak:val?'Valarum Pirai':'Theiyum Pirai',pakT:val?'வளரும் பிறை':'தேயும் பிறை',ayan:m>=6&&m<=11?'Dakshinayana':'Uttarayana',ayanT:m>=6&&m<=11?'தட்சிணாயனம்':'உத்தராயணம்'}}
-function spec(p){var o=[];if(p.ti===3||p.ti===18)o.push({e:'Chaturthi Vratam',t:'சதுர்த்தி விரதம்',info:T('Chaturthi Tithi. Traditionally observed with prayers to Lord Ganesha; the exact vratam name and local observance can vary by tradition.','சதுர்த்தி திதி. விநாயகரை வழிபடும் நாளாக பாரம்பரியமாகக் கடைப்பிடிக்கப்படுகிறது; விரதத்தின் பெயரும் உள்ளூர் அனுசரிப்பும் மரபுக்கு ஏற்ப மாறலாம்.')});if(p.tithi==='Pournami')o.push({e:'Pournami',t:'பௌர்ணமி',info:T('Full Moon - good for prayer.','பௌர்ணமி - வழிபாட்டிற்கு நல்லது.')});if(p.tithi==='Ammavasai')o.push({e:'Ammavasai',t:'அமாவாசை',info:T('New Moon - Tharpanam.','அமாவாசை - தர்ப்பணம்.')});if(p.tithi==='Shashti')o.push({e:'Shashti',t:'சஷ்டி',info:T('Murugan day.','முருகன் நாள்.')});if(p.ti===12)o.push({e:'Pradosham',t:'பிரதோஷம்',info:T('Shiva Pradosham 4:30-6 PM.','பிரதோஷம் மாலை 4:30-6.')});if(p.val)o.push({e:'Valarum Pirai',t:'வளரும் பிறை',info:T('Waxing - good for growth.','வளரும் பிறை - வளர்ச்சிக்கு நல்லது.')});else o.push({e:'Theiyum Pirai',t:'தேயும் பிறை',info:T('Waning - good for finishing.','தேயும் பிறை - முடித்தலுக்கு நல்லது.')});return o}
+function spec(p){
+ var o=[];
+ function add(e,t,icon,info,kind){o.push({e:e,t:t,icon:icon,info:T(info[0],info[1]),kind:kind||'Vratham / Tithi'});}
+ /* Tithi indexes: 0-14 Shukla paksha; 15-29 Krishna paksha. These are
+    tithi-based indications only; local sunrise rules decide the observed date. */
+ if(p.ti===3)add('Vinayaka Chaturthi','விநாயகர் சதுர்த்தி','🐘',['Shukla Paksha Chaturthi: traditionally dedicated to Lord Ganesha. The exact monthly observance is determined by the local Panchangam and sunrise rule.','வளர்பிறை சதுர்த்தி: விநாயகருக்குரிய வழிபாட்டு நாள். மாதாந்திர அனுசரிப்பு உள்ளூர் பஞ்சாங்கம் மற்றும் சூரிய உதய விதிப்படி உறுதி செய்யப்பட வேண்டும்.'],'Vratham');
+ if(p.ti===18)add('Sankatahara Chaturthi','சங்கடஹர சதுர்த்தி','🐘',['Krishna Paksha Chaturthi: commonly observed as Sankatahara / Sankashti Chaturthi with Ganesha prayers and fasting. Moonrise timing is important and must be verified locally.','தேய்பிறை சதுர்த்தி: விநாயகர் வழிபாடு மற்றும் விரதத்துடன் சங்கடஹர / சங்கஷ்டி சதுர்த்தியாகக் கடைப்பிடிக்கப்படுகிறது. சந்திரோதய நேரத்தை உள்ளூர் பஞ்சாங்கத்தில் சரிபார்க்க வேண்டும்.'],'Vratham');
+ if(p.ti===5||p.ti===20)add(p.ti===5?'Shukla Shashti':'Krishna Shashti','சஷ்டி விரதம்','🦚',['Shashti tithi is traditionally associated with Lord Murugan / Skanda. Monthly Shashti observance is distinct from the annual six-day Skanda Shashti festival.','சஷ்டி திதி முருகப்பெருமானுக்குரிய வழிபாட்டு நாளாகக் கருதப்படுகிறது. மாதாந்திர சஷ்டி விரதம், ஆண்டுதோறும் வரும் கந்த சஷ்டி திருவிழாவிலிருந்து வேறுபட்டது.'],'Vratham');
+ if(p.ti===10||p.ti===25)add('Ekadashi Vratham','ஏகாதசி விரதம்','🪷',['Ekadashi is traditionally observed with prayer and, for those who follow the practice, fasting. The specific name (such as Vaikunta Ekadashi) depends on the lunar month.','ஏகாதசி விஷ்ணு வழிபாடு மற்றும் விரதத்திற்குரிய நாள். வைகுண்ட ஏகாதசி போன்ற குறிப்பிட்ட பெயர் சந்திர மாதத்தைப் பொறுத்தது.'],'Vratham');
+ if(p.ti===11||p.ti===26)add('Dwadashi','துவாதசி','🌿',['Dwadashi follows Ekadashi. Parana (breaking the fast) time is tradition- and location-sensitive; verify the local Panchangam.','ஏகாதசிக்கு அடுத்த திதி துவாதசி. விரதம் முடிக்கும் பாரணை நேரம் மரபு மற்றும் இடத்தைப் பொறுத்தது; உள்ளூர் பஞ்சாங்கத்தில் சரிபார்க்கவும்.'],'Vratham');
+ if(p.ti===12||p.ti===27)add('Pradosham','பிரதோஷம்','🔱',['Trayodashi is the tithi associated with Pradosham. Shiva worship is traditionally performed during the local Pradosha period around sunset; the exact window is not calculated here.','திரயோதசி பிரதோஷ வழிபாட்டுடன் தொடர்புடையது. சூரிய அஸ்தமனத்தைச் சுற்றிய உள்ளூர் பிரதோஷ காலத்தில் சிவ வழிபாடு செய்யப்படுகிறது; துல்லிய நேரம் இங்கு கணக்கிடப்படவில்லை.'],'Vratham');
+ if(p.ti===14)add('Pournami','பௌர்ணமி','🌕',['Full Moon day. Common observances include prayer, temple worship and, in some traditions, fasting.','பௌர்ணமி நாள். வழிபாடு, கோவில் தரிசனம் மற்றும் சில மரபுகளில் விரதம் கடைப்பிடிக்கப்படும்.'],'Tithi');
+ if(p.ti===29)add('Amavasai','அமாவாசை','🌑',['New Moon day, traditionally associated with remembrance of ancestors and Tharpanam where practiced.','அமாவாசை முன்னோர் நினைவு மற்றும் தர்ப்பணத்துடன் தொடர்புடைய நாள்.'],'Tithi');
+ if(p.ti===7||p.ti===22)add('Ashtami','அஷ்டமி','🕉️',['Ashtami tithi. Some traditions observe Krishna Ashtami or other monthly Ashtami worship depending on the lunar month.','அஷ்டமி திதி. சந்திர மாதத்தைப் பொறுத்து கிருஷ்ணாஷ்டமி அல்லது மாதாந்திர அஷ்டமி வழிபாடு அமையும்.'],'Tithi');
+ if(p.ti===8||p.ti===23)add('Navami','நவமி','🏹',['Navami tithi. Rama Navami or other Navami festivals apply only when the relevant lunar-month rule is met.','நவமி திதி. ராம நவமி போன்ற திருநாள், அதற்குரிய சந்திர மாத விதி பொருந்தும்போது மட்டுமே அமையும்.'],'Tithi');
+ if(p.ti===28)add('Masa Shivaratri','மாத சிவராத்திரி','🔱',['Krishna Paksha Chaturdashi is commonly associated with the monthly Masa Shivaratri observance.','தேய்பிறை சதுர்த்தசி மாத சிவராத்திரி வழிபாட்டுடன் தொடர்புடையது.'],'Vratham');
+ if(p.val)add('Valarpirai','வளர்பிறை','🌔',['Waxing lunar fortnight (Shukla Paksha).','வளர்பிறை (சுக்ல பக்ஷம்).'],'Paksham');
+ else add('Theipirai','தேய்பிறை','🌘',['Waning lunar fortnight (Krishna Paksha).','தேய்பிறை (கிருஷ்ண பக்ஷம்).'],'Paksham');
+ return o;
+}
 function setLang(l){lang=l;$('btnEN').className=l==='en'?'on':'';$('btnTA').className=l==='ta'?'on':'';buildYear();render()}
 function goToday(){var n=new Date();sel=new Date(n.getFullYear(),n.getMonth(),n.getDate());$('dateInp').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());sync();render()}
 function goDate(){var v=$('dateInp').value;if(!v)return;var p=v.split('-');sel=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));sync();render()}
@@ -465,8 +473,72 @@ var HORO_READINGS=[
 {overview:['Friends, groups or shared plans may bring useful ideas. Enjoy the exchange, but make sure your own priorities do not disappear in the process.','நண்பர்கள், குழுக்கள் அல்லது பொதுத் திட்டங்கள் பயனுள்ள யோசனைகளைத் தரலாம். உரையாடலை மகிழுங்கள்; அதே நேரத்தில் உங்கள் முன்னுரிமைகளை மறந்துவிடாதீர்கள்.'],work:['Networking and collaboration may open a conversation. Follow up politely and keep your messages specific.','தொடர்புகளும் ஒத்துழைப்பும் புதிய உரையாடலைத் தொடங்கலாம். மரியாதையுடன் தொடர்ந்து தொடர்பு கொண்டு தகவலைத் தெளிவாகச் சொல்லுங்கள்.'],money:['Be careful with group spending or online offers. Confirm the details before transferring money.','குழுவாகச் செலவிடும்போதும் இணையச் சலுகைகளிலும் கவனமாக இருங்கள். பணம் அனுப்பும் முன் விவரங்களை உறுதிப்படுத்துங்கள்.'],love:['A shared interest can make connection easier. Do not let outside opinions decide a personal matter for you.','பொதுவான விருப்பம் நெருக்கத்தை எளிதாக்கலாம். தனிப்பட்ட விஷயத்தில் பிறரின் கருத்துகள் உங்களுக்குப் பதிலாக முடிவு செய்ய விடாதீர்கள்.'],health:['Balance social activity with quiet time. A consistent sleep routine is worth protecting.','சமூகச் செயல்களுடன் அமைதியான நேரத்தையும் சமநிலைப்படுத்துங்கள். தொடர்ச்சியான தூக்க ஒழுங்கைப் பாதுகாப்பது நல்லது.'],advice:['Stay connected without overcommitting. Choose the people and plans that genuinely matter.','அதிக பொறுப்புகளை ஏற்காமல் தொடர்பில் இருங்கள். உண்மையில் முக்கியமான மனிதர்களையும் திட்டங்களையும் தேர்ந்தெடுங்கள்.'],color:['Electric blue','நீலம்'],number:['4','4']},
 {overview:['A quieter pace may help you notice what needs attention. Make room for rest, but do not postpone one important responsibility that can be handled now.','சற்றே அமைதியான வேகம் கவனிக்க வேண்டியவற்றை உணர உதவும். ஓய்வுக்கு இடமளியுங்கள்; ஆனால் இப்போது முடிக்கக்கூடிய முக்கிய பொறுப்பைத் தள்ளிவைக்காதீர்கள்.'],work:['Protect focus time and clarify priorities with others. You can be helpful without accepting every request.','கவனமாகச் செயல்படும் நேரத்தைப் பாதுகாத்து, பிறருடன் முன்னுரிமைகளைத் தெளிவுபடுத்துங்கள். ஒவ்வொரு கோரிக்கையையும் ஏற்காமல் இருந்தும் உதவ முடியும்.'],money:['Avoid emotional spending as a way to improve your mood. Check your balance before making optional purchases.','மனநிலையை மாற்றுவதற்காக உணர்ச்சிவசப்பட்டு செலவிடாதீர்கள். தேவையற்ற பொருள் வாங்கும் முன் இருப்புத் தொகையைப் பாருங்கள்.'],love:['Kindness matters, but your feelings matter too. Express what you need in a gentle and honest way.','அன்பு முக்கியம்; உங்கள் உணர்வுகளும் முக்கியம். உங்களுக்கு என்ன தேவை என்பதை மென்மையாகவும் நேர்மையாகவும் தெரிவியுங்கள்.'],health:['Prioritise sleep and a calming routine. If you feel overwhelmed, step back and seek support from someone you trust.','தூக்கத்திற்கும் மனஅமைதியான பழக்கத்திற்கும் முன்னுரிமை கொடுங்கள். அதிக சுமையாக உணர்ந்தால் சிறிது விலகி நம்பகமான ஒருவரின் ஆதரவை நாடுங்கள்.'],advice:['Rest with intention, then return to what matters. Small steps are enough to restart momentum.','நோக்கத்துடன் ஓய்வெடுத்து, முக்கியமான செயல்களுக்குத் திரும்புங்கள். மீண்டும் வேகம் பெற சிறிய படிகளே போதும்.'],color:['Sea green','கடற்பச்சை'],number:['7','7']}
 ];
-function horoText(i){var d=HORO_READINGS[((i%12)+12)%12];return lang==='ta'?d.overview[1]:d.overview[0]}
-function horoscopeCard(i){var d=HORO_READINGS[((i%12)+12)%12],ta=lang==='ta';var pick=function(k){return ta?d[k][1]:d[k][0]};var labels=ta?['இன்றைய பார்வை','வேலை & தொழில்','பணம் & செலவுகள்','காதல் & உறவுகள்','உடல்நலம் & நலன்','இன்றைய வழிகாட்டல்']:['Today’s overview','Career & work','Money & spending','Love & relationships','Health & wellbeing','Practical guidance'];var icons=['✨','💼','💰','❤️','🌿','🧭'];var keys=['overview','work','money','love','health','advice'];var h='<div class="horoDateLine">📅 '+full(sel)+' · '+(ta?'பொதுவான ராசி வழிகாட்டல்':'General Rasi guidance')+'</div><div class="horoOverview"><div class="horoSun">☀️</div><div><small>'+(ta?'இன்றைய முக்கிய செய்தி':'THE DAY IN A NUTSHELL')+'</small><p>'+pick('overview')+'</p></div></div><div class="horoDetails">';for(var j=1;j<keys.length;j++)h+='<section class="horoDetail"><span>'+icons[j]+'</span><div><b>'+labels[j]+'</b><p>'+pick(keys[j])+'</p></div></section>';h+='</div><div class="horoLucky"><div><small>'+(ta?'அதிர்ஷ்ட நிறம்':'LUCKY COLOUR')+'</small><b>'+pick('color')+'</b></div><div><small>'+(ta?'அதிர்ஷ்ட எண்':'LUCKY NUMBER')+'</small><b>'+pick('number')+'</b></div></div><p class="horoDisclaimer">ⓘ '+(ta?'இது பாரம்பரிய ராசி அடிப்படையிலான பொதுவான சிந்தனை வழிகாட்டல் மட்டுமே. குறிப்பிட்ட கிரகப் பெயர்ச்சி கணக்கீடு அல்லது உறுதியான நிகழ்வு கணிப்பு அல்ல. முக்கிய முடிவுகளுக்கு இதை மட்டும் ஆதாரமாகக் கொள்ள வேண்டாம்.':'This is a general, traditional Rasi-themed reflection for interest. It is not a verified planetary-transit calculation or a promise that events will happen. Do not use it as the sole basis for important decisions.')+'</p>';return h}
+var HORO_DAILY_BANK={
+ overview:[
+ ['A useful day to sort priorities. Choose the one task that will make the biggest difference, then give it your attention before moving on.','இன்று முன்னுரிமைகளை ஒழுங்குபடுத்துவது பயனளிக்கும். அதிக மாற்றத்தை ஏற்படுத்தும் ஒரு வேலையைத் தேர்ந்தெடுத்து, அடுத்ததற்குச் செல்லும் முன் அதில் கவனம் செலுத்துங்கள்.'],
+ ['A conversation may clarify something that has felt uncertain. Ask directly, listen fully and avoid jumping to conclusions.','தெளிவில்லாமல் இருந்த ஒரு விஷயம் உரையாடலால் தெளிவாகலாம். நேரடியாகக் கேட்டு, முழுமையாகக் கேளுங்கள்; உடனே முடிவுக்கு வராதீர்கள்.'],
+ ['Your pace matters more than how much you squeeze into the day. Leave room between commitments so you can respond calmly.','ஒரே நாளில் எவ்வளவு செய்கிறீர்கள் என்பதை விட உங்கள் வேகம் முக்கியம். பொறுப்புகளுக்கு இடையில் சிறிது நேரம் விடுங்கள்; நிதானமாகச் செயல்பட முடியும்.'],
+ ['A small task you have postponed is worth finishing. Completing it may free up attention for something more important.','தள்ளிப்போட்டுள்ள ஒரு சிறிய வேலையை இன்று முடிக்கலாம். அதை முடிப்பது முக்கியமான வேலையில் கவனம் செலுத்த உதவும்.'],
+ ['Be open to a different approach. You do not need to change everything; one practical adjustment may be enough.','வேறொரு அணுகுமுறையை ஏற்கத் தயாராக இருங்கள். எல்லாவற்றையும் மாற்ற வேண்டியதில்லை; ஒரு நடைமுறை மாற்றமே போதுமானதாக இருக்கலாம்.'],
+ ['Keep expectations realistic today. Progress may come through steady follow-up rather than an instant result.','இன்று எதிர்பார்ப்புகளை நடைமுறைக்கு ஏற்றவாறு வைத்துக்கொள்ளுங்கள். உடனடி முடிவை விட தொடர்ந்து முயற்சிப்பதன் மூலம் முன்னேற்றம் கிடைக்கலாம்.'],
+ ['Notice where your time is going. A polite boundary can protect the time you need for your own priorities.','உங்கள் நேரம் எங்கே செல்கிறது என்பதை கவனியுங்கள். மரியாதையுடன் ஒரு எல்லையை அமைப்பது உங்கள் முன்னுரிமைகளுக்கான நேரத்தைப் பாதுகாக்கும்.'],
+ ['A fresh start is possible even if the morning felt slow. Reset your plan and focus on the next manageable step.','காலை மெதுவாகத் தொடங்கியிருந்தாலும் புதிதாகத் தொடங்கலாம். திட்டத்தைச் சீரமைத்து அடுத்துச் செய்யக்கூடிய படியில் கவனம் செலுத்துங்கள்.']
+ ],
+ work:[
+ ['Break a large assignment into smaller checkpoints and confirm who owns each next step.','பெரிய பணியைச் சிறிய கட்டங்களாகப் பிரித்து, அடுத்த செயலை யார் மேற்கொள்கிறார்கள் என்பதை உறுதிப்படுத்துங்கள்.'],
+ ['A clear update can prevent rework. Share the current status, the blocker and the decision you need.','தெளிவான தகவல் மீண்டும் வேலை செய்வதைத் தவிர்க்கும். தற்போதைய நிலை, தடங்கல், உங்களுக்குத் தேவையான முடிவு ஆகியவற்றைத் தெரிவியுங்கள்.'],
+ ['Review details before submitting or approving anything. A careful check now may save time later.','எதையும் சமர்ப்பிக்கவோ ஒப்புதல் அளிக்கவோ முன் விவரங்களைச் சரிபாருங்கள். இப்போதைய கவனம் பின்னர் நேரத்தைச் சேமிக்கும்.'],
+ ['If priorities conflict, clarify the deadline and business impact instead of trying to do everything at once.','முன்னுரிமைகள் மோதினால் எல்லாவற்றையும் ஒரே நேரத்தில் செய்யாமல் காலக்கெடுவையும் பணியின் தாக்கத்தையும் தெளிவுபடுத்துங்கள்.'],
+ ['A colleague may need a concise explanation. Keep your message factual, respectful and easy to action.','ஒரு சக ஊழியருக்கு சுருக்கமான விளக்கம் தேவைப்படலாம். தகவலை உண்மையாகவும் மரியாதையுடனும் செயல்படுத்த எளிதாகவும் தெரிவியுங்கள்.'],
+ ['Use a quiet stretch of time for focused work. Mute avoidable distractions until the key task is complete.','கவனமாகச் செய்ய வேண்டிய பணிக்காக அமைதியான நேரத்தைப் பயன்படுத்துங்கள். முக்கிய வேலை முடியும் வரை தேவையற்ற கவனச்சிதறல்களைத் தவிருங்கள்.'],
+ ['Do not promise a turnaround before checking the workload. A realistic timeline builds more trust than an ambitious one.','வேலைச்சுமையைப் பார்க்காமல் முடிக்கும் நேரத்தை உறுதி செய்யாதீர்கள். மிகையான வாக்குறுதியை விட நடைமுறை காலக்கெடு நம்பிக்கையை உருவாக்கும்.'],
+ ['A process improvement idea is worth noting. Record the issue and one possible fix before raising it with the team.','செயல்முறை மேம்பாட்டு யோசனையைப் பதிவு செய்யுங்கள். குழுவிடம் எடுத்துச் செல்லும் முன் பிரச்சினையையும் ஒரு சாத்தியமான தீர்வையும் எழுதிவையுங்கள்.']
+ ],
+ money:[
+ ['Check upcoming bills and automatic payments. Knowing what is due can help you avoid last-minute pressure.','வரவிருக்கும் கட்டணங்களையும் தானியங்கி செலுத்துதல்களையும் சரிபாருங்கள். செலுத்த வேண்டியதை முன்கூட்டியே அறிந்தால் கடைசி நேர அழுத்தம் குறையும்.'],
+ ['Pause before a non-essential purchase. Ask whether it fits your budget and whether it can wait.','அவசியமற்ற பொருளை வாங்கும் முன் சற்று நிறுத்துங்கள். அது உங்கள் பட்ஜெட்டுக்குள் வருகிறதா, காத்திருக்க முடியுமா என்று சிந்தியுங்கள்.'],
+ ['Compare the full cost, not just the monthly instalment. Fees and longer terms can change the real amount you pay.','மாதத் தவணையை மட்டும் அல்ல, மொத்தச் செலவையும் ஒப்பிடுங்கள். கூடுதல் கட்டணங்களும் நீண்ட காலமும் உண்மையான செலவை மாற்றலாம்.'],
+ ['If someone asks for money urgently, verify the request independently before transferring anything.','யாராவது அவசரமாகப் பணம் கேட்டால், பணம் அனுப்பும் முன் வேறு வழியில் கோரிக்கையை உறுதிப்படுத்துங்கள்.'],
+ ['A small amount set aside consistently can be more useful than waiting for a perfect time to save.','சரியான நேரத்துக்காகக் காத்திருப்பதை விட சிறிய தொகையைத் தொடர்ந்து சேமிப்பது பயனுள்ளதாக இருக்கலாம்.'],
+ ['Review subscriptions and recurring charges. Cancel or adjust anything you no longer use.','சந்தாக்களையும் தொடர்ச்சியான கட்டணங்களையும் பாருங்கள். பயன்படுத்தாதவற்றை ரத்து செய்யவும் அல்லது மாற்றவும்.'],
+ ['Avoid making a financial decision because of pressure or fear of missing out. Give yourself time to check the facts.','அழுத்தத்தினாலோ வாய்ப்பை இழந்துவிடுவோமோ என்ற பயத்தினாலோ நிதி முடிவு எடுக்காதீர்கள். உண்மைகளைச் சரிபார்க்க நேரம் எடுத்துக்கொள்ளுங்கள்.'],
+ ['If a payment is difficult, contact the provider early and ask what realistic options are available.','கட்டணம் செலுத்த சிரமமாக இருந்தால் முன்கூட்டியே நிறுவனத்தைத் தொடர்புகொண்டு நடைமுறைக்கு ஏற்ற விருப்பங்களைக் கேளுங்கள்.']
+ ],
+ love:[
+ ['Make space for an honest conversation. Explain what you feel without expecting the other person to guess.','நேர்மையான உரையாடலுக்கு இடமளியுங்கள். மற்றவர் ஊகிக்க வேண்டும் என்று எதிர்பார்க்காமல் உங்கள் உணர்வை விளக்குங்கள்.'],
+ ['A thoughtful check-in may mean more than a grand gesture. Ask how the other person is really doing.','பெரிய சைகையை விட அக்கறையுடன் விசாரிப்பது முக்கியமாக இருக்கலாம். மற்றவர் உண்மையில் எப்படி இருக்கிறார் என்று கேளுங்கள்.'],
+ ['If a disagreement arises, focus on the issue rather than bringing up old arguments.','கருத்து வேறுபாடு ஏற்பட்டால் பழைய வாதங்களை மீண்டும் பேசாமல் தற்போதைய பிரச்சினையில் கவனம் செலுத்துங்கள்.'],
+ ['Give yourself time before replying to an emotional message. A calm response can keep a small issue from growing.','உணர்ச்சிபூர்வமான செய்திக்கு பதிலளிக்கும் முன் நேரம் எடுத்துக்கொள்ளுங்கள். அமைதியான பதில் சிறிய பிரச்சினை பெரிதாகாமல் காக்கும்.'],
+ ['Appreciate a practical act of support. Not everyone expresses care in the same way.','நடைமுறையான உதவியை மதியுங்கள். எல்லோரும் ஒரே விதமாக அன்பை வெளிப்படுத்துவதில்லை.'],
+ ['Be clear about your limits while remaining kind. Respect works both ways.','அன்பாக இருந்தபடியே உங்கள் எல்லைகளைத் தெளிவுபடுத்துங்கள். மரியாதை இருபுறமும் இருக்க வேண்டும்.'],
+ ['For a new connection, let trust develop through consistent actions rather than assumptions.','புதிய உறவில் ஊகங்களை விட தொடர்ச்சியான செயல்களின் மூலம் நம்பிக்கை வளரட்டும்.'],
+ ['Make time for people who make communication feel safe and mutual. You do not have to carry every conversation alone.','பாதுகாப்பாகவும் பரஸ்பரமாகவும் பேசக்கூடியவர்களுக்கு நேரம் ஒதுக்குங்கள். ஒவ்வொரு உரையாடலையும் நீங்கள் மட்டுமே சுமக்க வேண்டியதில்லை.']
+ ],
+ health:[
+ ['Keep meals, hydration and sleep as regular as your day allows. Basic routines support steady energy.','முடிந்தவரை உணவு, தண்ணீர், தூக்கம் ஆகியவற்றை ஒழுங்காக வைத்துக்கொள்ளுங்கள். அடிப்படைப் பழக்கங்கள் சக்தியை நிலையாக வைத்திருக்க உதவும்.'],
+ ['Take a short movement break if you have been sitting for long periods. Choose something comfortable for your body.','நீண்ட நேரம் அமர்ந்திருந்தால் சிறிது நேரம் எழுந்து நடமாடுங்கள். உடலுக்கு ஏற்ற எளிய இயக்கத்தைத் தேர்ந்தெடுங்கள்.'],
+ ['Notice signs of stress early. A few quiet minutes and a realistic to-do list may help you reset.','மனஅழுத்தத்தின் அறிகுறிகளை ஆரம்பத்திலேயே கவனியுங்கள். சில நிமிட அமைதியும் நடைமுறைப் பணிப்பட்டியலும் மீண்டும் சீராக உதவும்.'],
+ ['Avoid pushing through persistent pain or unusual symptoms. Seek appropriate medical advice when needed.','தொடர்ந்து இருக்கும் வலி அல்லது வழக்கமற்ற அறிகுறிகளைப் புறக்கணிக்காதீர்கள். தேவைப்பட்டால் மருத்துவ ஆலோசனை பெறுங்கள்.'],
+ ['Protect your bedtime where possible. Rest is part of looking after yourself, not a reward for finishing everything.','முடிந்தவரை உறங்கும் நேரத்தைப் பாதுகாத்துக் கொள்ளுங்கள். ஓய்வு என்பது எல்லாவற்றையும் முடித்த பிறகு கிடைக்கும் பரிசு அல்ல; அது சுய பராமரிப்பின் ஒரு பகுதி.'],
+ ['If the day feels crowded, reduce one non-essential task and give yourself a little breathing room.','நாள் மிகவும் நெருக்கமாக இருந்தால் அவசியமற்ற ஒரு வேலையைக் குறைத்து உங்களுக்குச் சிறிது இடைவெளி கொடுங்கள்.'],
+ ['Spend a little time away from screens. Let your eyes and attention rest between tasks.','திரையிலிருந்து சிறிது நேரம் விலகுங்கள். வேலைகளுக்கு இடையில் கண்களுக்கும் கவனத்திற்கும் ஓய்வு கொடுங்கள்.'],
+ ['Choose a gentle, sustainable routine rather than trying to change everything overnight.','ஒரே இரவில் எல்லாவற்றையும் மாற்ற முயல்வதை விட மென்மையான, தொடர்ந்து செய்யக்கூடிய பழக்கத்தைத் தேர்ந்தெடுங்கள்.']
+ ],
+ advice:[
+ ['Write down the next action, not the entire problem. A clear first step makes a difficult task feel more manageable.','முழுப் பிரச்சினையையும் அல்ல, அடுத்த செயலை மட்டும் எழுதுங்கள். தெளிவான முதல் படி கடினமான வேலையையும் எளிதாக்கும்.'],
+ ['Separate what you can control from what you cannot. Put your effort where it can make a real difference.','உங்களால் கட்டுப்படுத்தக்கூடியவற்றையும் முடியாதவற்றையும் பிரித்துப் பாருங்கள். உண்மையான மாற்றத்தை ஏற்படுத்தக்கூடிய இடத்தில் முயற்சி செய்யுங்கள்.'],
+ ['Before deciding, check one reliable source or ask one person with direct knowledge. Avoid acting on assumptions.','முடிவு எடுக்கும் முன் நம்பகமான ஒரு ஆதாரத்தைச் சரிபார்க்கவும் அல்லது நேரடி அறிவுள்ள ஒருவரிடம் கேட்கவும். ஊகத்தின் அடிப்படையில் செயல்படாதீர்கள்.'],
+ ['Do one thing properly, then move to the next. Multitasking may make simple work take longer.','ஒரு வேலையைச் சரியாக முடித்த பிறகு அடுத்ததற்குச் செல்லுங்கள். ஒரே நேரத்தில் பல வேலைகள் செய்வது எளிய வேலையையும் தாமதப்படுத்தலாம்.'],
+ ['If plans change, adjust without blaming yourself. A flexible response is often more useful than a perfect plan.','திட்டம் மாறினால் உங்களை குறை கூறாமல் மாற்றிக் கொள்ளுங்கள். சரியான திட்டத்தை விட நெகிழ்வான அணுகுமுறை பல நேரங்களில் பயனுள்ளதாக இருக்கும்.'],
+ ['Ask for clarification early if something is unclear. It is easier to correct a misunderstanding before work moves ahead.','ஏதேனும் தெளிவில்லையெனில் முன்கூட்டியே விளக்கம் கேளுங்கள். வேலை முன்னேறுவதற்கு முன் தவறான புரிதலைச் சரிசெய்வது எளிது.'],
+ ['Keep one promise to yourself today, even if it is small. Consistency builds confidence over time.','இன்று உங்களுக்கே கொடுத்த ஒரு வாக்குறுதியையாவது நிறைவேற்றுங்கள்; அது சிறியதாக இருந்தாலும் பரவாயில்லை. தொடர்ச்சியான செயல் நம்பிக்கையை வளர்க்கும்.'],
+ ['End the day by noting what moved forward and what can wait until tomorrow. You do not need to finish everything.','முன்னேறியவை எவை, நாளைக்கு காத்திருக்கக்கூடியவை எவை என்று நாளின் முடிவில் குறித்துக்கொள்ளுங்கள். எல்லாவற்றையும் முடிக்க வேண்டிய அவசியமில்லை.']
+ ]
+};
+function horoDayIndex(i,k){var dt=new Date(sel.getFullYear(),sel.getMonth(),sel.getDate());var day=Math.floor((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(dt.getFullYear(),0,0))/86400000);return (day*7+i*11+k*3)%8}
+function horoDailyPick(i,k){var row=HORO_DAILY_BANK[k],v=row[horoDayIndex(i,k==='overview'?0:k==='work'?1:k==='money'?2:k==='love'?3:k==='health'?4:5)];return lang==='ta'?v[1]:v[0]}
+function horoText(i){return horoDailyPick(i,'overview')}
+function horoscopeCard(i){var d=HORO_READINGS[((i%12)+12)%12],ta=lang==='ta';var labels=ta?['இன்றைய பார்வை','வேலை & தொழில்','பணம் & செலவுகள்','காதல் & உறவுகள்','உடல்நலம் & நலன்','இன்றைய வழிகாட்டல்']:['Today’s overview','Career & work','Money & spending','Love & relationships','Health & wellbeing','Practical guidance'];var icons=['✨','💼','💰','❤️','🌿','🧭'];var keys=['overview','work','money','love','health','advice'];var h='<div class="horoDateLine">📅 '+full(sel)+' · '+(ta?'தேர்ந்தெடுத்த ராசிக்கான தினசரி வழிகாட்டல்':'Daily guidance for the selected Rasi')+'</div><div class="horoOverview"><div class="horoSun">☀️</div><div><small>'+(ta?'இன்றைய முக்கிய செய்தி':'THE DAY IN A NUTSHELL')+'</small><p>'+horoDailyPick(i,'overview')+'</p></div></div><div class="horoDetails">';for(var j=1;j<keys.length;j++)h+='<section class="horoDetail"><span>'+icons[j]+'</span><div><b>'+labels[j]+'</b><p>'+horoDailyPick(i,keys[j])+'</p></div></section>';var colors=[['Gold','தங்கம்'],['Green','பச்சை'],['White','வெள்ளை'],['Maroon','மெரூன்'],['Sky blue','வானநீலம்'],['Rose','ரோஜா'],['Cream','கிரீம்'],['Purple','ஊதா']];var lucky=horoDayIndex(i,'advice'),nums=['1','3','5','6','7','8','9','2'];h+='</div><div class="horoLucky"><div><small>'+(ta?'அதிர்ஷ்ட நிறம்':'LUCKY COLOUR')+'</small><b>'+colors[lucky][ta?1:0]+'</b></div><div><small>'+(ta?'அதிர்ஷ்ட எண்':'LUCKY NUMBER')+'</small><b>'+nums[(lucky+i)%8]+'</b></div></div><p class="horoDisclaimer">ⓘ '+(ta?'இது தேர்ந்தெடுத்த ராசி மற்றும் தேதிக்கான பொதுவான தினசரி சிந்தனை வழிகாட்டல் மட்டுமே. துல்லியமான கிரகப் பெயர்ச்சி அல்லது தனிப்பட்ட ஜாதகக் கணக்கீடு அல்ல; முக்கிய முடிவுகளுக்கான ஒரே ஆதாரமாகப் பயன்படுத்த வேண்டாம்.':'This is a general, date-specific Rasi reflection for interest. It is not calculated from verified planetary transits or an individual birth chart, and should not be the sole basis for important decisions.')+'</p>';return h}
 
 function saveK(w){alert(T('Kundali saved ','குண்டலி சேமிக்கப்பட்டது ')+w)}
 function setLTab(w,t){if(w==='D1')tabD1=t;else tabD9=t;render()}
@@ -587,83 +659,29 @@ function setChart(s){chartStyle=s;render()}
 function setFest(f){festF=f;render()}
 function openHoro(i){var b=$('horoBox');if(b)b.innerHTML='<div class="card"><h3>'+RAS[i][2]+' '+T(RAS[i][0],RAS[i][1])+'</h3><p style="color:#805b3b;font-size:13px">'+T('Rasi lord: ','ராசி அதிபதி: ')+T(RAS[i][3],RAS[i][4])+'</p>'+horoscopeCard(i)+'</div>'}
 function openDate(y,m,d){
- sel=new Date(y,m,d);
- $('dateInp').value=y+'-'+pad(m+1)+'-'+pad(d);
- sync();render();
- var p=getPanch(sel),sp=spec(p),sh='';
- var meta={
-  'Chaturthi Vratam':['🐘','சதுர்த்தி விரதம்','Chaturthi Vratam'],
-  Pournami:['🌕','பௌர்ணமி','Pournami'],
-  Ammavasai:['🌑','அமாவாசை','Amavasai'],
-  Shashti:['🦚','சஷ்டி','Sashti'],
-  Pradosham:['🔱','பிரதோஷம்','Pradosham'],
-  Thiruvonam:['🪷','திருவோணம்','Thiruvonam'],
-  'Valarum Pirai':['🌔','வளர்பிறை','Valarpirai'],
-  'Theiyum Pirai':['🌘','தேய்பிறை','Theipirai']
- };
- for(var i=0;i<sp.length;i++){
-  var mta=meta[sp[i].e]||['✨',sp[i].t,sp[i].e];
-  sh+='<div class="specialTile"><span class="specialIcon">'+mta[0]+'</span><div><b>'+T(mta[2],mta[1])+'</b><small>'+sp[i].info+'</small></div></div>';
- }
-
- var sunRasi=RAS[Math.floor(p.sun/30)%12];
- var fields=[
-  ['🌙','Tithi',T(p.tithi,p.tithiT)],
-  ['⭐','Nakshathiram',T(p.nak,p.nakT)],
-  ['♈','Chandra Rasi',T(p.rasi,p.rasiT)],
-  ['☀️','Surya Rasi',T(sunRasi[0],sunRasi[1])],
-  ['☸','Yogam',T(p.yoga,p.yogaT)],
-  ['◈','Karanam',T(p.kar,p.karT)]
- ];
- var calendarFields=[
-  ['🗓','Tamil Month',T(p.tmon,p.tmonT)+' '+p.tday],
-  ['📜','Tamil Year',T(p.tyear,p.tyearT)],
-  ['🌗','Paksham',T(p.pak,p.pakT)],
-  ['🧭','Ayanam',T(p.ayan,p.ayanT)],
-  ['📍','Location',$('state').options[$('state').selectedIndex].text],
-  ['🌐','Time zone','Malaysia / Singapore · UTC+8']
- ];
- // Chandrashtamam: this is a date-level estimate from the current day-level Moon sign.
- // The popup clearly explains that exact sign-ingress times are not available in this build.
- var chandraJanmaIdx=(p.rasiIdx+12-7)%12;
- var chandraJanma=RAS[chandraJanmaIdx];
- var chandraTransit=RAS[p.rasiIdx];
- var chandraHTML='<div class="chandraPanel">'+
-   '<div class="chandraMain"><span class="chandraMoon">🌙</span><div><b>'+T('Chandrashtamam today','இன்றைய சந்திராஷ்டமம்')+'</b>'+
-   '<small>'+T('Transit Moon is in ','சந்திரன் இப்போது இருக்கும் ராசி: ')+T(chandraTransit[0],chandraTransit[1])+'</small></div></div>'+
-   '<div class="chandraAffected"><span>⚠️</span><div><small>'+T('Janma Rasi affected (8th from birth Rasi)','பாதிக்கப்படும் ஜென்ம ராசி (பிறப்பு ராசிக்கு 8-ஆம் இடம்)')+'</small><b>'+T(chandraJanma[0],chandraJanma[1])+'</b></div></div>'+
-   '<p>'+T('If this is your birth Moon sign, traditional astrology considers this a Chandrashtamam period. Keep important decisions measured, avoid unnecessary arguments and allow extra time for demanding tasks. This is a traditional belief, not a scientific prediction.','இதுவே உங்கள் பிறப்பு ராசி என்றால், பாரம்பரிய ஜோதிடத்தில் இது சந்திராஷ்டம காலமாகக் கருதப்படுகிறது. முக்கிய முடிவுகளில் நிதானமாக இருங்கள்; தேவையற்ற வாக்குவாதங்களைத் தவிர்த்து, அவசரமில்லாமல் செயல்படுங்கள். இது பாரம்பரிய நம்பிக்கை மட்டுமே; அறிவியல் கணிப்பு அல்ல.')+'</p>'+
-   '<small class="chandraNote">'+T('Date-level indication only. Exact start and end depend on the Moon changing signs at the selected location; precise transition times are not calculated in this version.','இது தேதியை அடிப்படையாகக் கொண்ட குறிப்பு மட்டுமே. சந்திரன் ராசி மாறும் நேரத்தைப் பொறுத்து தொடக்கம் மற்றும் முடிவு மாறும்; இந்த பதிப்பில் துல்லியமான நேரங்கள் கணக்கிடப்படவில்லை.')+'</small>'+
-   '</div>';
- var timing=[
-  ['🌅','Sunrise',p.sunrise],
-  ['🌇','Sunset',p.sunset],
-  ['🌼','Nalla Neram',p.nalla[0]+' – '+p.nalla[1]],
-  ['☊','Rahu Kalam',p.rahu[0]+' – '+p.rahu[1]],
-  ['☋','Yamagandam',p.yama[0]+' – '+p.yama[1]],
-  ['⏳','Kuligai',p.kuli[0]+' – '+p.kuli[1]]
- ];
- function detailGrid(arr){
-  var h='<div class="detailGrid">';
-  for(var j=0;j<arr.length;j++)h+='<div class="detailItem"><span>'+arr[j][0]+'</span><div><small>'+T(arr[j][1],arr[j][1])+'</small><b>'+arr[j][2]+'</b></div></div>';
-  return h+'</div>';
- }
+ sel=new Date(y,m,d);$('dateInp').value=y+'-'+pad(m+1)+'-'+pad(d);sync();render();
+ var p=getPanch(sel),sp=spec(p),place=$('state').options[$('state').selectedIndex].text;
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function detailGrid(arr){var h='<div class="detailGrid">';for(var j=0;j<arr.length;j++)h+='<div class="detailItem"><span>'+arr[j][0]+'</span><div><small>'+T(arr[j][1],arr[j][1])+'</small><b>'+arr[j][2]+'</b></div></div>';return h+'</div>'}
+ var weekday=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][p.wd];
+ var fields=[['📅','Tamil Date',T(p.tmon,p.tmonT)+' '+p.tday],['📜','Tamil Year',T(p.tyear,p.tyearT)],['🌙','Tithi',T(p.tithi,p.tithiT)],['⭐','Nakshathiram',T(p.nak,p.nakT)],['♈','Chandra Rasi',T(p.rasi,p.rasiT)],['☀️','Surya Rasi',T(RAS[Math.floor(p.sun/30)%12][0],RAS[Math.floor(p.sun/30)%12][1])],['☸','Yogam',T(p.yoga,p.yogaT)],['◈','Karanam',T(p.kar,p.karT)],['🌗','Paksham',T(p.pak,p.pakT)],['🧭','Ayanam',T(p.ayan,p.ayanT)]];
+ var timing=[['🌅','Sunrise',p.sunrise],['🌇','Sunset',p.sunset],['🌼','Nalla Neram',p.nalla[0]+' – '+p.nalla[1]],['☊','Rahu Kalam',p.rahu[0]+' – '+p.rahu[1]],['☋','Yamagandam',p.yama[0]+' – '+p.yama[1]],['⏳','Kuligai',p.kuli[0]+' – '+p.kuli[1]]];
+ var obs='';for(var i=0;i<sp.length;i++){obs+='<article class="observanceCard"><span class="obsIcon">'+sp[i].icon+'</span><div><b>'+T(sp[i].e,sp[i].t)+'</b><small>'+sp[i].info+'</small><span class="obsKind">'+T(sp[i].kind,sp[i].kind)+'</span></div></article>'}
+ var chandraJanmaIdx=(p.rasiIdx+5)%12,chandraJanma=RAS[chandraJanmaIdx],chandraTransit=RAS[p.rasiIdx];
+ var chandraHTML='<div class="chandraPanel"><div class="chandraMain"><span class="chandraMoon">🌙</span><div><b>'+T('Chandrashtamam reference','சந்திராஷ்டமக் குறிப்பு')+'</b><small>'+T('Transit Moon: ','சந்திரன் இருக்கும் ராசி: ')+T(chandraTransit[0],chandraTransit[1])+'</small></div></div><div class="chandraAffected"><span>⚠️</span><div><small>'+T('Janma Rasi for which this is the 8th sign','சந்திராஷ்டமம் அமையும் ஜென்ம ராசி')+'</small><b>'+T(chandraJanma[0],chandraJanma[1])+'</b></div></div><p>'+T('If this is your birth Moon sign, traditional astrology calls this Chandrashtamam. This is a traditional belief, not a scientific prediction.','இது உங்கள் ஜென்ம ராசியாக இருந்தால் பாரம்பரிய ஜோதிடத்தில் சந்திராஷ்டமம் எனக் கருதப்படுகிறது. இது பாரம்பரிய நம்பிக்கை; அறிவியல் கணிப்பு அல்ல.')+'</p><small class="chandraNote">'+T('Day-level indication only. Exact Moon sign change times are not calculated in this version.','இது நாள் அடிப்படையிலான குறிப்பு மட்டுமே. சந்திரன் ராசி மாறும் துல்லிய நேரம் இப்பதிப்பில் கணக்கிடப்படவில்லை.')+'</small></div>';
  var dateLabel=full(sel);
- var weekdayLabel=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][p.wd];
- var popupIntro='<div class="panchHero"><div><strong>'+T('Daily Panchangam','தினசரி பஞ்சாங்கம்')+'</strong><small>'+dateLabel+' · '+T(weekdayLabel,weekdayLabel)+'</small></div><div class="heroTamil">'+T(p.tmon,p.tmonT)+' '+p.tday+'<small>'+T(p.tyear,p.tyearT)+'</small></div></div>';
- var accuracyNote='<div class="panchNote">ℹ️ '+T('Panchangam values are calculated by the calendar’s built-in approximation for the selected Malaysia/Singapore location. Exact Tithi and Nakshathiram end times, planetary transition times, and local temple observance timings are not currently calculated; they are intentionally not guessed.','தேர்ந்தெடுத்த மலேசியா / சிங்கப்பூர் இடத்திற்கான பஞ்சாங்க விவரங்கள் செயலியின் கணக்கீட்டின் அடிப்படையில் காட்டப்படுகின்றன. திதி, நட்சத்திரம் முடியும் துல்லிய நேரங்கள் மற்றும் கோவில் வழிபாட்டு நேரங்கள் தற்போது கணக்கிடப்படவில்லை; ஊகித்து காட்டப்படவில்லை.')+'</div>';
+ var intro='<div class="popupIntro"><span>🪔</span><div><b>'+T('Daily Panchangam & Vratam Guide','தினசரி பஞ்சாங்கம் மற்றும் விரத வழிகாட்டி')+'</b><small>'+esc(dateLabel)+' · '+T(weekday,weekday)+' · '+esc(place)+' · Malaysia / Singapore (UTC+8)</small></div></div>';
+ var muhurtham='<div class="muhurthamBox"><div class="muhurthamHead">🪷 '+T('Muhurtham & Auspicious Time','முகூர்த்தம் மற்றும் சுப நேரம்')+'</div><div class="muhurthamBody"><div class="muhurthamItem"><small>'+T('Daily Nalla Neram','தினசரி நல்ல நேரம்')+'</small><b>'+p.nalla[0]+' – '+p.nalla[1]+'</b></div><div class="muhurthamItem"><small>'+T('Rahu Kalam (avoid for new auspicious starts)','ராகு காலம்')+'</small><b>'+p.rahu[0]+' – '+p.rahu[1]+'</b></div><div class="muhurthamItem"><small>'+T('Yamagandam','எமகண்டம்')+'</small><b>'+p.yama[0]+' – '+p.yama[1]+'</b></div><div class="muhurthamItem"><small>'+T('Kuligai','குளிகை')+'</small><b>'+p.kuli[0]+' – '+p.kuli[1]+'</b></div></div><p class="muhurthamNote">'+T('Marriage / housewarming Muhurtham: no verified event-specific Muhurtham schedule is loaded for this date. Nalla Neram is a daily time window and must not be treated as a confirmed wedding Muhurtham. Exact Gowri Panchangam, Abhijit Muhurtham and event suitability require a verified local Panchangam for the selected city.','திருமணம் / புதுமனை புகுவிழா முகூர்த்தம்: இந்த தேதிக்கான சரிபார்க்கப்பட்ட நிகழ்ச்சி சார்ந்த முகூர்த்த அட்டவணை இணைக்கப்படவில்லை. தினசரி நல்ல நேரம் என்பது திருமண முகூர்த்தம் என உறுதி செய்யப்படாது. தேர்ந்தெடுத்த நகரத்திற்கான சரிபார்க்கப்பட்ட பஞ்சாங்கம் தேவை.')+'</p></div>';
+ var accuracy='<div class="panchNote">ℹ️ '+T('Tithi-based observances below are indicative. The actual vratam / festival date is fixed by tithi at the relevant local sunrise, moonrise or Pradosha period. This build does not yet calculate tithi end times or verified city-specific muhurtham windows, so it does not invent them.','கீழே உள்ள விரதக் குறிப்புகள் திதி அடிப்படையிலானவை. உண்மையான விரத / திருநாள் உள்ளூர் சூரிய உதயம், சந்திரோதயம் அல்லது பிரதோஷ கால விதிப்படி உறுதி செய்யப்படும். திதி முடிவு நேரமும் நகரம் சார்ந்த சரிபார்க்கப்பட்ட முகூர்த்தமும் இப்பதிப்பில் கணக்கிடப்படாததால் ஊகித்து வழங்கப்படவில்லை.')+'</div>';
  $('popTitle').textContent='🗓 '+dateLabel;
- $('popBody').innerHTML=
-  popupIntro+accuracyNote+
-  '<section class="popSec"><h4>🌙 '+T('Panchanga Details','பஞ்சாங்க விவரங்கள்')+'</h4><p class="panchSectionLead">'+T('The main five Panchanga elements, with the Moon and Sun signs.','முக்கிய பஞ்சாங்க அம்சங்கள், சந்திரன் மற்றும் சூரிய ராசியுடன்.')+'</p>'+detailGrid(fields)+'</section>'+
-  '<section class="popSec"><h4>⏰ '+T('Daily Timings','தினசரி நேரங்கள்')+'</h4><p class="panchSectionLead">'+T('Local daily timings shown for the selected place.','தேர்ந்தெடுத்த இடத்திற்கான உள்ளூர் தினசரி நேரங்கள்.')+'</p>'+detailGrid(timing)+'</section>'+
-  '<section class="popSec"><h4>🪔 '+T('Tamil Calendar & Location','தமிழ் காலண்டர் மற்றும் இடம்')+'</h4>'+detailGrid(calendarFields)+'</section>'+
-  '<section class="popSec"><h4>✨ '+T('Special Days & Observances','சிறப்பு நாட்கள் மற்றும் விரதங்கள்')+'</h4><div class="specialGrid">'+(sh||'<p>'+T('No special observance listed for this date.','இந்த நாளுக்கான சிறப்பு நாள் குறிப்பிடப்படவில்லை.')+'</p>')+'</div></section>'+
+ $('popBody').innerHTML=intro+accuracy+
+  '<section class="popSec"><h4>🌙 '+T('Panchanga & Tamil Calendar Details','பஞ்சாங்கம் மற்றும் தமிழ் காலண்டர் விவரங்கள்')+'</h4>'+detailGrid(fields)+'</section>'+
+  '<section class="popSec"><h4>🪔 '+T('Vratham, Tithi & Religious Observances','விரதம், திதி மற்றும் சமய அனுசரிப்புகள்')+'</h4><p class="panchSectionLead">'+T('This section identifies the tithi-related observances for the selected day, including Chaturthi, Shashti, Ekadashi, Pradosham and other monthly observances.','தேர்ந்தெடுத்த நாளுக்கான சதுர்த்தி, சஷ்டி, ஏகாதசி, பிரதோஷம் உள்ளிட்ட திதி சார்ந்த அனுசரிப்புகள்.')+'</p><div class="observanceList">'+(obs||'<p>'+T('No tithi-based observance is identified by the current calculation.','தற்போதைய கணக்கீட்டில் திதி சார்ந்த சிறப்பு அனுசரிப்பு கண்டறியப்படவில்லை.')+'</p>')+'</div></section>'+
+  '<section class="popSec"><h4>⏰ '+T('Daily Timings','தினசரி நேரங்கள்')+'</h4>'+detailGrid(timing)+'</section>'+
+  '<section class="popSec"><h4>🪷 '+T('Muhurtham & Auspicious Time','முகூர்த்தம் மற்றும் சுப நேரம்')+'</h4>'+muhurtham+'</section>'+
   '<section class="popSec"><h4>🌙 '+T('Chandrashtamam','சந்திராஷ்டமம்')+'</h4>'+chandraHTML+'</section>'+
-  '<section class="popSec rasiPanel"><h4>♈ '+T('Daily Rasi Palan','இன்றைய ராசி பலன்')+'</h4><p><b>'+T(p.rasi,p.rasiT)+'</b> · '+horoText(p.rasiIdx)+'</p><button class="actionBtn" onclick="closePop();showTab(\'horo\')">⭐ '+T('View Horoscope','ராசி பலன் காண')+'</button></section>';
- $('pop').className='pop open';
- document.body.classList.add('modalOpen');
- var pb=document.querySelector('.popbox');if(pb)pb.scrollTop=0;
+  '<section class="popSec rasiPanel"><h4>♈ '+T('Daily Rasi Palan','தினசரி ராசி பலன்')+'</h4><p>'+T('Moon sign for the selected date: ','தேர்ந்தெடுத்த தேதிக்கான சந்திர ராசி: ')+T(p.rasi,p.rasiT)+'. '+T('For a personal horoscope, use the birth date, exact birth time and birth place in the Lagna section.','தனிப்பட்ட ஜாதகத்திற்கு லக்னம் பகுதியில் பிறந்த தேதி, சரியான நேரம் மற்றும் இடத்தை உள்ளிடவும்.')+'</p></section>';
+ $('pop').className='pop open';document.body.classList.add('modalOpen');
 }
 function closePop(){$('pop').className='pop';document.body.classList.remove('modalOpen')}
 var BABY_A_BOY=['Aadhav','Aadhavan','Aadhith','Aadhithyan','Aadhik','Aadhil','Aadhin','Aadhi','Aadithya','Aadvik','Aagash','Aahan','Aakash','Aakilan','Aalam','Aalan','Aalavan','Aanand','Aanandhan','Aanish','Aarav','Aarchit','Aaren','Aaresh','Aari','Aarik','Aarif','Aarin','Aarish','Aariv','Aarnav','Aaroh','Aarohan','Aarpit','Aarsh','Aarush','Aaryan','Aashish','Aashwin','Aashutosh','Aasif','Aasish','Aasith','Aathavan','Aathik','Aathin','Aathish','Aathman','Aathvik','Aayan','Aayush','Aayushman','Abhay','Abhi','Abhijith','Abhilash','Abhinav','Abhinay','Abhiram','Abhishek','Adhav','Adhavan','Adhith','Adhithyan','Adith','Adithya','Aditya','Advait','Advik','Adwaith','Adyan','Agastya','Agilan','Agith','Agnish','Ahamed','Aahan','Aahil','Aahish','Aahith','Aahiv','Aahlan','Aahmad','Aahnav','Aahnik','Aahrish','Aahrith','Aahriv','Aalok','Aamad','Aaman','Aamar','Aamod','Aanan','Aanjan','Aansh','Aantrik','Aariz','Aarok','Aarol','Aarth','Aaru','Aarud','Aarushan'];
