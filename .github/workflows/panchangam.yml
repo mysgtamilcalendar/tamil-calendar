@@ -7,6 +7,11 @@ on:
         description: "Calendar year to generate (blank = next calendar year)"
         required: false
         type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/generate_panchang.py"
+      - ".github/workflows/panchangam.yml"
   schedule:
     - cron: "17 2 1 * *"
   push:
@@ -58,6 +63,7 @@ jobs:
           print(f"Validated {len(files)} location files for {year}.")
           PY
       - name: Commit generated data
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
