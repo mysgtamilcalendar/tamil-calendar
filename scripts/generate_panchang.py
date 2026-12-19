@@ -8,6 +8,7 @@ import swisseph as swe
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
+swe.set_sid_mode(swe.SIDM_LAHIRI, 0, 0)
 FLAGS=swe.FLG_MOSEPH|swe.FLG_SIDEREAL
 LOCS={
 "johor":("Johor Bahru",1.4927,103.7414,"Asia/Kuala_Lumpur"),
