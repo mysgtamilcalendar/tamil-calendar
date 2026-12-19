@@ -964,6 +964,7 @@ function renderFestivalYear(year){
  $('tab-fest').innerHTML=h;
  $('festivalCountrySel').value=festivalCountryFilter;$('festivalMonthSel').value=festivalMonthFilter;
 }
+window.renderFestivalYear=renderFestivalYear;
 renderFestivalYear(festivalYear);
 }catch(e){}
 try{$('tab-baby').innerHTML=babyHTML();renderBaby();}catch(e){}
