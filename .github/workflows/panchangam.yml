@@ -34,20 +34,20 @@ jobs:
         id: year
         shell: bash
         run: |
-          REQUESTED="\${{ inputs.year }}"
+          REQUESTED="${{ inputs.year }}"
           if [ -z "$REQUESTED" ]; then
             REQUESTED="$(python -c 'from datetime import date; print(date.today().year + 1)')"
           fi
           echo "value=$REQUESTED" >> "$GITHUB_OUTPUT"
       - name: Generate Panchangam JSON
-        run: python scripts/generate_panchang.py --year "\${{ steps.year.outputs.value }}"
+        run: python scripts/generate_panchang.py --year "${{ steps.year.outputs.value }}"
       - name: Validate all locations
         shell: bash
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          year="\${{ steps.year.outputs.value }}"
+          year="${{ steps.year.outputs.value }}"
           files=list(Path("data").glob("panchang_*.json"))
           assert len(files)==17, f"Expected 17 location files, got {len(files)}"
           for f in files:
@@ -65,6 +65,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes."
           else
-            git commit -m "Generate Panchangam data for \${{ steps.year.outputs.value }}"
+            git commit -m "Generate Panchangam data for ${{ steps.year.outputs.value }}"
             git push
           fi
