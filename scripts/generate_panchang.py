@@ -95,7 +95,7 @@ def archive_expired_year(old, key, year, archive_root=ARCHIVE):
  except json.JSONDecodeError:
   archived={}
  archived.update(archive_dates)
- archive_path.write_text(json.dumps(archived,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+ archive_path.write_text(json.dumps(archived,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
  for k in archive_dates:
   old.pop(k,None)
  return len(archive_dates)
@@ -114,7 +114,7 @@ def main():
   archived_count=archive_expired_year(old,key,y)
   if archived_count:
    print(f"{key}: archived {archived_count} days from {y-87}")
-  path.write_text(json.dumps(old,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+  path.write_text(json.dumps(old,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
   print(f"{key}: generated {y}")
  print(f"Generated {y} for {len(LOCS)} locations.")
 if __name__=="__main__": main()
