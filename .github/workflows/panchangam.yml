@@ -1,0 +1,88 @@
+name: Generate future Panchangam data
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Calendar year to generate (blank = next calendar year)"
+        required: false
+        type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/generate_panchang.py"
+      - ".github/workflows/panchangam.yml"
+  schedule:
+    - cron: "17 2 1 * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_panchang.py"
+      - ".github/workflows/panchangam.yml"
+
+permissions:
+  contents: write
+concurrency:
+  group: panchangam-data
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Swiss Ephemeris
+        run: python -m pip install pyswisseph==2.10.3.2
+      - name: Test rolling archive behavior
+        run: python -m unittest discover -s tests -v
+      - name: Choose year
+        id: year
+        shell: bash
+        run: |
+          REQUESTED="${{ inputs.year }}"
+          if [ -z "$REQUESTED" ]; then
+            REQUESTED="$(python -c 'from datetime import date; print(date.today().year + 1)')"
+          fi
+          echo "value=$REQUESTED" >> "$GITHUB_OUTPUT"
+      - name: Generate Panchangam JSON
+        run: python scripts/generate_panchang.py --year "${{ steps.year.outputs.value }}"
+      - name: Validate all locations
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          year="${{ steps.year.outputs.value }}"
+          files=list(Path("data").glob("panchang_*.json"))
+          assert len(files)==17, f"Expected 17 location files, got {len(files)}"
+          for f in files:
+              data=json.loads(f.read_text(encoding="utf-8"))
+              days=[k for k in data if k.startswith(year+"-")]
+              assert len(days) in (365,366), f"{f}: found {len(days)} dates"
+              assert all(data[d].get("calculation",{}).get("status")=="computed_unreviewed" for d in days)
+          print(f"Validated {len(files)} location files for {year}.")
+          PY
+      - name: Upload generated data for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: panchangam-2027-all-17-locations
+          path: |
+            data/panchang_*.json
+            archive/**/*.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit generated data
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/panchang_*.json archive/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Generate Panchangam data for ${{ steps.year.outputs.value }}"
+            git push
+          fi

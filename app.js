@@ -65,8 +65,17 @@ async function loadApp(){
   let dateVal = document.getElementById('dateInput').value;
   try{
     let res = await fetch(`data/panchang_${state}.json`);
+    if(!res.ok) throw new Error('Active data unavailable');
     let pData = await res.json();
     let day = pData[dateVal];
+    // Historical years are stored separately under archive/<year>/.
+    if(!day){
+      const archivedRes = await fetch(`archive/${dateVal.slice(0,4)}/panchang_${state}.json`);
+      if(archivedRes.ok){
+        const archivedData = await archivedRes.json();
+        day = archivedData[dateVal];
+      }
+    }
     if(!day){ document.getElementById('dateText').textContent = 'No data'; return; }
     document.getElementById('dateText').textContent = dateVal + ' • ' + (day.vara_en || '') + ' • ' + (day.vara || '');
     document.getElementById('v_tithi_big').textContent = first(day.tithi);

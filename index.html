@@ -964,6 +964,9 @@ function renderFestivalYear(year){
  $('tab-fest').innerHTML=h;
  $('festivalCountrySel').value=festivalCountryFilter;$('festivalMonthSel').value=festivalMonthFilter;
 }
+// Inline onchange handlers are evaluated in the page's global scope. Expose the
+// renderer explicitly because this script initializes it inside a try block.
+window.renderFestivalYear=renderFestivalYear;
 renderFestivalYear(festivalYear);
 }catch(e){}
 try{$('tab-baby').innerHTML=babyHTML();renderBaby();}catch(e){}
