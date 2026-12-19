@@ -744,7 +744,7 @@ function renderMiniDatePicker(){
 }
 function chooseMiniDate(iso){var st=miniPickerState,el=$(st.id);if(!el)return;var p=iso.split('-').map(Number);if(p[0]<st.minYear||p[0]>st.maxYear)return;el.value=iso;closeMiniDatePicker();if(st.id==='dateInp')goDate();else if(st.id==='calendarDateInp')changeCalendarDateFromInput();else calcM()}
 
-function goDate(){var v=$('dateInp').value;if(!v)return;var p=v.split('-');sel=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));sync();render()}
+function goDate(){var y=parseInt($('yearSel').value,10),m=parseInt($('monthSel').value,10);if(!Number.isFinite(y)||!Number.isFinite(m))return;var p=($('dateInp').value||'').split('-'),d=p.length===3?parseInt(p[2],10):sel.getDate();if(!Number.isFinite(d)||d<1)d=1;var last=new Date(y,m+1,0).getDate();sel=new Date(y,m,Math.min(d,last));sync();render()}
 function sync(){try{$('yearSel').value=sel.getFullYear();$('monthSel').value=sel.getMonth();var dateValue=sel.getFullYear()+'-'+pad(sel.getMonth()+1)+'-'+pad(sel.getDate());$('dateInp').value=dateValue;var calendarDate=$('calendarDateInp');if(calendarDate)calendarDate.value=dateValue;}catch(e){}}
 function buildYear(){var y=$('yearSel');if(!y)return;var cur=y.value||sel.getFullYear();y.innerHTML='';for(var yy=1940;yy<=calendarMaxYear();yy++){var o=document.createElement('option');o.value=yy;o.textContent=yy;y.appendChild(o)}y.value=cur}
 function showTab(id){cur=id;var ids=['calendar','lagna','horo','panch','fest','baby','marriage','settings'];for(var i=0;i<ids.length;i++){var el=$('tab-'+ids[i]);if(el)el.style.display=ids[i]===id?'block':'none';var b=$('b-'+ids[i]);if(b)b.className=ids[i]===id?'on':''}render();try{if(id==='baby')renderBaby();}catch(e){}try{if(id==='marriage')calcM();}catch(e){}}
