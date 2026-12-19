@@ -80,6 +80,26 @@ def daydata(day,key,loc):
  wd=day.weekday(); sunrise=datetime.fromisoformat(sr) if sr else None
  brahma={"start":(sunrise-timedelta(minutes=96)).isoformat(timespec="seconds"),"end":(sunrise-timedelta(minutes=48)).isoformat(timespec="seconds")} if sunrise else None
  return {"date":day.isoformat(),"location":{"name":name,"lat":lat,"lon":lon,"tz":tzn},"sunrise":sr,"sunset":ss,"moonrise":mr,"moonset":ms,"vara":WD[wd],"vara_en":WD[wd],"paksha":"Shukla" if ti<15 else "Krishna","tithi":[{"name":TITHI[ti],"number":ti+1,"start":iso(ts,tz),"end":iso(te,tz)}],"nakshatra":[{"name":NAK[ni],"number":ni+1,"start":iso(ns,tz),"end":iso(ne,tz)}],"yoga":[{"name":YOGA[yi],"number":yi+1,"start":iso(ys,tz),"end":iso(ye,tz)}],"karana":[{"name":kar,"number":half}],"muhurta":{"rahu_kalam":segment(sr,ss,RAHU[wd]),"yamaganda":segment(sr,ss,YAMA[wd]),"gulika_kalam":segment(sr,ss,GUL[wd]),"brahma_muhurta":brahma},"calculation":{"engine":"Swiss Ephemeris Moshier","ayanamsa":"Lahiri","timezone":tzn,"status":"computed_unreviewed","note":"Astronomical calculation; local Tamil observance conventions require independent review."}}
+def archive_expired_year(old, key, year, archive_root=ARCHIVE):
+ """Move year Y-87 from active records into its persistent archive file."""
+ archive_year=year-87
+ prefix=f"{archive_year}-"
+ archive_dates={k:v for k,v in old.items() if k.startswith(prefix)}
+ if not archive_dates:
+  return 0
+ archive_dir=Path(archive_root)/str(archive_year)
+ archive_dir.mkdir(parents=True,exist_ok=True)
+ archive_path=archive_dir/f"panchang_{key}.json"
+ try:
+  archived=json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
+ except json.JSONDecodeError:
+  archived={}
+ archived.update(archive_dates)
+ archive_path.write_text(json.dumps(archived,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+ for k in archive_dates:
+  old.pop(k,None)
+ return len(archive_dates)
+
 def main():
  p=argparse.ArgumentParser(); p.add_argument("--year",type=int,required=True); y=p.parse_args().year
  if not 1900<=y<=2100: raise SystemExit("Year must be between 1900 and 2100")
@@ -91,19 +111,10 @@ def main():
   d=date(y,1,1)
   while d.year==y:
    old[d.isoformat()]=daydata(d,key,loc); d+=timedelta(days=1)
-  # Keep a rolling 87-year active window. On generation of year Y, archive Y-87.
-  archive_year=y-87
-  archive_dates={k:v for k,v in old.items() if k.startswith(f"{archive_year}-")}
-  if archive_dates:
-   archive_dir=ARCHIVE/str(archive_year); archive_dir.mkdir(parents=True,exist_ok=True)
-   archive_path=archive_dir/f"panchang_{key}.json"
-   try: archived=json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
-   except json.JSONDecodeError: archived={}
-   archived.update(archive_dates)
-   archive_path.write_text(json.dumps(archived,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-   for k in archive_dates: old.pop(k,None)
-   print(f"{key}: archived {len(archive_dates)} days from {archive_year}")
-  path.write_text(json.dumps(old,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+  archived_count=archive_expired_year(old,key,y)
+  if archived_count:
+   print(f"{key}: archived {archived_count} days from {y-87}")
+  path.write_text(json.dumps(old,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
   print(f"{key}: generated {y}")
  print(f"Generated {y} for {len(LOCS)} locations.")
 if __name__=="__main__": main()
