@@ -8,6 +8,7 @@ import swisseph as swe
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
+ARCHIVE=ROOT/"archive"
 swe.set_sid_mode(swe.SIDM_LAHIRI, 0, 0)
 FLAGS=swe.FLG_MOSEPH|swe.FLG_SIDEREAL
 LOCS={
@@ -90,6 +91,18 @@ def main():
   d=date(y,1,1)
   while d.year==y:
    old[d.isoformat()]=daydata(d,key,loc); d+=timedelta(days=1)
+  # Keep a rolling 87-year active window. On generation of year Y, archive Y-87.
+  archive_year=y-87
+  archive_dates={k:v for k,v in old.items() if k.startswith(f"{archive_year}-")}
+  if archive_dates:
+   archive_dir=ARCHIVE/str(archive_year); archive_dir.mkdir(parents=True,exist_ok=True)
+   archive_path=archive_dir/f"panchang_{key}.json"
+   try: archived=json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
+   except json.JSONDecodeError: archived={}
+   archived.update(archive_dates)
+   archive_path.write_text(json.dumps(archived,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+   for k in archive_dates: old.pop(k,None)
+   print(f"{key}: archived {len(archive_dates)} days from {archive_year}")
   path.write_text(json.dumps(old,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
   print(f"{key}: generated {y}")
  print(f"Generated {y} for {len(LOCS)} locations.")
