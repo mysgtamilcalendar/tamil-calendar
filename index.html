@@ -1011,14 +1011,16 @@ function openDate(y,m,d){
   ['🌗','Paksha',T(p.pak,p.pakT)],['📆','Weekday',T(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][p.wd],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'][p.wd])],
   ['🧭','Ayanam',T(p.ayan,p.ayanT)],['🍃','Drik Ritu',T(['Vasanta / Spring','Grishma / Summer','Grishma / Summer','Varsha / Monsoon','Varsha / Monsoon','Sharad / Autumn','Sharad / Autumn','Hemanta / Pre-winter','Hemanta / Pre-winter','Shishira / Winter','Shishira / Winter','Vasanta / Spring'][tamilDateInfo(sel).tmi],['வசந்த ருது','கோடை ருது','கோடை ருது','மழைக்கால ருது','மழைக்கால ருது','சரத் ருது','சரத் ருது','ஹேமந்த ருது','ஹேமந்த ருது','சிசிர ருது','சிசிர ருது','வசந்த ருது'][tamilDateInfo(sel).tmi])]
  ];
- function clockMins(v){var a=String(v).split(':');return parseInt(a[0],10)*60+parseInt(a[1]||'0',10)}
+ function clockMins(v){var z=String(v).trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);if(!z)return NaN;var h=parseInt(z[1],10),m=parseInt(z[2],10),ap=(z[3]||'').toUpperCase();if(ap==='AM'){if(h===12)h=0}else if(ap==='PM'){if(h!==12)h+=12}return h*60+m}
  function clockText(n){n=(Math.round(n)%1440+1440)%1440;var h=Math.floor(n/60),m=n%60,ap=h>=12?'PM':'AM';h=h%12||12;return pad(h)+':'+pad(m)+' '+ap}
  function span(a,b){return clockText(a)+' – '+clockText(b)}
- var sr=clockMins(p.sunrise),ss=clockMins(p.sunset),dayLen=ss-sr,mid=sr+dayLen/2;
+ var sr=clockMins(p.sunrise),ss=clockMins(p.sunset),dayLen=ss-sr;
+ var madhyahnaStart=sr+dayLen*2/5,madhyahnaEnd=sr+dayLen*3/5;
+ var abhijitStart=sr+dayLen*7/15,abhijitEnd=sr+dayLen*8/15;
  var timing=[
   ['🌅','Sunrise',p.sunrise],['🌇','Sunset',p.sunset],
-  ['☀️','Madhyahna (midday)',span(mid-24,mid+24)],
-  ['✨','Abhijit Muhurta',span(mid-24,mid+24)],
+  ['☀️','Madhyahna (midday)',span(madhyahnaStart,madhyahnaEnd)],
+  ['✨','Abhijit Muhurta',span(abhijitStart,abhijitEnd)],
   ['🌄','Brahma Muhurta',span(sr-96,sr-48)],
   ['🙏','Pratah Sandhya',span(sr-60,sr+12)],
   ['🌆','Sayahna Sandhya',span(ss-72,ss+12)],
