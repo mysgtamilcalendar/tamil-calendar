@@ -341,6 +341,55 @@ body.modalOpen{overflow:hidden}
 .miniDateTitleBtn{border:0;background:transparent;padding:5px 2px;font:inherit;cursor:pointer;border-radius:6px}.miniDateTitleBtn:hover{background:#f7e8c9}.miniDateSelectHead{justify-content:space-between}.miniDateSelectHead strong{color:#6d2b19;font-size:13px}.miniDateYearLabel{display:flex;align-items:center;gap:10px;margin:8px 2px 12px;font-weight:700;color:#806b57}.miniDateYearSelect{flex:1;min-width:0;border:1px solid #dfcfad;border-radius:7px;background:#fff;padding:7px;color:#35271f;font:inherit}.miniDateMonthGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.miniDateMonth{border:1px solid #eadbbd;border-radius:8px;background:#fffaf0;padding:11px 4px;color:#49372b;font-weight:700}.miniDateMonth:hover,.miniDateMonth.active{background:#8b2d1b;color:#fff;border-color:#8b2d1b}
 input.dateCustom{cursor:pointer;background:#fffdf8}
 @media(max-width:480px){.miniDatePicker{width:250px}}
+
+/* Mobile calendar: preserve readable seven-column cells and prevent festival labels
+   from collapsing into narrow vertical text. Desktop layout remains unchanged. */
+@media (max-width: 600px) {
+  #tab-calendar > .card { overflow-x: auto; overscroll-behavior-x: contain; }
+  #tab-calendar .calendarGrid {
+    grid-template-columns: repeat(7, minmax(88px, 1fr));
+    min-width: 628px;
+    gap: 5px;
+  }
+  #tab-calendar .calendarDay {
+    min-width: 0;
+    min-height: 112px;
+    padding: 7px 6px 29px;
+  }
+  #tab-calendar .calendarDay .dayTamil,
+  #tab-calendar .calendarDay .dayStar { display: block; font-size: 10px; }
+  #tab-calendar .eventTags {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  #tab-calendar .eventTag {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    padding: 4px 5px;
+    font-size: 10px;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    writing-mode: horizontal-tb;
+  }
+  #tab-calendar .eventTag img,
+  #tab-calendar .eventTag .devotionalArt,
+  #tab-calendar .eventTag .moonPhaseArt {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+}
 </style></head><body><div class="top"><h1>🌙 தமிழ் காலண்டர் - Tamil Calendar</h1><p>Malaysia & Singapore - 1940 onwards</p><div id="clock">--:--:--</div><div id="js">Loading...</div></div><div id="err"></div><div class="ctl"><label>📍 <select id="state" onchange="onMainLocationChange(this.value)"><option value="perlis">Perlis</option><option value="kedah">Kedah</option><option value="penang" selected>Penang</option><option value="perak">Perak</option><option value="selangor">Selangor</option><option value="kl">Kuala Lumpur</option><option value="putrajaya">Putrajaya</option><option value="ns">Negeri Sembilan</option><option value="melaka">Melaka</option><option value="johor">Johor</option><option value="pahang">Pahang</option><option value="terengganu">Terengganu</option><option value="kelantan">Kelantan</option><option value="labuan">Labuan</option><option value="sabah">Sabah</option><option value="sarawak">Sarawak</option><option value="singapore">Singapore</option></select></label><div class="dateNav" aria-label="Date navigation"><button type="button" onclick="changeCalendarDate(-1)" aria-label="Previous day" title="Previous day">←</button><label>📅 <input type="text" class="dateCustom" id="dateInp" min="1940-01-01" aria-label="Select date" readonly onclick="openMiniDatePicker('dateInp')" placeholder="YYYY-MM-DD"></label><button type="button" onclick="changeCalendarDate(1)" aria-label="Next day" title="Next day">→</button></div><label>🕰 <input type="time" id="timeInp" value=""></label><span style="font-size:12px;color:#8B0000">Enter your time</span><button id="btnEN" onclick="setLang('en')">EN</button><button id="btnTA" onclick="setLang('ta')" class="on">தமிழ்</button><label>Year <select id="yearSel"></select></label><label>Month <select id="monthSel"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label><button onclick="goDate()">Go →</button><button onclick="goToday()">📅 Today</button></div><div class="tabs"><button id="b-calendar" class="on" onclick="showTab('calendar')">📅 Calendar</button><button id="b-lagna" onclick="showTab('lagna')">✨ Lagna</button><button id="b-horo" onclick="showTab('horo')">⭐ Horoscope</button><button id="b-panch" onclick="showTab('panch')">🔥 Panchang</button><button id="b-fest" onclick="showTab('fest')">🎊 Festival</button><button id="b-baby" onclick="showTab('baby')">👶 Baby Names</button><button id="b-marriage" onclick="showTab('marriage')">💍 Marriage</button><button id="b-settings" onclick="showTab('settings')">⚙️ Settings</button></div><div class="wrap"><div id="tab-calendar"><div class="card"><p>Loading...</p></div></div><div id="tab-lagna" style="display:none"></div><div id="tab-horo" style="display:none"></div><div id="tab-panch" style="display:none"></div><div id="tab-fest" style="display:none"></div><div id="tab-baby" style="display:none"></div><div id="tab-marriage" style="display:none"></div><div id="tab-settings" style="display:none"></div></div><div class="pop" id="pop"><div class="popbox"><div class="popHead"><h3 id="popTitle" style="margin:0">Details</h3><button onclick="closePop()">X</button></div><p style="text-align:center;background:#FFF3E0;padding:8px;margin:0;font-weight:700">⬇ Scroll down for full info ⬇</p><div id="popBody"></div></div></div><script>
 function $(id){return document.getElementById(id)}
 window.onerror=function(m,s,l){var b=$('err');if(b){b.style.display='block';b.textContent='Error: '+m+' line '+l}return false};
