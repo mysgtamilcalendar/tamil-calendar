@@ -1,0 +1,56 @@
+{
+  "title": "USNO initial independent sunrise/sunset request matrix",
+  "status": "requests-defined; reference responses not yet acquired or independently reviewed",
+  "provider": "U.S. Naval Observatory Astronomical Applications Department",
+  "endpoint": "https://aa.usno.navy.mil/api/rstt/oneday",
+  "documentation": "https://aa.usno.navy.mil/data/api.html",
+  "timeZoneHours": 8,
+  "convention": "USNO standard upper-limb sunrise/sunset; not a Hindu middle-limb reference",
+  "dates": [
+    "2026-03-20",
+    "2026-06-21",
+    "2026-12-20",
+    "2024-02-29"
+  ],
+  "locations": [
+    {
+      "id": "penang",
+      "name": "Penang",
+      "latitude": 5.4141,
+      "longitude": 100.3288,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "kl",
+      "name": "Kuala Lumpur",
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "johor",
+      "name": "Johor Bahru",
+      "latitude": 1.4927,
+      "longitude": 103.7414,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "timeZone": "Asia/Singapore",
+      "coordinateStatus": "provisional"
+    }
+  ],
+  "safeguards": [
+    "Coordinates are copied from the current app registry and remain provisional representative points.",
+    "elevationMeters=0 is a test baseline, not a measured elevation.",
+    "Store the exact raw JSON, request URL, API version and retrieval timestamp.",
+    "Do not publish raw provider data until redistribution terms have been checked.",
+    "Do not compare this upper-limb output to Hindu middle-limb output as if the conventions were identical."
+  ]
+}
