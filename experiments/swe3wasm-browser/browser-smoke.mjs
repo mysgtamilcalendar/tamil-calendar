@@ -27,7 +27,7 @@ try {
     const wasmResponses = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("response", async (response) => {
-      if (/\\.wasm(?:\\?|$)/i.test(response.url())) {
+      if (/\.wasm(?:\?|$)/i.test(response.url())) {
         wasmResponses.push({ status: response.status(), contentType: response.headers()["content-type"] || "" });
       }
     });
