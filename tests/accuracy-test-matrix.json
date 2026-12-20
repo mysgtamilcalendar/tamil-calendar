@@ -264,7 +264,7 @@
         "Nakshatra boundary near sunrise"
       ],
       "protocol": "docs/DRIK_SUNRISE_PROTOCOL.md",
-      "status": "convention documented; implementation and edition-matched Panchangam reference fixtures pending"
+      "status": "isolated astronomical and Panchangam event calculations implemented; smoke tests pass; USNO fixtures and edition-matched Drik reference comparisons pending"
     }
   ],
   "fixture_requirements": {
@@ -347,5 +347,23 @@
     ],
     "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572421898",
     "limitation": "This validates solver behavior across sampled dates only; it is not a comparison with a licensed printed Drik almanac or an independent transition-time reference."
+  },
+  "sunrise_implementation": {
+    "module": "src/astro/sunrise.js",
+    "export": "calculateSolarEvents",
+    "status": "isolated; not connected to production UI",
+    "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572604804",
+    "tested": [
+      "Penang",
+      "Singapore",
+      "historical IANA time-zone conversion",
+      "event ordering",
+      "input validation"
+    ],
+    "pending": [
+      "USNO astronomical sunrise/sunset reference fixtures",
+      "licensed edition-matched Drik Hindu-rising reference",
+      "all supported locations"
+    ]
   }
 }
