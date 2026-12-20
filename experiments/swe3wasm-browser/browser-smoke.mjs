@@ -32,6 +32,7 @@ try {
     await page.waitForFunction(
       () => document.documentElement.dataset.wasmStatus === "passed" ||
             document.documentElement.dataset.wasmStatus === "failed",
+      undefined,
       { timeout: 30000 }
     );
 
