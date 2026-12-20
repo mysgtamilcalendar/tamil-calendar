@@ -1,6 +1,6 @@
 # Drik sunrise and sunset validation protocol
 
-Status: **calculation convention documented; implementation and reference fixtures pending.**
+Status: **isolated implementation and smoke tests pass; independent astronomical reference fixtures and Drik almanac validation remain pending.**
 
 ## Why two event definitions must be kept separate
 
@@ -20,7 +20,7 @@ Keep separate fields in the calculation layer:
 
 The selected Drik reference almanac must determine which event definition controls the traditional day assignment. Until that reference convention is confirmed, do not connect either value to the production calendar.
 
-## Swiss Ephemeris implementation contract
+## Current isolated implementation\n\nImplemented in `src/astro/sunrise.js` as `calculateSolarEvents()`. It returns separate astronomical and Panchangam sunrise/sunset values, keeps event instants in UT1, converts local midnight using IANA time-zone rules, and formats results in the selected local zone. Automated tests cover Penang and Singapore, a historical date, date boundaries, convention ordering and invalid inputs. Latest successful core test run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572604804. This module is not connected to the production calendar UI.\n\n## Swiss Ephemeris implementation contract
 
 Use the pinned `swe3wasm@3.2.0` package (Swiss Ephemeris 3.02.00). Its JavaScript API exposes the C function as `rise_trans()`, with the C arguments in the same order and output fields `retflag`, `tret` and `serr`.
 
@@ -50,7 +50,7 @@ The USNO computational definition is the Sun's centre at a geometric zenith dist
 
 Initial regional reference locations should include Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore. Expand to every supported location after the representative comparison pipeline is stable.
 
-## Acceptance and release gates
+## Remaining validation work\n\n- Acquire and archive USNO astronomical sunrise/sunset fixtures for representative Malaysia and Singapore locations and dates.\n- Compare astronomical event instants with the USNO API using matched coordinates, height, time zone and atmospheric convention; account for its rounding and atmospheric uncertainty.\n- Validate Hindu Panchangam sunrise against a licensed, edition-matched Drik almanac or another independently documented Hindu-rising reference.\n- Expand tests to every supported location, local date rollover, and dates near Panchangam boundaries.\n\n## Acceptance and release gates
 
 - No fixed clock-time or longitude-offset approximation.
 - Each event is returned as a UT1 instant and converted to the selected location's local date/time.
