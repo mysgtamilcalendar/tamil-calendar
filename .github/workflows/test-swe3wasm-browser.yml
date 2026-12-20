@@ -27,11 +27,11 @@ jobs:
           node-version: 22
       - name: Install pinned project dependencies
         run: npm install --no-audit --no-fund
-      - name: Install Chromium for browser runtime test
+      - name: Install Chromium and WebKit for browser runtime tests
         run: npx playwright install --with-deps chromium webkit
       - name: Build isolated browser proof of concept
         run: npm run build:wasm-poc
-      - name: Run headless Chromium WebAssembly smoke test
+      - name: Run headless Chromium and WebKit WebAssembly smoke tests
         run: npm run test:wasm-browser
       - name: Verify generated browser assets
         shell: bash
