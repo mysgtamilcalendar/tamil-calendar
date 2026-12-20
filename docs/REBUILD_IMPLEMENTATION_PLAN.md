@@ -97,3 +97,27 @@ A calculation standard is production-ready only when:
 6. UI labels clearly identify the standard and calculation version.
 
 A store release is not approved solely because the website loads or the PWA manifest is valid.
+
+
+## Progress update — 20 December 2026
+
+### Completed
+- Official Astrodienst `swe3wasm@3.2.0` / Swiss Ephemeris 3.02.00 pinned for the isolated validation environment.
+- Sun/Moon sample calculations tested across 1940-2100; Lahiri sidereal smoke test passes.
+- JPL Horizons geometric vector acquisition and diagnostic comparison automated.
+- Direct official JPL DE440s kernel comparison automated using pinned Skyfield 1.55.
+- IAU 2000 J2000-to-ICRS frame-bias transformation added and unit-tested.
+- Sampled DE440-versus-DE441 Sun/Moon vectors are below 0.006 arcsecond after frame alignment at six TDB epochs spanning 1940-2100. This is sample-level numerical consistency, not a blanket accuracy certification.
+- Experimental Drik Tithi, Nakshatra, Yoga and Karana next-boundary solver added in `src/astro/drik-panchangam.js`. Its 0.5-second setting is solver precision, not a guarantee of reference accuracy.
+- Historical Vākyakaraṇa critical edition identified as a primary research source; see `docs/VAKYA_SOURCE_ASSESSMENT.md`.
+
+### Still blocked / not production-ready
+- Drik engine is not bundled into the browser app and is not connected to the production UI.
+- Frame-aligned reference comparisons cover sample epochs only; dense sampling and more bodies/locations are still required.
+- Panchangam transitions have not yet been validated against a licensed, edition-matched printed reference.
+- Sunrise/sunset, local sunrise-day assignment, Rahu Kalam, Yamagandam, Kuligai and Nalla Neram are not implemented in the new engine.
+- The exact contemporary Vakya almanac edition, its adaptations and reuse permissions remain unconfirmed. No Vakya code has been written.
+- No live calendar calculations have been replaced.
+
+Latest successful core test run at the time of this update:
+https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50570696232
