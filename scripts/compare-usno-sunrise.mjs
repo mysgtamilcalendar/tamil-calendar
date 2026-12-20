@@ -9,7 +9,12 @@ const locations = [
   { id: "kuching", name: "Kuching", latitude: 1.5533, longitude: 110.3592 },
   { id: "singapore", name: "Singapore", latitude: 1.3521, longitude: 103.8198 }
 ];
-const dates = ["2026-03-20", "2026-06-21", "2026-12-20"];
+const dates = [
+  "2026-01-15", "2026-02-15", "2026-03-20", "2026-04-15",
+  "2026-05-15", "2026-06-21", "2026-07-15", "2026-08-15",
+  "2026-09-15", "2026-10-15", "2026-11-15", "2026-12-20",
+  "2024-02-29"
+];
 const TIME_ZONE = "Asia/Kuala_Lumpur";
 const TZ_HOURS = 8;
 
@@ -42,7 +47,7 @@ const report = {
   timezone: TIME_ZONE,
   timezoneOffsetHours: TZ_HOURS,
   swissEphemerisVersion: swe.version(),
-  note: "USNO times are reported to minute precision. Height is left at the API default (sea-level reference); Swiss observer elevation is zero. This is a model comparison, not a comparison with observed weather-dependent horizon events.",
+  note: "USNO times are reported to minute precision. Height is left at the API default (sea-level reference); Swiss observer elevation is zero. Monthly 2026 sampling plus a 2024 leap-day case. This is a model comparison, not a comparison with observed weather-dependent horizon events.",
   samples: []
 };
 
