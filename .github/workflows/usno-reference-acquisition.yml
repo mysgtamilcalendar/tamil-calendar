@@ -1,6 +1,13 @@
 name: USNO reference acquisition
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/usno-reference-acquisition.yml'
+      - 'scripts/acquire-usno-sunrise-references.mjs'
+      - 'scripts/usno-time-normalization.mjs'
+      - 'tests/fixtures/usno-sunrise-reference-request-matrix.json'
   workflow_dispatch:
 
 permissions:
