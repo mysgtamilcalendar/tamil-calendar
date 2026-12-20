@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 const output = resolve(process.argv[2] ?? "artifacts/jpl-horizons-reference.json");
 const dates = [
   "1940-06-15 12:00",
-  "1984-10-31 12:00",
+  "1984-07-15 12:00",
   "2000-01-01 12:00",
   "2026-12-20 12:00",
   "2050-06-15 12:00",
