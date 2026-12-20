@@ -64,7 +64,7 @@ Use a minimum of three seasonal dates for each of the four locations:
 
 Add 29 February 2024 (or another leap-day sample within the supported range) as a separate calendar/time conversion check. These samples are a smoke-test matrix, not sufficient evidence for full 1940–2100 accuracy.
 
-The 17-location application matrix and the wider 1940–2100 sampled-year matrix remain separate validation stages.
+The 17-location request matrix is now defined, but the 68 new responses have not yet been acquired or compared. The wider 1940–2100 sampled-year matrix remains a separate validation stage.
 
 ## Initial comparison result (20 December 2026)
 
