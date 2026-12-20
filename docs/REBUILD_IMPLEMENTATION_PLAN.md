@@ -147,3 +147,16 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 3. Obtain a 2025-2026 edition if available and confirm its title/year directly with the publisher.
 4. Build and test a reproducible browser-compatible Swiss Ephemeris module in a separate branch or isolated workflow before considering integration.
 5. Continue dense Drik boundary tests and local sunrise-day assignment only after the reference conventions are confirmed.
+
+
+### Progress update — 20 December 2026 (full-year reference archive)
+
+- The publisher's archive page was checked directly. It lists English editions for 2021-2022 Pilava, 2022-2023 Subakiruthu, 2023-2024 Sobakiruthu, 2024-2025 Kurothi, 2025-2026 Vishvavasu and 2026-2027 Parabhava. Direct links and inspection status are recorded in both reference assessments.
+- A complete 160-page 2025-2026 Vishvavasu PDF was opened and its index/intro inspected. It identifies Vakya material on pages 12-35, Drikkanitha material on pages 48-71, Malaysia city coordinates on pages 145-146 and sunrise/sunset tables on pages 148-149. Its introduction describes Malaysian Standard Time and a Kuala Lumpur baseline, and defines the Tamil date sunrise-to-next-sunrise.
+- The 2024-2025 Kurothi cover confirms Vakkiyam + Dhirukkanitham and Malaysia/Singapore time. Its internal page ranges have not been verified; do not apply the 2025-2026 pagination to it.
+- The publisher archive also lists older English years, but the 2021-2022 through 2023-2024 PDF contents have not yet been inspected. They remain leads, not validated benchmark sources.
+- The 2025-2026 edition is now the best fully inspected paired full-year candidate for a Malaysia-focused validation matrix, while 2026-2027 remains a second paired candidate. Neither is an approved production authority; written permission and detailed computational settings are still required.
+- Documentation commits:
+  - Vakya assessment: `30347d8cfe9710387cb60df5c5c3d94432a8c042`
+  - Drik assessment: `86cb551b188c6d25a379f9ad712956de5318bd47`
+- Latest test verification remains the successful core run for the prior documentation commit: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574666898. A fresh test run should be checked after this plan update.
