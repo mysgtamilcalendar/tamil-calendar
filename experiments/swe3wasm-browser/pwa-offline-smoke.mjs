@@ -78,6 +78,17 @@ try {
     }
   }
 
+  await page.click("#b-horo");
+  if (await page.locator("#tab-horo .row button").count() !== 12) {
+    throw new Error("Horoscope tab must expose all twelve Rasi choices");
+  }
+  for (const tab of ["calendar", "lagna", "horo", "panch", "fest", "baby", "marriage", "settings"]) {
+    await page.click(`#b-${tab}`);
+    if (!(await page.locator(`#tab-${tab}`).isVisible())) {
+      throw new Error(`Tab ${tab} did not become visible`);
+    }
+  }
+
   await page.click("#b-fest");
   await page.locator("#festivalYearSel").selectOption(String(expectedMaxYear));
   const festivalPanelText = await page.locator("#tab-fest").innerText();
