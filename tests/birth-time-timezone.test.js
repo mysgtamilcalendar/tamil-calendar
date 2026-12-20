@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const helperStart = html.indexOf("function birthWallTimeToUtc(");
-const helperEnd = html.indexOf("\\nfunction getPanch(", helperStart);
+const helperEnd = html.indexOf("\nfunction getPanch(", helperStart);
 assert.ok(helperStart >= 0 && helperEnd > helperStart, "birthWallTimeToUtc() must exist");
 const helper = html.slice(helperStart, helperEnd);
 
