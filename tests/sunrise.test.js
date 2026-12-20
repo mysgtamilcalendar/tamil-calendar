@@ -13,7 +13,7 @@ test("calculates separate astronomical and Panchangam solar events for Penang", 
   });
 
   assert.equal(result.ephemeris, "3.02.00");
-  for (const convention of ["astronomical", "panchangam"]) {
+  for (const convention of ["astronomicalUpperLimb", "hinduMiddleLimb"]) {
     assert.ok(result[convention].sunrise);
     assert.ok(result[convention].sunset);
     assert.equal(result[convention].sunrise.localDate, "2026-12-20");
@@ -23,10 +23,10 @@ test("calculates separate astronomical and Panchangam solar events for Penang", 
 
   // Astronomical upper-limb sunrise occurs before the Hindu centre crossing;
   // astronomical upper-limb sunset occurs after the Hindu centre crossing.
-  assert.ok(result.astronomical.sunrise.jdUt1 < result.panchangam.sunrise.jdUt1);
-  assert.ok(result.panchangam.sunset.jdUt1 < result.astronomical.sunset.jdUt1);
-  assert.ok(result.panchangam.sunrise.jdUt1 - result.astronomical.sunrise.jdUt1 > 30 / 86400);
-  assert.ok(result.astronomical.sunset.jdUt1 - result.panchangam.sunset.jdUt1 > 30 / 86400);
+  assert.ok(result.astronomicalUpperLimb.sunrise.jdUt1 < result.hinduMiddleLimb.sunrise.jdUt1);
+  assert.ok(result.hinduMiddleLimb.sunset.jdUt1 < result.astronomical.sunset.jdUt1);
+  assert.ok(result.hinduMiddleLimb.sunrise.jdUt1 - result.astronomical.sunrise.jdUt1 > 30 / 86400);
+  assert.ok(result.astronomical.sunset.jdUt1 - result.Hindu middle-limb.sunset.jdUt1 > 30 / 86400);
 });
 
 test("handles historical dates and Singapore IANA local-time conversion", async () => {
