@@ -55,7 +55,7 @@ The automated comparison completed successfully across all 17 app locations. It 
 Coordinates were copied from the app's existing `STATE_COORDS` table and are not independently surveyed. USNO output is rounded to the nearest minute; this is a sample-level model comparison, not a guarantee of actual observed sunrise.
 
 See `docs/USNO_SUNRISE_RESULTS.md` and workflow run:
-https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405
+https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046344
 
 ## Remaining validation work
 
