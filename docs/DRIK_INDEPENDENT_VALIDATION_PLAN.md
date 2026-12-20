@@ -2,7 +2,7 @@
 
 Prepared: 2026-12-20
 
-Status: **experimental solver and self-consistency tests exist; independent ephemeris comparison fixtures are not yet acquired. The Drik engine is not approved for production use.**
+Status: **experimental solver and expanded self-consistency tests pass CI; independent ephemeris comparison fixtures are still pending. The Drik engine is not approved for production use.**
 
 ## Current implementation
 
@@ -13,7 +13,7 @@ Status: **experimental solver and self-consistency tests exist; independent ephe
 - Yoga: sum of sidereal Sun and Moon longitudes, 27 equal segments;
 - Karana: 6° half-tithi segments, with the traditional seven movable and four fixed names.
 
-The solver brackets the next boundary and bisects to a configurable time tolerance. The current tests establish basic bounds, wrapping, supported date-span finiteness and internal boundary crossing. These are software/self-consistency tests, not independent accuracy evidence. The module is explicitly experimental and disconnected from the production calendar UI.
+The solver brackets the next boundary and bisects to a configurable time tolerance. The current tests establish basic bounds, wrapping, supported date-span finiteness and internal boundary crossing, including checks at 1940, 1984, 2026 and 2100. GitHub Actions run [50615220353](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50615220353) passed the expanded self-consistency suite. These are software/self-consistency tests, not independent accuracy evidence. The module is explicitly experimental and disconnected from the production calendar UI.
 
 ## Independent ephemeris candidate: NASA/JPL Horizons
 
