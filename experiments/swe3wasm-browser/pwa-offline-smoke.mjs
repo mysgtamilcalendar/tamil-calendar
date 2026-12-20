@@ -1,0 +1,62 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { chromium } from "playwright";
+
+const root = resolve(new URL("../../", import.meta.url).pathname);
+const files = new Map([
+  ["/tamil-calendar/", ["index.html", "text/html; charset=utf-8"]],
+  ["/tamil-calendar/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/tamil-calendar/sw.js", ["sw.js", "text/javascript; charset=utf-8"]],
+  ["/tamil-calendar/app.webmanifest", ["app.webmanifest", "application/manifest+json; charset=utf-8"]],
+  ["/tamil-calendar/icon.svg", ["icon.svg", "image/svg+xml"]]
+]);
+
+const server = createServer(async (request, response) => {
+  const pathname = new URL(request.url, "http://127.0.0.1").pathname;
+  const entry = files.get(pathname);
+  if (!entry) { response.writeHead(404); response.end("Not found"); return; }
+  try {
+    const body = await readFile(resolve(root, entry[0]));
+    response.writeHead(200, { "content-type": entry[1], "cache-control": "no-store" });
+    response.end(body);
+  } catch (error) {
+    response.writeHead(500); response.end(String(error));
+  }
+});
+
+let browser;
+try {
+  await new Promise((resolveListen, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolveListen);
+  });
+  const address = server.address();
+  const url = `http://127.0.0.1:${address.port}/tamil-calendar/`;
+  browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ serviceWorkers: "allow" });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+
+  const firstLoad = await page.goto(url, { waitUntil: "networkidle" });
+  if (!firstLoad?.ok()) throw new Error(`Initial app load failed: HTTP ${firstLoad?.status()}`);
+  await page.locator("#tab-calendar").waitFor({ state: "attached" });
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 15000 });
+  if (!(await page.locator("#yearSel").count())) throw new Error("Calendar year selector is missing");
+  if (!(await page.locator("#monthSel option").count())) throw new Error("Calendar month options are missing");
+
+  await context.setOffline(true);
+  const offlineLoad = await page.reload({ waitUntil: "domcontentloaded" });
+  if (!offlineLoad?.ok()) throw new Error(`Offline navigation did not return a successful cached response: ${offlineLoad?.status()}`);
+  await page.locator("#tab-calendar").waitFor({ state: "attached" });
+  if (!(await page.locator("#yearSel").count())) throw new Error("Calendar did not restore offline");
+  if (errors.length) throw new Error(`App JavaScript errors: ${errors.join("; ")}`);
+  console.log("PASS — app shell installed, service worker controlled the page, and offline reload restored the calendar.");
+  await context.setOffline(false);
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolveClose => server.close(resolveClose));
+}
