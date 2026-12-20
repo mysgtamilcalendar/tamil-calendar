@@ -111,7 +111,8 @@ A store release is not approved solely because the website loads or the PWA mani
 - Experimental Drik Tithi, Nakshatra, Yoga and Karana next-boundary solver added in `src/astro/drik-panchangam.js`. Its 0.5-second setting is solver precision, not a guarantee of reference accuracy.
 - Expanded Drik boundary smoke/self-consistency coverage to 11 dates across 1940-2100, including leap-day and century-edge samples; the full core test workflow passed. This does not replace licensed almanac transition comparisons.
 - Documented separate astronomical and Hindu Panchangam sunrise/sunset conventions, Swiss Ephemeris event flags, UT1/local-time handling and USNO cross-check limitations in `docs/DRIK_SUNRISE_PROTOCOL.md`.
-- Added an isolated solar event module in `src/astro/sunrise.js`; it calculates separate astronomical and Hindu Panchangam events using Swiss Ephemeris and IANA time-zone conversion. Penang, Singapore and historical-date smoke tests pass. It is not connected to the live calendar; USNO and printed Drik reference fixtures remain pending.
+- Added an isolated solar event module in `src/astro/sunrise.js`; it calculates separate astronomical and Hindu Panchangam events using Swiss Ephemeris and IANA time-zone conversion. Penang, Singapore and historical-date smoke tests pass. It is not connected to the live calendar.
+- Compared astronomical sunrise/sunset with USNO for 15 samples across Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore. All 30 event differences were within 60 seconds (maximum 29 seconds for sunrise and 32 seconds for sunset). Results: `docs/USNO_SUNRISE_RESULTS.md`. This is sample-level model comparison only; minute rounding and actual atmospheric conditions remain limitations.
 - Historical Vākyakaraṇa critical edition identified as a primary research source; see `docs/VAKYA_SOURCE_ASSESSMENT.md`.
 
 ### Still blocked / not production-ready
