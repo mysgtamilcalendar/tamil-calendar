@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install DE440 reference tooling
-        run: python -m pip install --disable-pip-version-check skyfield
+        run: python -m pip install --disable-pip-version-check -r requirements-reference.txt
       - name: Fetch direct DE440s kernel reference vectors
         run: python scripts/fetch-de440-reference.py
       - name: Compare Swiss DE441 calculations with DE440s
