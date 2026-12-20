@@ -6,7 +6,7 @@ This tracker covers the eight major release stages. A stage is complete only whe
 
 | Stage | Workstream | Status | Exit criteria |
 |---|---|---|---|
-| 1 | Sunrise validation | **Provisional comparison passed; provenance review open** | 17 locations × 4 dates; 136 events compared; max rounded-minute difference 1 minute; coordinate/elevation, reference reuse and Hindu middle-limb validation still open |
+| 1 | Sunrise validation | **136-event comparison passed; provenance review open** | 17 locations × 4 dates; 136 events compared; max rounded-minute difference 1 minute; coordinate/elevation, reference reuse and Hindu middle-limb validation still open |
 | 2 | Drik Panchangam validation | **In progress** | Independent Sun/Moon longitude and tithi/nakshatra/yoga/karana transition fixtures; Lahiri and time-scale conventions verified |
 | 3 | Traditional Vakya validation | **Blocked on source specification and written rights** | Exact edition/lineage, computational constants, sunrise/day rules and written reuse permission; independent engine and fixtures |
 | 4 | Calendar content verification | **Pending** | Tamil month/date, festival/vrat, muhurtham, Rashi/Lagna, Malaysia/Singapore differences and year-visibility rules verified |
@@ -31,7 +31,8 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
 ## Stage 2 current evidence
 
 - Experimental Drik module exists at `src/astro/drik-panchangam.js`.
-- Current automated tests cover basic angular indexing, boundary bracketing, wraparound and supported-range finiteness.
+- Current automated tests cover basic angular indexing, boundary bracketing, wraparound, supported-range finiteness and before/after boundary segment crossing at four representative dates.
+- GitHub Actions run [50615220353](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50615220353) passed the expanded self-consistency tests.
 - Additional self-consistency tests are being added for before/after boundary segment crossing.
 - Independent ephemeris comparison plan is `docs/DRIK_INDEPENDENT_VALIDATION_PLAN.md`.
 - JPL Horizons is a candidate independent source; exact apparent-position frame and time-scale matching must be implemented before numeric comparisons can be trusted.
