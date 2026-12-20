@@ -1,6 +1,6 @@
 # Drik sunrise and sunset validation protocol
 
-Status: **isolated implementation and smoke tests pass; independent astronomical reference fixtures and Drik almanac validation remain pending.**
+Status: **isolated implementation and tests pass; 15 astronomical location/date comparisons against USNO are within the proposed 60-second target; edition-matched Drik Hindu-rising validation remains pending.**
 
 ## Why two event definitions must be kept separate
 
@@ -54,7 +54,7 @@ The USNO computational definition is the Sun's centre at a geometric zenith dist
 
 Initial regional reference locations should include Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore. Expand to every supported location after the representative comparison pipeline is stable.
 
-## Remaining validation work
+## Astronomical reference comparison outcome\n\nThe automated USNO comparison completed successfully for Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore on 20 March, 21 June and 20 December 2026. All 15 sunrise and 15 sunset comparisons were within the proposed 60-second target. Maximum absolute differences were 29 seconds for sunrise and 32 seconds for sunset. See `docs/USNO_SUNRISE_RESULTS.md` and workflow run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573482978.\n\nThis is sample-level model comparison only. USNO output is minute-rounded and actual atmospheric/local-horizon observations can differ. It does not validate Hindu Panchangam sunrise.\n\n## Remaining validation work
 
 - Acquire and archive USNO astronomical sunrise/sunset fixtures for representative Malaysia and Singapore locations and dates. The initial automated comparison covers five locations (Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore) on three 2026 seasonal dates (March, June and December).
 - Compare astronomical event instants with the USNO API using matched coordinates, height, time zone and atmospheric convention; account for its rounding and atmospheric uncertainty.
