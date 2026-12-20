@@ -1,0 +1,49 @@
+# MY & SG CALENDAR release readiness
+
+Prepared: 2026-12-20
+
+This tracker covers the eight major release stages. A stage is complete only when its acceptance criteria are evidenced; passing CI alone does not constitute publication approval.
+
+| Stage | Workstream | Status | Exit criteria |
+|---|---|---|---|
+| 1 | Sunrise validation | **Provisional comparison passed; provenance review open** | 17 locations × 4 dates; 136 events compared; max rounded-minute difference 1 minute; coordinate/elevation, reference reuse and Hindu middle-limb validation still open |
+| 2 | Drik Panchangam validation | **In progress** | Independent Sun/Moon longitude and tithi/nakshatra/yoga/karana transition fixtures; Lahiri and time-scale conventions verified |
+| 3 | Traditional Vakya validation | **Blocked on source specification and written rights** | Exact edition/lineage, computational constants, sunrise/day rules and written reuse permission; independent engine and fixtures |
+| 4 | Calendar content verification | **Pending** | Tamil month/date, festival/vrat, muhurtham, Rashi/Lagna, Malaysia/Singapore differences and year-visibility rules verified |
+| 5 | Mobile and offline testing | **Pending** | Android/iOS device matrix, offline first launch and repeat launch, cache/update and accessibility checks |
+| 6 | Legal and technical release checks | **Pending** | Swiss Ephemeris AGPL obligations, third-party data rights, notices, privacy, security and production build reviewed |
+| 7 | Store submission preparation | **Pending** | Android/iOS bundles, signing, icons, screenshots, descriptions, privacy declarations and store metadata |
+| 8 | Final publication | **Final gate** | Google Play and Apple App Store approval, public listing and production smoke tests |
+
+## Stage 1 evidence
+
+GitHub Actions USNO acquisition/comparison run:
+https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
+
+- 68 location/date responses acquired successfully (17 locations × 4 dates).
+- 136 sunrise/sunset events compared against Swiss Ephemeris.
+- Maximum rounded-minute difference: 1 minute.
+- All events passed the provisional 2-minute tolerance.
+- Reference coordinates are provisional city/state points; elevation 0 m is only a test baseline.
+- Raw USNO data remains in a short-retention CI artifact and is not committed as a public fixture.
+- This is not yet a certified town-level result and does not validate Hindu middle-limb sunrise.
+
+## Stage 2 current evidence
+
+- Experimental Drik module exists at `src/astro/drik-panchangam.js`.
+- Current automated tests cover basic angular indexing, boundary bracketing, wraparound and supported-range finiteness.
+- Additional self-consistency tests are being added for before/after boundary segment crossing.
+- Independent ephemeris comparison plan is `docs/DRIK_INDEPENDENT_VALIDATION_PLAN.md`.
+- JPL Horizons is a candidate independent source; exact apparent-position frame and time-scale matching must be implemented before numeric comparisons can be trusted.
+
+## Stage 3 current evidence
+
+`docs/VAKYA_SOURCE_ASSESSMENT.md` identifies the 1962 critical edition of Vākyakaraṇa and contemporary Kannan Panchangam editions for Malaysia/Singapore. It records that the exact contemporary computational rules and written reuse permission remain unconfirmed. Vakya implementation must remain blocked until these gates are satisfied; Drik output must never be substituted for Vakya.
+
+## Production protection
+
+- Keep PR #3 as a draft until validation and review gates pass.
+- Do not merge or deploy experimental calculations to the live site.
+- Keep the production Panchangam data and experimental Drik engine clearly separated.
+- Do not add Pambu/snake calendar content.
+- Do not claim the calendar is store-ready while any mandatory stage remains open.
