@@ -24,7 +24,7 @@ References:
 
 ## Calculation outputs
 
-The isolated module in `src/astro/sunrise.js` returns separate fields:
+The isolated module in `src/astro/sunrise.js` returns separate fields. Its automated core tests cover Penang, Singapore, a historical date and three seasonal dates across all 17 configured app locations; the latest successful all-location test run is https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574162563. These tests validate calculations at the configured coordinates, not the accuracy of those coordinates.
 
 - `astronomicalUpperLimb.sunrise` / `astronomicalUpperLimb.sunset`
 - `hinduMiddleLimb.sunrise` / `hinduMiddleLimb.sunset`
