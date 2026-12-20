@@ -16,5 +16,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run core tests
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run core and Swiss Ephemeris tests
         run: npm test
