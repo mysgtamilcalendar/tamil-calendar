@@ -2,6 +2,10 @@ name: Acquire JPL Horizons reference data
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/fetch-jpl-reference.mjs'
+      - '.github/workflows/acquire-jpl-reference.yml'
 
 permissions:
   contents: read
