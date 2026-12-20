@@ -363,33 +363,47 @@
       "input validation"
     ],
     "pending": [
+      "independently verify all 17 location coordinates and elevations",
       "dense comparisons near sunrise and Panchangam transition boundaries",
-      "licensed edition-matched Drik Hindu-rising reference",
-      "validate all supported locations and confirmed coordinates"
+      "licensed edition-matched Drik Hindu-rising reference"
     ],
     "reference_comparison": {
       "reference": "US Naval Observatory Astronomical Applications API v4.0.1",
-      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573685294",
-      "artifact_id": 17344666497,
+      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405",
+      "artifact_id": 17344029393,
       "artifact_name": "usno-swiss-sunrise-comparison",
-      "sample_count": 65,
+      "sample_count": 111,
       "locations": [
+        "Perlis",
+        "Kedah",
         "Penang",
+        "Perak",
+        "Selangor",
         "Kuala Lumpur",
-        "Kota Kinabalu",
-        "Kuching",
+        "Putrajaya",
+        "Negeri Sembilan",
+        "Melaka",
+        "Johor",
+        "Pahang",
+        "Terengganu",
+        "Kelantan",
+        "Labuan",
+        "Sabah",
+        "Sarawak",
         "Singapore"
       ],
       "dates": [
-        "one date in each month of 2026",
-        "2024-02-29"
+        "monthly 2026 dates plus 2024-02-29 for Perlis, Penang, Kuala Lumpur, Sabah, Sarawak, Singapore",
+        "2026-03-20",
+        "2026-06-21",
+        "2026-12-20 for the other 11 locations"
       ],
       "max_absolute_sunrise_difference_seconds": 33,
       "max_absolute_sunset_difference_seconds": 32,
       "proposed_threshold_seconds": 60,
-      "status": "all 65 sampled model-to-model comparisons within proposed 60-second threshold",
-      "limitation": "USNO times are minute-rounded; comparison uses zero elevation and UTC+8; not actual atmospheric observations or validation of Hindu Panchangam sunrise.",
-      "event_comparisons": 130
+      "status": "all 111 sampled model-to-model comparisons across 17 app locations within proposed 60-second threshold",
+      "limitation": "Coordinates were copied from existing STATE_COORDS and are not independently verified. USNO times are minute-rounded; comparison uses zero elevation and UTC+8; not actual atmospheric observations or validation of Hindu Panchangam sunrise.",
+      "event_comparisons": 222
     }
   }
 }
