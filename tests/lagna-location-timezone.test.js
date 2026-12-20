@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+function extractFunction(name, nextName) {
+  const start = html.indexOf("function " + name + "(");
+  const end = html.indexOf("\\nfunction " + nextName + "(", start);
+  assert.ok(start >= 0 && end > start, name + "() must exist");
+  return html.slice(start, end);
+}
+const lagnaSource = extractFunction("lagnaLongitude", "lagnaFrom");
+const timeSource = extractFunction("birthWallTimeToUtc", "getPanch");
+const coords = {
+  penang: [5.3655, 100.4602],
+  singapore: [1.3521, 103.8198],
+  sabah: [5.2831, 116.0],
+  sarawak: [1.5533, 110.3592]
+};
+function calculate(date, time, location) {
+  const context = {
+    STATE_COORDS: coords,
+    birthWallTimeToUtc: vm.runInNewContext("(" + timeSource + ")"),
+    $: () => ({ value: location || "penang" })
+  };
+  return vm.runInNewContext("(" + lagnaSource + ")(date,time,location)", {
+    ...context, date, time, location
+  });
+}
+
+test("Lagna uses the selected calendar location coordinates", () => {
+  const date = new Date(2026, 11, 20);
+  const penang = calculate(date, "12:00", "penang");
+  const singapore = calculate(date, "12:00", "singapore");
+  assert.notEqual(penang, singapore);
+});
+
+test("Lagna uses historical Malaysia time-zone rules", () => {
+  const date = new Date(1980, 0, 1);
+  const malaysia = calculate(date, "12:00", "penang");
+  const singapore = calculate(date, "12:00", "singapore");
+  assert.notEqual(malaysia, singapore);
+});
+
+test("Lagna defaults to the selected location and rejects invalid local times", () => {
+  const date = new Date(2026, 11, 20);
+  const selected = calculate(date, "12:00", "penang");
+  const defaulted = calculate(date, "12:00", "");
+  assert.equal(selected, defaulted);
+  assert.equal(calculate(date, "25:70", "penang"), null);
+});
