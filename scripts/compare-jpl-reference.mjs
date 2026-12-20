@@ -1,3 +1,4 @@
+import { j2000ToIcrs } from "./frame-bias-iau2000.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import initSwe3 from "swe3wasm";
@@ -76,7 +77,9 @@ for (const body of raw.bodies) {
       throw new Error(`Swiss Ephemeris error for ${body.body} at JD ${reference.jd_ut}: ${calculated.serr}`);
     }
     const vector = calculated.xx.slice(0, 3);
-    const delta = vector.map((value, i) => value - reference.vector_au[i]);
+    const vectorIcrs = j2000ToIcrs(vector);
+    const deltaRaw = vector.map((value, i) => value - reference.vector_au[i]);
+    const delta = vectorIcrs.map((value, i) => value - reference.vector_au[i]);
     results.push({
       body: body.body,
       jpl_jdut_label: reference.jd_ut,
@@ -85,9 +88,13 @@ for (const body of raw.bodies) {
       time_alignment: timeAlignment,
       jpl_icrf_vector_au: reference.vector_au,
       swiss_j2000_equatorial_vector_au: vector,
-      vector_difference_au: delta,
-      vector_difference_norm_au: norm(delta),
+      swiss_frame_aligned_icrs_vector_au: vectorIcrs,
+      vector_difference_au_unadjusted_frame: deltaRaw,
+      vector_difference_norm_au_unadjusted_frame: norm(deltaRaw),
       angular_difference_arcsec_unadjusted_frame: angularDifferenceArcsec(vector, reference.vector_au),
+      vector_difference_au_frame_aligned: delta,
+      vector_difference_norm_au_frame_aligned: norm(delta),
+      angular_difference_arcsec_frame_aligned: angularDifferenceArcsec(vectorIcrs, reference.vector_au),
       swiss_returned_flags: calculated.retflag,
       swiss_error_text: calculated.serr
     });
@@ -110,7 +117,7 @@ const report = {
   },
   caveats: [
     "Swiss Ephemeris 3.02.00 and Horizons both use DE441 for these bodies.",
-    "JPL ICRF and Swiss J2000/FK5 axes are not identical; raw angular differences include frame alignment error.",
+    "Swiss J2000 vectors are transformed to ICRF with the IAU 2000 frame-bias matrix; raw and frame-aligned residuals are both retained.",
     "This report does not prove independent physical ephemeris accuracy or Panchangam convention accuracy.",
     "Review Horizons time-scale labels and Swiss flag semantics before accepting any tolerance."
   ],
