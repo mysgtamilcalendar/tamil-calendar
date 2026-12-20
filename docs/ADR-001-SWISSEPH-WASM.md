@@ -1,81 +1,87 @@
-# Architecture decision: Swiss Ephemeris 3 for the browser app
+# Architecture decision: official Swiss Ephemeris 3 WebAssembly
 
-Status: **Accepted for a proof-of-concept; production integration is not yet approved.**
+Status: **Accepted for validation and proof-of-concept integration. Production calendar use remains blocked on independent accuracy tests.**
 
 Date: 2026-12-20
 
 ## Context
 
-MY & SG CALENDAR is currently a static browser application hosted on GitHub Pages and intended to work as an installable/offline PWA. The requested supported calendar range is 1940-2100.
+MY & SG CALENDAR is a static browser application hosted on GitHub Pages and intended to work as an installable/offline PWA. The requested supported calendar range is 1940-2100.
 
-The project selected the Swiss Ephemeris AGPL route. The official Swiss Ephemeris 3 source repository states that its built-in planetary ephemeris covers 1200 CE through 2400 CE, based on JPL DE441. Therefore the requested 1940-2100 range falls within the built-in ephemeris range and does not require downloading the 51 extended-range files.
-
-## Binding evaluation
-
-### Official Node.js binding: `swisseph3`
-
-Repository: https://github.com/aloistr/nse3
-
-- Official Node.js binding for Swiss Ephemeris 3.
-- Native Node N-API addon, with native build/prebuild requirements.
-- Includes built-in DE441 ephemeris for 1200-2400 CE.
-- Appropriate for Node-based fixture generation, reference calculations and server-side tooling.
-- Not suitable as a direct dependency in the existing browser-only GitHub Pages app.
-
-### Third-party browser binding: `@swisseph/browser`
-
-Repository: https://github.com/swisseph-js/swisseph
-
-- Provides a browser WebAssembly API and an AGPL licence declaration.
-- Its documentation describes an optional ephemeris-file download from a CDN and a built-in Moshier fallback.
-- The reviewed package metadata does not establish that its WASM binary is built from the official Swiss Ephemeris 3 source or that it embeds the official SE3 built-in DE441 data.
-- Do not integrate it until source provenance, upstream version, build reproducibility, data origin, AGPL notices and numerical outputs have been independently verified.
-
-### Recommended browser integration
-
-Use **`swe3wasm` 3.2.0**, the official WebAssembly package maintained by Astrodienst, rather than maintaining a custom C-to-WASM bridge.
-
-- Pinned package: `swe3wasm@3.2.0`, containing Swiss Ephemeris 3.02.00.
-- Upstream repository: https://github.com/aloistr/swe3wasm
-- The package provides all 107 Swiss Ephemeris 3 API functions, browser/Web Worker/Node.js support, and the built-in planetary ephemeris for 1200-2400.
-- Its maintainers report tests against the native C library, including browser tests and the Swiss Ephemeris test suite compiled to WebAssembly. Review its documented WASM-only test differences; do not interpret the package's test suite as proof of Panchangam convention accuracy.
-- The package's WASM binary is approximately 5.4 MB. Confirm download/caching behavior and first-run offline installation in the actual PWA.
-- No runtime ephemeris download is required for 1940-2100. Do not load data from a CDN.
-- Keep all calculation settings explicit: time scale, flags, geocentric/topocentric centre, zodiac, ayanamsa and observer coordinates.
-- Keep the existing production calendar UI and calculation path untouched until the engine passes independent reference fixtures.
-
-The custom bridge and Emscripten workflow previously added as an exploratory route are superseded by this maintained official package. They must not be treated as the production integration.
-
-## Important calculation and accuracy note
-
-Swiss Ephemeris 3 is based on JPL DE441. The reference suite should compare against JPL Horizons using explicitly matched time scales, coordinate frames, observer centre, correction flags and units. A second comparison against DE440 can help quantify differences for the 1940-2100 interval, but a DE440-vs-DE441 difference must not be misreported as a coding error.
-
-The ephemeris engine alone does not define the Drik Panchangam convention. Ayanamsa, apparent/mean longitude convention, sunrise boundary, and local-day rules must still be agreed and documented.
-
-## Licensing and provenance gates
-
-Before bundling or publishing the WASM module:
-
-1. Pin an exact official Swiss Ephemeris 3 source commit/release and verify its upstream licence notice.
-2. Pin Emscripten version and exact build flags; preserve build scripts.
-3. Verify the output contains the official built-in ephemeris for the requested date range.
-4. Include upstream copyright/licence notices and source attribution as required.
-5. Confirm the whole covered application source and distribution satisfy AGPL-3.0 obligations, including network-use requirements where applicable.
-6. Review all non-Swiss datasets and assets separately.
-7. Produce reproducible numerical tests before connecting the engine to the live app.
+The project selected the Swiss Ephemeris AGPL route. Swiss Ephemeris 3.02.00 is based on JPL DE441 and includes built-in planetary ephemeris data for 1200-2400 CE. This fully covers the requested 1940-2100 range without downloading additional planetary data at runtime.
 
 ## Decision
 
-Proceed with a proof-of-concept based on **official Swiss Ephemeris 3 C source compiled to browser WebAssembly**. Do not install the third-party browser package or Node binding into the live app at this stage. Do not modify the existing calendar calculations until the WASM proof-of-concept and independent tests pass.
+Use **`swe3wasm@3.2.0`**, the official WebAssembly package maintained by Astrodienst, containing Swiss Ephemeris 3.02.00.
 
-## Proof-of-concept build pin
+- Upstream: https://github.com/aloistr/swe3wasm
+- Release: https://github.com/aloistr/swe3wasm/releases/tag/v3.2.0
+- Package provides all 107 Swiss Ephemeris 3 API functions, browser/Web Worker/Node.js support, TypeScript declarations and built-in DE441 data for 1200-2400.
+- The upstream project reports tests against the native C library and browser tests. Its own WebAssembly test report documents some small WASM-specific numerical differences and test cases not run because the WASM build has no threads. These must be considered when setting our own tolerances.
+- The WASM binary is approximately 5.4 MB. We must verify first-load behavior, service-worker caching, and offline relaunch on real mobile devices.
+- Do not load ephemeris data from a CDN. The built-in data is sufficient for 1940-2100.
+- Pin the package version exactly; do not use a floating version range.
 
-The first experimental build uses the official upstream Swiss Ephemeris 3 repository commit `893f42e8a127a5cb112dfc0e1de2d944f5afd42e` (version 3.02.00 at that commit) and Emscripten 4.0.10. The GitHub Actions workflow checks out this exact source commit and uploads a build artifact. This pin is for reproducibility, not a claim that the source commit is signed or independently audited; the GitHub commit metadata reports the commit as unsigned.
+A custom C-to-WASM bridge and Emscripten workflow were briefly created as an exploratory route, successfully built once, and then removed as superseded by the official maintained package.
 
-The bridge currently exposes only initialization, Julian Day conversion, sidereal mode, ayanamsa, geocentric calculation, error retrieval and shutdown. It does not yet expose sunrise/sunset or Panchangam boundary solvers, and it is not called by the live application.
+## Time and coordinate conventions
 
-## Current implementation update
+- Use `utc_to_jd()` for converting UTC civil instants into the UT1 and TT Julian days required by Swiss Ephemeris.
+- Functions ending in `_ut` expect UT1; functions without `_ut` generally expect TT.
+- Do not pass local clock times directly as UTC. Convert the selected Malaysia/Singapore IANA timezone to an explicit UTC instant first.
+- Use geocentric positions for Sun/Moon longitudes used by Tithi, Nakshatra, Yoga and Karana unless the agreed Drik reference explicitly specifies otherwise.
+- Use sidereal positions for traditional Panchangam divisions with a named and versioned ayanamsa. Lahiri is an initial candidate, not a final convention until checked against the chosen Drik almanac.
+- Use topocentric observer coordinates for sunrise/sunset and local rise/set events, with elevation and refraction conventions explicitly documented.
+- Preserve transition instants as UTC; format and group them in the selected location's local timezone.
 
-The repository now pins `swe3wasm@3.2.0` as a dependency and includes a smoke test covering Sun and Moon calculations at sample years from 1940 through 2100. These are range/initialization tests only, not independent accuracy tests. The test workflow installs dependencies before running the suite.
+## Browser/PWA integration requirements
 
-The app remains a static HTML/PWA with no production import of the WASM package yet. A browser bundling or asset-copy strategy is still required before the live app can use it. Keep the current calendar calculations unchanged until that integration is built and independently validated.
+The existing app is primarily a standalone `index.html` PWA and does not yet bundle npm dependencies for browser execution.
+
+Before production integration:
+1. Add a reproducible browser bundling step (for example Vite) that imports `swe3wasm` and emits the JS/WASM assets into the deployed app.
+2. Confirm the deployed WASM URL and MIME type work on GitHub Pages.
+3. Update the service worker to precache the versioned WASM and JS assets, and verify cache updates across app upgrades.
+4. Test first launch online, then airplane-mode relaunch and calculation after the initial install/cache.
+5. Test supported Android browsers and the eventual iOS delivery approach.
+6. Keep the current production calendar UI and calculation path unchanged until independent reference fixtures pass.
+
+## Reference and accuracy strategy
+
+Swiss Ephemeris 3.02.00 is based on DE441. Compare its results with JPL Horizons or another independently generated JPL reference using exactly matched:
+- UTC instant and UT1/TT conversion;
+- body and observer centre;
+- coordinate frame, ecliptic/equinox and apparent/mean convention;
+- correction flags and units.
+
+Use DE440 comparisons as a separate cross-check if useful; a DE440-vs-DE441 difference is not automatically a coding error. Horizons is for offline fixture generation, not a runtime dependency.
+
+Every accepted fixture must include exact input instant, source, retrieval date, target body, centre, frame, time scale, flags, expected value, tolerance, and licence/redistribution status. Do not use output from the app or the same WASM library as the independent expected value.
+
+## Test scope
+
+The current repository smoke tests verify:
+- the WASM package initializes and reports Swiss Ephemeris 3.02.00;
+- Sun and Moon calculations return finite normalized longitudes and speeds at sample dates distributed across 1940-2100.
+
+These are package-integration and date-range smoke tests only. They do not establish arcsecond accuracy, Drik convention correctness, Panchangam transition accuracy, sunrise accuracy, or astrology chart accuracy.
+
+Next tests must cover:
+- matched independent Sun/Moon longitude fixtures;
+- Lahiri ayanamsa and exact sidereal flags;
+- tithi, nakshatra, yoga and karana boundary solving;
+- sunrise/sunset with validated coordinates, elevation and atmospheric conventions;
+- boundary dates, local midnight, month/year transitions and timezone conversion;
+- offline first-install and subsequent relaunch.
+
+## Licensing and provenance gates
+
+- Project source is being prepared under AGPL-3.0-only. Confirm all project copyright holders have authority to license existing source and contributions under these terms.
+- Preserve the upstream Swiss Ephemeris copyright and dual-licence notice supplied with `swe3wasm`; include the package's licence text in distributed source and release materials.
+- Review third-party data, fonts, images, icons, translations and calendar content separately.
+- Provide the corresponding source, build instructions and required notices for distributed builds, and meet AGPL network-use obligations if a modified covered version is operated as a public service.
+- Complete an open-source licensing review before store publication if any ownership, compatibility or asset-rights question remains unresolved.
+
+## Release gate
+
+Do not replace the existing calendar calculations or publish claims of Drik accuracy until the browser integration is reproducible, independent reference fixtures pass, and the app passes mobile/offline testing.
