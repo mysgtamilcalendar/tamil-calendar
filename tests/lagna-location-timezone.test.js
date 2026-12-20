@@ -6,7 +6,7 @@ import vm from "node:vm";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 function extractFunction(name, nextName) {
   const start = html.indexOf("function " + name + "(");
-  const end = html.indexOf("\\nfunction " + nextName + "(", start);
+  const end = html.indexOf("\nfunction " + nextName + "(", start);
   assert.ok(start >= 0 && end > start, name + "() must exist");
   return html.slice(start, end);
 }
