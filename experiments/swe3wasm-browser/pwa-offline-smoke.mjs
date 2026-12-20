@@ -47,6 +47,24 @@ try {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 15000 });
   if (!(await page.locator("#yearSel").count())) throw new Error("Calendar year selector is missing");
   if (!(await page.locator("#monthSel option").count())) throw new Error("Calendar month options are missing");
+  const rasiReadings = await page.evaluate(() => Array.from({ length: 12 }, (_, index) =>
+    horoscopeReading(index, new Date(2026, 11, 20))
+  ));
+  const horoscopeFields = ["overview", "work", "money", "love", "health", "advice"];
+  for (const [index, reading] of rasiReadings.entries()) {
+    for (const field of horoscopeFields) {
+      if (!Array.isArray(reading[field]) || reading[field].length !== 2 ||
+          reading[field].some(value => typeof value !== "string" || !value.trim())) {
+        throw new Error(`Rasi ${index + 1} is missing bilingual ${field} guidance`);
+      }
+    }
+  }
+  for (const languageIndex of [0, 1]) {
+    const uniqueOverview = new Set(rasiReadings.map(reading => reading.overview[languageIndex]));
+    if (uniqueOverview.size !== 12) {
+      throw new Error(`Rasi overview content is repeated in language index ${languageIndex}`);
+    }
+  }
 
   await context.setOffline(true);
   const offlineLoad = await page.reload({ waitUntil: "domcontentloaded" });
