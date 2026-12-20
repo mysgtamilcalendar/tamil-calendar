@@ -5,7 +5,7 @@
     "Drik Ganita Panchangam",
     "Traditional Vakya Panchangam"
   ],
-  "status": "test-plan-only; reference fixtures and executable engine tests are not yet populated",
+  "status": "initial-swiss-wasm-smoke-tests-and-jpl-diagnostic-comparison-pass; formal independent accuracy fixtures remain pending",
   "acceptance_targets": {
     "drik_sun_moon_longitude_max_difference_arcseconds": 1,
     "panchangam_transition_max_difference_seconds": 60,
@@ -267,5 +267,27 @@
       "rights_or_permission_status"
     ],
     "rule": "Do not mark a reference comparison as passed when reference_value or provenance is missing."
+  },
+  "reference_comparison": {
+    "protocol": "docs/JPL_REFERENCE_PROTOCOL.md",
+    "results": "docs/JPL_REFERENCE_RESULTS.md",
+    "comparison_kind": "DE441 cross-implementation consistency only; not independent physical ephemeris validation",
+    "accepted_epochs": [
+      "1940-06-15 12:00 UT1",
+      "1984-10-31 12:00 UTC",
+      "2000-01-01 12:00 UTC",
+      "2026-12-20 12:00 UTC"
+    ],
+    "excluded_epochs": [
+      {
+        "date": "2050-06-15 12:00",
+        "reason": "Horizons labels future epoch UT~; future leap-second/time-scale mapping is approximate"
+      },
+      {
+        "date": "2100-06-15 12:00",
+        "reason": "Horizons labels future epoch UT~; future leap-second/time-scale mapping is approximate"
+      }
+    ],
+    "note": "The present-era raw angular residuals are diagnostic only because JPL ICRF and Swiss J2000/FK5 frames require a formal frame-bias rotation and tolerance budget before acceptance."
   }
 }
