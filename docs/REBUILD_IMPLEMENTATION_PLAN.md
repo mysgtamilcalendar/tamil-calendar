@@ -1,0 +1,99 @@
+# MY & SG CALENDAR — Rebuild Implementation Plan
+
+## Scope and release principles
+
+This document defines the rebuild sequence for the existing MY & SG CALENDAR project. The current production experience must remain recoverable through Git history. Changes are being made directly on the default `main` branch as requested; each implementation increment must be small, documented, and independently reviewable.
+
+The app must expose two distinct calculation standards:
+- **Drik Ganita Panchangam**
+- **Traditional Vakya Panchangam**
+
+Never blend the standards, silently substitute one for the other, or label unverified output as authoritative. The selected standard must be visible on Panchangam results and included in exported or shared data.
+
+## Baseline findings to address
+
+The existing single-page implementation contains simplified solar/lunar calculations, approximate sunrise and sunset values, fixed planetary mean speeds, and hard-coded calendar/festival data. The main Panchangam calculation does not currently use the requested place coordinates consistently. The service worker caches the app shell and resources after use; it does not guarantee that all calendar data is available after a clean offline install.
+
+No native Android or iOS project/build configuration was identified in the initial repository review. A web manifest alone does not produce Play Store or App Store packages.
+
+## Target architecture
+
+1. **Presentation layer** — existing calendar UI, Tamil/English localization, date navigation, region selector and explicit calculation-standard selector.
+2. **Location/time layer** — validated latitude, longitude, IANA timezone and local civil-time conversion for each supported Malaysian location and Singapore.
+3. **Drik engine** — Swiss Ephemeris candidate implementation; validate against JPL DE441/Horizons reference positions using identical epoch, frame, observer, coordinate and ayanamsa settings. Resolve Swiss Ephemeris licensing before distributing a bundled implementation.
+4. **Traditional Vakya engine** — independently implemented only after a specific, documented traditional source, edition, rules, reference location and usage permissions are established. Keep source metadata with test fixtures.
+5. **Panchangam layer** — derive Tithi, Nakshatra, Yoga, Karana and their transition instants from the selected engine's own outputs.
+6. **Daily timing layer** — calculate local sunrise/sunset and derive Rahu Kalam, Yamagandam, Kuligai and Nalla Neram from documented rules; do not use fixed clock-time approximations.
+7. **Astrology layer** — derive Rasi, Lagna, D1 and D9 from validated planetary positions and the entered birth coordinates/time. Keep horoscope interpretation rules separately testable.
+8. **Data/offline layer** — version calculation data and cache required assets/data explicitly. Clearly distinguish precomputed reference data from live calculation.
+9. **Mobile delivery layer** — evaluate a maintainable Android/iOS wrapper or native implementation after web correctness is established; test actual signed builds on devices.
+
+## Implementation sequence
+
+### Stage 0 — Repository baseline and safeguards
+- Record current default branch, key source file blob hashes and current release behavior.
+- Keep all changes on `main`, in small commits.
+- Do not remove existing UI features during engine replacement without an explicit feature migration.
+- Do not publish an unverified engine or alter the live calculation standard by default.
+
+### Stage 1 — Calculation contracts and test harness
+- Define typed input/output contracts for location, local date, instant, calculation standard and source/version metadata.
+- Add deterministic unit tests for angle normalization, sign boundaries, time conversion, sunrise-based day boundaries and transition search.
+- Add reference fixture format with provenance and licensing fields.
+- Establish reproducible comparison reports.
+
+### Stage 2 — Drik validation and integration
+- Compare Swiss Ephemeris outputs with JPL reference data over a representative date/location matrix.
+- Record ephemeris version, DE file, ayanamsa, topocentric/geocentric mode, coordinate frame, time scale and observer coordinates.
+- Select production implementation only after numerical comparison, offline feasibility, mobile compatibility and licensing review.
+- Integrate the Drik engine behind an explicit standard selector.
+
+### Stage 3 — Traditional Vakya source validation
+- Identify the exact traditional source/edition and its calculation conventions.
+- Obtain sufficient reference examples covering Tithi, Nakshatra, Yoga, Karana, Tamil month/year and daily timings.
+- Record permission/rights before storing or redistributing source-derived data.
+- Implement independently; do not derive Vakya by applying offsets to Drik results.
+- If evidence is insufficient, label the feature as under validation and do not claim exact reproduction.
+
+### Stage 4 — Regional calendar and daily timings
+- Validate coordinates and timezone for every supported location.
+- Test local sunrise/sunset, date rollover and Panchangam transitions around midnight.
+- Derive weekday timing periods from documented sunrise-based rules.
+
+### Stage 5 — Astrology and traditional matching
+- Replace fixed planetary-speed approximations with validated ephemeris positions.
+- Validate Lagna, Rasi, D1, D9, houses, retrograde status and Rahu/Ketu handling.
+- Verify birth-chart calculations use the birth location entered by the user.
+- Validate each marriage-compatibility rule against an agreed documented tradition.
+
+### Stage 6 — Calendar coverage and content
+- Validate 1940–2100 date coverage, Tamil month boundaries and year transitions.
+- Replace single-year festival and Muhurtham hard-coding with source-backed, versioned data.
+- Preserve the display rule: current year is available throughout the year; next year appears from November only. All 12 months of the current year remain accessible.
+
+### Stage 7 — Offline, accessibility and mobile readiness
+- Test first-install offline behavior, not only repeat visits after resources have been cached.
+- Audit keyboard navigation, screen-reader labels, contrast, Tamil font rendering and small-screen layouts.
+- Build and test Android and iOS packages separately.
+- Complete privacy disclosures, store assets and platform declarations before submission.
+
+## Proposed numerical acceptance targets
+
+These are engineering targets for matched reference settings, not guarantees that different almanac traditions will agree:
+- Drik Sun/Moon longitude comparison: target <= 1 arcsecond against the selected matching ephemeris/reference configuration.
+- Panchangam transition instants: target <= 60 seconds against the agreed reference for the same standard and settings.
+- Sunrise/sunset: target <= 60 seconds against the agreed location/date reference.
+- No missing, duplicated, negative-duration or internally inconsistent Panchangam intervals.
+- All comparisons must report the reference source, configuration and uncertainty; do not silently pass a test with missing reference data.
+
+## Release gates
+
+A calculation standard is production-ready only when:
+1. Its source and calculation settings are documented.
+2. Its reference fixtures have provenance and usage permission.
+3. The relevant automated tests pass.
+4. Regional and boundary-date tests pass.
+5. Offline behavior is demonstrated on a clean install.
+6. UI labels clearly identify the standard and calculation version.
+
+A store release is not approved solely because the website loads or the PWA manifest is valid.
