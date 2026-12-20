@@ -6,13 +6,16 @@
   "scripts": {
     "test": "node --test",
     "test:swiss": "node --test tests/swe3wasm.test.js",
-    "build:wasm-poc": "vite build --config experiments/swe3wasm-browser/vite.config.js"
+    "build:wasm-poc": "vite build --config experiments/swe3wasm-browser/vite.config.js",
+    "preview:wasm-poc": "vite preview --config experiments/swe3wasm-browser/vite.config.js",
+    "test:wasm-browser": "node experiments/swe3wasm-browser/browser-smoke.mjs"
   },
   "license": "AGPL-3.0-only",
   "dependencies": {
     "swe3wasm": "3.2.0"
   },
   "devDependencies": {
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "playwright": "1.66.1"
   }
 }
