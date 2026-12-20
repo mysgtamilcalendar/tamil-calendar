@@ -24,14 +24,19 @@ function parseVectors(resultText) {
   const rows = section.split(/\r?\n/);
   const records = [];
   for (let i = 0; i < rows.length; i++) {
-    const epoch = rows[i].match(/^\s*(\d+\.\d+)\s*=/);
+    const epoch = rows[i].match(/^\s*(\d+\.\d+)\s*=\s*A\.D\.\s+(\d{4})-([A-Za-z]{3})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2}\.\d+)\s+(UT1|UTC|UT~)/);
     if (!epoch) continue;
     const vectorLine = rows.slice(i + 1, i + 4).join(" ");
     const x = vectorLine.match(/X\s*=\s*([+-]?[\d.]+E[+-]\d+)/i);
     const y = vectorLine.match(/Y\s*=\s*([+-]?[\d.]+E[+-]\d+)/i);
     const z = vectorLine.match(/Z\s*=\s*([+-]?[\d.]+E[+-]\d+)/i);
     if (!x || !y || !z) throw new Error(`Could not parse JPL vector near JD ${epoch[1]}`);
-    records.push({ jd_ut: Number(epoch[1]), vector_au: [Number(x[1]), Number(y[1]), Number(z[1])] });
+    const months = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+    records.push({
+      jd_ut: Number(epoch[1]),
+      epoch: { year: Number(epoch[2]), month: months[epoch[3]], day: Number(epoch[4]), hour: Number(epoch[5]), minute: Number(epoch[6]), second: Number(epoch[7]), scale_label: epoch[8] },
+      vector_au: [Number(x[1]), Number(y[1]), Number(z[1])]
+    });
   }
   if (!records.length) throw new Error("No JPL vector rows parsed");
   return records;
@@ -50,7 +55,18 @@ for (const body of raw.bodies) {
   if (bodyId === null) throw new Error(`Unsupported body: ${body.body}`);
   const references = parseVectors(body.response.result);
   for (const reference of references) {
-    const calculated = swe.calc_ut(reference.jd_ut, bodyId, flags);
+    let calculationJdUt = reference.jd_ut;
+    let timeAlignment = "direct Horizons JDUT";
+    if (reference.epoch.scale_label === "UTC") {
+      const utc = reference.epoch;
+      const converted = swe.utc_to_jd(utc.year, utc.month, utc.day, utc.hour, utc.minute, utc.second, swe.SE_GREG_CAL);
+      if (converted.retflag === swe.ERR) throw new Error(`UTC-to-UT1 conversion failed at JD ${reference.jd_ut}: ${converted.serr}`);
+      calculationJdUt = converted.dret[1];
+      timeAlignment = "Swiss utc_to_jd UTC-to-UT1 conversion";
+    } else if (reference.epoch.scale_label === "UT~") {
+      timeAlignment = "future UT~ approximation; do not accept as a strict timing fixture";
+    }
+    const calculated = swe.calc_ut(calculationJdUt, bodyId, flags);
     if (calculated.retflag === swe.ERR) {
       throw new Error(`Swiss Ephemeris error for ${body.body} at JD ${reference.jd_ut}: ${calculated.serr}`);
     }
@@ -58,7 +74,10 @@ for (const body of raw.bodies) {
     const delta = vector.map((value, i) => value - reference.vector_au[i]);
     results.push({
       body: body.body,
-      jd_ut: reference.jd_ut,
+      jpl_jdut_label: reference.jd_ut,
+      jpl_epoch: reference.epoch,
+      swiss_calculation_jd_ut: calculationJdUt,
+      time_alignment: timeAlignment,
       jpl_icrf_vector_au: reference.vector_au,
       swiss_j2000_equatorial_vector_au: vector,
       vector_difference_au: delta,
