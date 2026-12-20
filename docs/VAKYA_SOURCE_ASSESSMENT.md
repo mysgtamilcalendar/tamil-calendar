@@ -2,7 +2,7 @@
 
 Prepared: 2026-12-20
 
-Status: **historical computational source identified; production Vakya implementation remains blocked on edition-specific rules, sample values and rights review.**
+Status: **historical computational source and a contemporary Malaysia/Singapore paired Vakya+Drik almanac identified; production Vakya implementation remains blocked on exact edition rules and reuse permission.**
 
 ## Primary computational source identified
 
@@ -36,6 +36,15 @@ https://asianethnology.org/article/154583-chanting-horoscopic-narratives-explori
 A public modern reference page reports that its own Vakya engine is checked against a named printed Vakya almanac for 2026-27. This is a useful lead for identifying a benchmark edition, not permission to copy its calculations, data or text:
 https://www.epanchang.com/vakya-panchangam-calendar
 
+## Contemporary Malaysia/Singapore reference candidate
+
+The 2026-2027 Parabhava edition of Kannan Panchangam is publicly available at:
+https://kannanpanchangam.com/download/2382/
+
+Its contents list a separate Vakya Panchangam section on pages 18-41 and a separate Drikkanita section on pages 74-97. The introduction says the almanac is calculated for Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise; it defines the Tamil date as sunrise-to-next-sunrise and presents Tithi/Nakshatra ending times separately by method.
+
+This is a useful contemporary reference candidate for a Malaysia/Singapore app, but it does not replace the need to document the exact Vakya lineage, tables, constants, adaptations and local-day conventions. The PDF's public availability does not grant permission to transcribe or redistribute its tables, text or numeric values. The publisher's reuse permission and computational details must be confirmed before the app adopts it as a formal benchmark or production authority.
+
 ## Required before coding
 
 1. Select the exact Vakya lineage and printed almanac edition to reproduce.
@@ -47,4 +56,4 @@ https://www.epanchang.com/vakya-panchangam-calendar
 
 ## Current decision
 
-The 1962 critical edition is a primary research reference, not yet a production specification. Continue the Drik engine independently. Keep the Vakya implementation blocked until an exact edition and its rules/rights are established.
+The 1962 critical edition is a primary research reference, not yet a production specification. The Kannan 2026-2027 Parabhava almanac is a promising contemporary Malaysia/Singapore paired reference, but its exact Vakya adaptations and reuse rights remain unconfirmed. Continue the Drik engine independently. Keep Vakya implementation blocked until an exact edition, rules and rights are established.
