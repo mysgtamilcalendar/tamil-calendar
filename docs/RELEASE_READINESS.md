@@ -9,7 +9,7 @@ This tracker covers the eight major release stages. A stage is complete only whe
 | 1 | Sunrise validation | **136-event comparison passed; provenance review open** | 17 locations × 4 dates; 136 events compared; max rounded-minute difference 1 minute; coordinate/elevation, reference reuse and Hindu middle-limb validation still open |
 | 2 | Drik Panchangam validation | **In progress** | Independent Sun/Moon longitude and tithi/nakshatra/yoga/karana transition fixtures; Lahiri and time-scale conventions verified |
 | 3 | Traditional Vakya validation | **Blocked on source specification and written rights** | Exact edition/lineage, computational constants, sunrise/day rules and written reuse permission; independent engine and fixtures |
-| 4 | Calendar content verification | **Pending** | Tamil month/date, festival/vrat, muhurtham, Rashi/Lagna, Malaysia/Singapore differences and year-visibility rules verified |
+| 4 | Calendar content verification | **Audit started; major data coverage gap found** | Tamil month/date, festival/vrat, muhurtham, Rashi/Lagna, Malaysia/Singapore differences and year-visibility rules verified |
 | 5 | Mobile and offline testing | **Pending** | Android/iOS device matrix, offline first launch and repeat launch, cache/update and accessibility checks |
 | 6 | Legal and technical release checks | **Pending** | Swiss Ephemeris AGPL obligations, third-party data rights, notices, privacy, security and production build reviewed |
 | 7 | Store submission preparation | **Pending** | Android/iOS bundles, signing, icons, screenshots, descriptions, privacy declarations and store metadata |
@@ -40,6 +40,14 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
 ## Stage 3 current evidence
 
 `docs/VAKYA_SOURCE_ASSESSMENT.md` identifies the 1962 critical edition of Vākyakaraṇa and contemporary Kannan Panchangam editions for Malaysia/Singapore. It records that the exact contemporary computational rules and written reuse permission remain unconfirmed. Vakya implementation must remain blocked until these gates are satisfied; Drik output must never be substituted for Vakya.
+
+
+## Stage 4 current evidence and gap
+
+- The November-only next-year visibility rule has automated regression coverage; the full 12-month year navigation still needs end-to-end UI verification.
+- All 17 location Panchangam JSON files currently contain only 1–31 December 2026. A new automated test checks that month and verifies each file's coordinates and timezone against the location registry.
+- The embedded 2026 festival dataset has a limited coverage test; it is not a permission-cleared, comprehensive 1940–2100 festival/observance dataset. The standalone `data/festivals.json` file is empty.
+- This means Stage 4 is not complete. Do not present the current one-month data bundle as full-year or multi-year Panchangam coverage.
 
 ## Production protection
 
