@@ -59,3 +59,27 @@ test("next-boundary solver handles the 360-to-0 degree wrap", async () => {
   assert.ok(Math.abs(boundary.secondsUntilBoundary - expectedSeconds) <= 0.2);
   assert.ok(boundary.targetAngle < 1e-9 || boundary.targetAngle > 360 - 1e-9);
 });
+
+
+test("Drik boundary solver remains finite across the supported 1940-2100 date span", async () => {
+  const swe = await initSwe3();
+  const samples = [
+    [1940, 1, 1], [1955, 6, 15], [1970, 12, 31], [1984, 7, 15],
+    [2000, 1, 1], [2010, 6, 30], [2026, 12, 20], [2040, 2, 29],
+    [2050, 6, 15], [2075, 9, 1], [2100, 12, 31]
+  ];
+
+  for (const [year, month, day] of samples) {
+    const jdUt1 = swe.julday(year, month, day, 12, swe.SE_GREG_CAL);
+    const result = calculateDrikPanchangamBoundaries(swe, jdUt1, { toleranceSeconds: 0.5 });
+
+    for (const key of ["tithi", "nakshatra", "yoga", "karana"]) {
+      const boundary = result.boundaries[key];
+      assert.ok(Number.isFinite(boundary.boundaryJdUt1), `${key} boundary must be finite for ${year}-${month}-${day}`);
+      assert.ok(boundary.boundaryJdUt1 > jdUt1, `${key} boundary must be in the future for ${year}-${month}-${day}`);
+      assert.ok(boundary.secondsUntilBoundary > 0 && boundary.secondsUntilBoundary <= 3 * 86400);
+      assert.equal(boundary.currentIndex, result.indices[key]);
+      assert.equal(boundary.nextIndex, (result.indices[key] + 1) % ({ tithi: 30, nakshatra: 27, yoga: 27, karana: 60 })[key]);
+    }
+  }
+});
