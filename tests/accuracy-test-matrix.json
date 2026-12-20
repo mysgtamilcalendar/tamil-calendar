@@ -119,7 +119,9 @@
         "equinox",
         "solstice",
         "high-latitude/timezone edge cases"
-      ]
+      ],
+      "status": "15 astronomical sunrise/sunset location-date comparisons against USNO completed within proposed 60-second target; Hindu Panchangam sunrise validation remains pending",
+      "results": "docs/USNO_SUNRISE_RESULTS.md"
     },
     {
       "id": "TIME-001",
@@ -361,9 +363,33 @@
       "input validation"
     ],
     "pending": [
-      "USNO astronomical sunrise/sunset reference fixtures",
       "licensed edition-matched Drik Hindu-rising reference",
-      "all supported locations"
-    ]
+      "denser date sampling and boundary-day tests",
+      "all supported locations and confirmed coordinates"
+    ],
+    "reference_comparison": {
+      "reference": "US Naval Observatory Astronomical Applications API v4.0.1",
+      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573482978",
+      "artifact_id": 17344168855,
+      "artifact_name": "usno-swiss-sunrise-comparison",
+      "sample_count": 15,
+      "locations": [
+        "Penang",
+        "Kuala Lumpur",
+        "Kota Kinabalu",
+        "Kuching",
+        "Singapore"
+      ],
+      "dates": [
+        "2026-03-20",
+        "2026-06-21",
+        "2026-12-20"
+      ],
+      "max_absolute_sunrise_difference_seconds": 29,
+      "max_absolute_sunset_difference_seconds": 32,
+      "proposed_threshold_seconds": 60,
+      "status": "all sampled model-to-model comparisons within proposed threshold",
+      "limitation": "USNO events are rounded to the nearest minute; this does not certify actual observed sunrise or Hindu Panchangam sunrise."
+    }
   }
 }
