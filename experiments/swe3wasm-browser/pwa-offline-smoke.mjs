@@ -115,6 +115,12 @@ try {
   if (!offlineLoad?.ok()) throw new Error(`Offline navigation did not return a successful cached response: ${offlineLoad?.status()}`);
   await page.locator("#tab-calendar").waitFor({ state: "attached" });
   if (!(await page.locator("#yearSel").count())) throw new Error("Calendar did not restore offline");
+  for (const tab of ["calendar", "lagna", "horo", "panch", "fest", "baby", "marriage", "settings"]) {
+    await page.click(`#b-${tab}`);
+    if (!(await page.locator(`#tab-${tab}`).isVisible())) {
+      throw new Error(`Offline tab ${tab} did not become visible`);
+    }
+  }
   if (errors.length) throw new Error(`App JavaScript errors: ${errors.join("; ")}`);
   console.log("PASS — app shell installed, service worker controlled the page, and offline reload restored the calendar.");
   await context.setOffline(false);
