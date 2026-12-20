@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/usno-reference-acquisition.yml'
       - 'scripts/acquire-usno-sunrise-references.mjs'
+      - 'scripts/compare-usno-sunrise-references.mjs'
       - 'scripts/usno-time-normalization.mjs'
       - 'tests/fixtures/usno-sunrise-reference-request-matrix.json'
   pull_request:
@@ -34,6 +35,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Acquire raw USNO sunrise/sunset responses
         run: node scripts/acquire-usno-sunrise-references.mjs
+      - name: Compare all 136 events against Swiss Ephemeris
+        run: node scripts/compare-usno-sunrise-references.mjs artifacts/usno-sunrise-reference-responses.json
       - name: Upload raw responses for review
         uses: actions/upload-artifact@v4
         with:
