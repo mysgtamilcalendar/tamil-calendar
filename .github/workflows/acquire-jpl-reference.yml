@@ -8,6 +8,7 @@ on:
       - 'scripts/compare-jpl-reference.mjs'
       - 'scripts/fetch-de440-reference.py'
       - 'scripts/compare-de440-reference.mjs'
+      - 'scripts/frame-bias-iau2000.mjs'
       - '.github/workflows/acquire-jpl-reference.yml'
 
 permissions:
