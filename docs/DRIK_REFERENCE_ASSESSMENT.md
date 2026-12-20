@@ -1,6 +1,6 @@
 # Drik Ganita reference-source assessment
 
-Status: **a specific 2026-2027 Malaysia/Singapore paired Vakya + Drik almanac has now been identified as the strongest candidate; production authority and reuse permissions are not yet approved.**
+Status: **multiple Malaysia/Singapore paired Vakya + Drik almanacs have been identified; no production authority or reuse permission is approved yet.**
 
 ## 1. Kannan Panchangam — strongest regional reference lead
 
@@ -8,25 +8,19 @@ The publisher's website states that Kannan Panchangam has been published for Mal
 
 The same site now describes a 2027 world-city calendar with location-specific sunrise, sunset and local time-zone calculations. This may represent a newer edition or expanded product, so the exact 2026/2027 edition and its location rules need to be confirmed rather than assuming the older Kuala Lumpur-sunrise method still applies.
 
-Why it is useful:
-- specifically intended for Malaysian and Singaporean Tamil calendar users;
-- explicitly separates Vakya and Drik/Thiru Ganita;
-- potentially provides a paired reference for both of this app's requested standards.
+Publisher: https://kannanpanchangam.com/
 
-Open questions:
-- exact edition, city coverage and whether the 2027 city-specific approach applies to both Vakya and Drik;
-- sunrise convention (upper edge or middle limb), elevation and coordinates;
-- time-scale, ayanamsa, tithi/nakshatra boundary and local-day rules;
-- permission to use its values as fixtures or reproduce any content.
+## 2. Identified paired editions
 
-Publisher page: https://kannanpanchangam.com/
+Publisher-hosted English editions with both calculation methods on their covers:
 
-## 2. Kannan Panchangam 2026-2027 Parabhava edition — concrete paired reference
+| Edition | Verified details | Source |
+|---|---|---|
+| 2020-2021 Sarvari | Vakkiyam + Dhirukkanitham; cast for Malaysia Time | https://kannanpanchangam.com/wp-content/uploads/2023/12/KP20-21-Sarvari.pdf |
+| 2024-2025 Kurothi | Vakkiyam + Dhirukkanitham; cast for Malaysia and Singapore Time | https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf |
+| 2026-2027 Parabhava | Separate Vakya and Drik sections; Malaysian Standard Time; Kuala Lumpur baseline described in introduction | https://kannanpanchangam.com/download/2382/ |
 
-A publicly accessible 176-page English edition is available:
-https://kannanpanchangam.com/download/2382/
-
-Its contents identify separate calculation sections:
+The 2026-2027 edition's contents identify:
 - Vakya Panchangam: pages 18-41.
 - Drikkanita Panchangam: pages 74-97.
 - Kuala Lumpur sunrise-difference table: page 169.
@@ -35,12 +29,7 @@ Its contents identify separate calculation sections:
 
 The introduction says the almanac is calculated in Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise. It defines the Tamil date as sunrise-to-next-sunrise and explains that Tithi and Nakshatra ending times are printed as clock times. It also states that Drik and Vakya are presented separately.
 
-This is now the strongest paired benchmark candidate for the app's two requested standards. Important limitations:
-- the base almanac uses Kuala Lumpur as its reference; city-specific daily sunrise/sunset and auspicious-time rules need careful interpretation;
-- the sunrise convention (upper edge or middle limb), elevation policy, ephemeris, ayanamsa and detailed computational settings are not fully specified in the extracted introduction;
-- the public PDF is not an explicit licence to copy tables, text or data into the app or repository.
-
-Do not commit its numeric values as fixtures or reproduce its contents until the publisher's reuse permission and exact calculation settings are confirmed.
+The 2020-2021 and 2024-2025 editions are useful additional historical comparison candidates. Differences across editions must be investigated rather than assumed to be calculation errors: the publisher may have revised constants, conventions, corrections or presentation.
 
 ## 3. Drik Panchang — useful digital Thiru Ganita benchmark
 
@@ -65,7 +54,7 @@ Its Kuala Lumpur page describes Swiss Ephemeris with Lahiri ayanamsa and city-sp
 
 Reference: https://drikganita.com/cities/kuala-lumpur/tamil-panchangam
 
-## 5. Proposed reference acceptance procedure
+## 5. Reference acceptance procedure
 
 Before accepting a Drik reference fixture:
 
@@ -73,9 +62,9 @@ Before accepting a Drik reference fixture:
 2. Record whether the arithmetic is Thiru Ganita/Drik and the selected ayanamsa.
 3. Record sunrise definition (Edge or Middle Limb), elevation policy, coordinates, timezone and day-assignment rule.
 4. Obtain examples covering Sun/Moon longitude, Tithi, Nakshatra, Yoga, Karana, sunrise/sunset, and transitions close to sunrise.
-5. Record whether fixture values may be stored in this repository and redistributed in the app. Public visibility alone is not treated as a licence.
+5. Obtain written permission specifying whether benchmark values may be stored in this repository, used in automated tests and redistributed in the app. Public visibility alone is not treated as a licence.
 6. Keep Vakya fixtures and calculations separate from Drik fixtures and calculations.
 
 ## Current decision
 
-No candidate is yet approved as the production authority. The 2026-2027 Kannan Panchangam Parabhava edition is the strongest paired Malaysia/Singapore reference candidate for Vakya and Drik. Drik Panchang is a useful additional digital Thiru Ganita benchmark. The live app remains unchanged until an edition and its calculation conventions are confirmed.
+No candidate is yet approved as the production authority. Kannan Panchangam 2020-2021, 2024-2025 and 2026-2027 are useful paired Malaysia/Singapore reference candidates. Drik Panchang is an additional public digital Thiru Ganita benchmark. Exact calculation conventions and reuse rights remain unconfirmed. The live app remains unchanged until an edition and its calculation conventions are confirmed.
