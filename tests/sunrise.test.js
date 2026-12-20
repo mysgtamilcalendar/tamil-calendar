@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import initSwe3 from "swe3wasm";
 import { calculateSolarEvents } from "../src/astro/sunrise.js";
 
-test("calculates separate astronomical and Panchangam solar events for Penang", async () => {
+test("calculates distinct upper-limb and Hindu middle-limb solar events for Penang", async () => {
   const swe = await initSwe3();
   const result = calculateSolarEvents(swe, "2026-12-20", {
     latitude: 5.4164,
@@ -21,12 +21,11 @@ test("calculates separate astronomical and Panchangam solar events for Penang", 
     assert.ok(result[convention].sunrise.jdUt1 < result[convention].sunset.jdUt1);
   }
 
-  // Astronomical upper-limb sunrise occurs before the Hindu centre crossing;
-  // astronomical upper-limb sunset occurs after the Hindu centre crossing.
+  // Apparent upper-limb sunrise is earlier; apparent upper-limb sunset is later.
   assert.ok(result.astronomicalUpperLimb.sunrise.jdUt1 < result.hinduMiddleLimb.sunrise.jdUt1);
-  assert.ok(result.hinduMiddleLimb.sunset.jdUt1 < result.astronomical.sunset.jdUt1);
-  assert.ok(result.hinduMiddleLimb.sunrise.jdUt1 - result.astronomical.sunrise.jdUt1 > 30 / 86400);
-  assert.ok(result.astronomical.sunset.jdUt1 - result.Hindu middle-limb.sunset.jdUt1 > 30 / 86400);
+  assert.ok(result.hinduMiddleLimb.sunset.jdUt1 < result.astronomicalUpperLimb.sunset.jdUt1);
+  assert.ok(result.hinduMiddleLimb.sunrise.jdUt1 - result.astronomicalUpperLimb.sunrise.jdUt1 > 30 / 86400);
+  assert.ok(result.astronomicalUpperLimb.sunset.jdUt1 - result.hinduMiddleLimb.sunset.jdUt1 > 30 / 86400);
 });
 
 test("handles historical dates and Singapore IANA local-time conversion", async () => {
@@ -37,8 +36,8 @@ test("handles historical dates and Singapore IANA local-time conversion", async 
     elevationMeters: 10,
     timeZone: "Asia/Kuala_Lumpur"
   });
-  assert.equal(historical.astronomical.sunrise.localDate, "1940-06-15");
-  assert.equal(historical.panchangam.sunset.localDate, "1940-06-15");
+  assert.equal(historical.astronomicalUpperLimb.sunrise.localDate, "1940-06-15");
+  assert.equal(historical.hinduMiddleLimb.sunset.localDate, "1940-06-15");
 
   const singapore = calculateSolarEvents(swe, "2026-12-20", {
     latitude: 1.3521,
@@ -46,8 +45,8 @@ test("handles historical dates and Singapore IANA local-time conversion", async 
     elevationMeters: 15,
     timeZone: "Asia/Singapore"
   });
-  assert.equal(singapore.astronomical.sunrise.localDate, "2026-12-20");
-  assert.equal(singapore.panchangam.sunset.localDate, "2026-12-20");
+  assert.equal(singapore.astronomicalUpperLimb.sunrise.localDate, "2026-12-20");
+  assert.equal(singapore.hinduMiddleLimb.sunset.localDate, "2026-12-20");
 });
 
 test("rejects invalid dates, coordinates and time zones", async () => {
