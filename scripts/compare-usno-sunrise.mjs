@@ -93,14 +93,32 @@ const valid = report.samples.every((sample) =>
   Number.isFinite(sample.sunriseDifferenceSeconds) &&
   Number.isFinite(sample.sunsetDifferenceSeconds)
 );
-report.status = valid ? "comparison-data-collected-review-required" : "incomplete-reference-data";
+const maximumAbsoluteSunriseDifferenceSeconds = Math.max(...report.samples.map((x) => Math.abs(x.sunriseDifferenceSeconds ?? Infinity)));
+const maximumAbsoluteSunsetDifferenceSeconds = Math.max(...report.samples.map((x) => Math.abs(x.sunsetDifferenceSeconds ?? Infinity)));
+const withinProposedTarget = valid &&
+  maximumAbsoluteSunriseDifferenceSeconds <= 60 &&
+  maximumAbsoluteSunsetDifferenceSeconds <= 60;
+report.acceptance = {
+  proposedMaximumDifferenceSeconds: 60,
+  maximumAbsoluteSunriseDifferenceSeconds,
+  maximumAbsoluteSunsetDifferenceSeconds,
+  withinProposedTarget,
+  interpretation: "Sampled model-to-model comparison only; USNO output is rounded to the nearest minute and does not certify observed atmospheric sunrise or Panchangam Hindu rising."
+};
+report.status = !valid
+  ? "incomplete-reference-data"
+  : withinProposedTarget
+    ? "sampled-comparison-within-proposed-60-second-target-review-required"
+    : "sampled-comparison-exceeds-proposed-60-second-target-review-required";
 await fs.mkdir("artifacts/usno-sunrise", { recursive: true });
 await fs.writeFile("artifacts/usno-sunrise/comparison.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({
   status: report.status,
   sampleCount: report.samples.length,
-  maximumAbsoluteSunriseDifferenceSeconds: Math.max(...report.samples.map((x) => Math.abs(x.sunriseDifferenceSeconds ?? 0))),
-  maximumAbsoluteSunsetDifferenceSeconds: Math.max(...report.samples.map((x) => Math.abs(x.sunsetDifferenceSeconds ?? 0))),
+  maximumAbsoluteSunriseDifferenceSeconds,
+  maximumAbsoluteSunsetDifferenceSeconds,
+  proposedThresholdSeconds: 60,
+  withinProposedTarget,
   output: "artifacts/usno-sunrise/comparison.json",
   samples: report.samples.map(({ location, date, usnoSunrise, swissSunrise, sunriseDifferenceSeconds, usnoSunset, swissSunset, sunsetDifferenceSeconds }) => ({
     location: location.name, date, usnoSunrise, swissSunrise, sunriseDifferenceSeconds,
