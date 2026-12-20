@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fetch independent USNO one-day rise/set responses for the initial MY & SG
- * CALENDAR reference matrix. Raw responses are written locally only; review
+ * Fetch independent USNO one-day rise/set responses for the full MY & SG
+ * CALENDAR location matrix. Raw responses are written locally only; review
  * source terms before committing or redistributing provider data.
  *
  * Usage:
