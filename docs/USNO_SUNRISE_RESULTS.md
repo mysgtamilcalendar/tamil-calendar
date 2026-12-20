@@ -65,13 +65,13 @@ Maximum absolute difference by location (Swiss time minus USNO time):
 - Maximum absolute sunset difference: **32 seconds**.
 - All sampled differences are within the proposed 60-second engineering target.
 
-This is a successful **sampled model-to-model comparison**, not a blanket accuracy certification. USNO output is minute-rounded and USNO cautions that actual observed sunrise/set may differ by a minute or more due to atmospheric conditions and local topography. It does not validate the Hindu Panchangam centre-of-disc/no-refraction sunrise convention.
+This is a successful **sampled model-to-model comparison**, not a blanket accuracy certification. USNO output is minute-rounded and USNO cautions that actual observed sunrise/set may differ by a minute or more due to atmospheric conditions and local topography. It does not validate the separate Hindu middle-limb (centre-of-disc/no-refraction) convention. Drik Panchang's published utility displays both Edge and Middle Limb and identifies Edge as its current default; this is a benchmark lead only, not confirmation that the selected Drik Ganita reference for this app uses the same setting.
 
 ## Remaining gates
 
 1. Add dense samples around sunrise, date-rollover and Panchangam transition boundaries; current coordinate values still need independent verification.
 2. Confirm the final elevation and atmospheric settings expected for calendar display.
-3. Obtain an edition-matched Drik reference for Hindu Panchangam sunrise and compare transition-day assignment.
+3. Confirm the exact Drik Ganita reference sunrise convention (upper edge or middle limb), then obtain edition-matched values and compare transition-day assignment.
 4. Validate all supported location coordinates and timezone identifiers.
 5. Keep the isolated engine out of the production calendar until the reference and boundary gates are complete.
 
