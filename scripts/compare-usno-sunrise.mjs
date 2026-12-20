@@ -88,7 +88,7 @@ for (const location of locations) {
     });
     const usnoSunrise = findPhenomenon(sun.sundata, /rise/i);
     const usnoSunset = findPhenomenon(sun.sundata, /set/i);
-    const swissSunrise = secondsOfLocalTime(candidate.astronomical.sunrise.localTime);
+    const swissSunrise = secondsOfLocalTime(candidate.astronomicalUpperLimb.sunrise.localTime);
     const swissSunset = secondsOfLocalTime(candidate.astronomical.sunset.localTime);
 
     report.samples.push({
