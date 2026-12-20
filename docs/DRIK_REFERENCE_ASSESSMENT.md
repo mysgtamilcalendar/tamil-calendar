@@ -68,3 +68,19 @@ Before accepting a Drik reference fixture:
 ## Current decision
 
 No candidate is yet approved as the production authority. Kannan Panchangam 2020-2021, 2024-2025 and 2026-2027 are useful paired Malaysia/Singapore reference candidates. Drik Panchang is an additional public digital Thiru Ganita benchmark. Exact calculation conventions and reuse rights remain unconfirmed. The live app remains unchanged until an edition and its calculation conventions are confirmed.
+
+## Additional verified archive coverage (20 December 2026)
+
+The publisher's archive page https://kannanpanchangam.com/panchangam/ lists the English editions:
+- 2021-2022 Pilava: https://kannanpanchangam.com/download/1590/
+- 2022-2023 Subakiruthu: https://kannanpanchangam.com/download/1596/
+- 2023-2024 Sobakiruthu: https://kannanpanchangam.com/download/1605/
+- 2024-2025 Kurothi: https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A9%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf
+- 2025-2026 Vishvavasu: https://kannanpanchangam.com/download/1617/
+- 2026-2027 Parabhava: https://kannanpanchangam.com/download/2382/
+
+The 2025-2026 Vishvavasu PDF is 160 pages. Its index lists Vakya matters on pages 12-35 and Drikkanitha matters on pages 48-71, plus Malaysian city coordinates on pages 145-146 and sunrise/sunset tables on pages 148-149. Its introduction identifies Malaysian Standard Time and a Kuala Lumpur location/sunrise baseline, with Tamil date sunrise-to-next-sunrise. This is a particularly useful full-year paired candidate for a Malaysia-focused validation set.
+
+The 2024-2025 cover confirms Vakkiyam + Dhirukkanitham and Malaysia/Singapore time, but its internal section pagination has not been independently verified here. Do not reuse the 2025-2026 page numbers for it.
+
+Older archive links are publisher-listed, but the linked PDF content for the 2021-2022 through 2023-2024 English editions was not fully inspected in this pass. Treat their exact content/settings as unverified until opened and checked.
