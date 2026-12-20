@@ -1,4 +1,4 @@
-name: Acquire and compare JPL Horizons reference data
+name: Acquire JPL reference data and compare DE440/DE441
 
 on:
   workflow_dispatch:
@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/fetch-jpl-reference.mjs'
       - 'scripts/compare-jpl-reference.mjs'
+      - 'scripts/fetch-de440-reference.py'
+      - 'scripts/compare-de440-reference.mjs'
       - '.github/workflows/acquire-jpl-reference.yml'
 
 permissions:
@@ -27,12 +29,24 @@ jobs:
         run: node scripts/fetch-jpl-reference.mjs artifacts/jpl-horizons-reference.json
       - name: Compare Swiss Ephemeris vectors with JPL
         run: node scripts/compare-jpl-reference.mjs artifacts/jpl-horizons-reference.json artifacts/jpl-horizons-comparison.json
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install DE440 reference tooling
+        run: python -m pip install --disable-pip-version-check skyfield
+      - name: Fetch direct DE440s kernel reference vectors
+        run: python scripts/fetch-de440-reference.py
+      - name: Compare Swiss DE441 calculations with DE440s
+        run: node scripts/compare-de440-reference.mjs
       - name: Upload raw and comparison reports
         uses: actions/upload-artifact@v4
         with:
-          name: jpl-horizons-reference-and-comparison
+          name: jpl-de440-de441-reference-comparisons
           path: |
             artifacts/jpl-horizons-reference.json
             artifacts/jpl-horizons-comparison.json
+            artifacts/de440-reference.json
+            artifacts/de440-comparison.json
           if-no-files-found: error
           retention-days: 30
