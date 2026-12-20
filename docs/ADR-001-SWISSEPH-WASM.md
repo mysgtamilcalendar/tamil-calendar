@@ -69,7 +69,7 @@ The current repository smoke tests verify:
 - the WASM package initializes and reports Swiss Ephemeris 3.02.00;
 - Sun and Moon calculations return finite normalized longitudes and speeds at sample dates distributed across 1940-2100;
 - the isolated Vite browser bundle builds successfully and contains the expected JavaScript and WebAssembly assets;
-- headless Chromium loads the built page, instantiates the WASM module, calculates Lahiri sidereal Sun and Moon longitudes, checks the reported Swiss Ephemeris version, and fails on page errors.
+- headless Chromium and WebKit load the built page, instantiate the WASM module, calculate Lahiri sidereal Sun and Moon longitudes, check the reported Swiss Ephemeris version, and fail on page errors.
 
 These are package-integration and date-range smoke tests only. They do not establish arcsecond accuracy, Drik convention correctness, Panchangam transition accuracy, sunrise accuracy, or astrology chart accuracy.
 
@@ -92,3 +92,8 @@ Next tests must cover:
 ## Release gate
 
 Do not replace the existing calendar calculations or publish claims of Drik accuracy until the browser integration is reproducible, independent reference fixtures pass, and the app passes mobile/offline testing.
+
+
+### Browser runtime result — 20 December 2026
+
+The isolated browser smoke test passed in both headless Chromium and WebKit (workflow run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575730663). Each engine loaded the Vite-served bundle, initialized Swiss Ephemeris 3.02.00, produced finite Lahiri sidereal Sun and Moon longitudes, and reported no page errors. This is a cross-engine runtime proof for the isolated test page only; it is not yet a GitHub Pages deployment, mobile-device, offline-first-launch, accuracy-fixture, or live-calendar integration test.
