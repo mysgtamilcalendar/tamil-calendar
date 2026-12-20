@@ -101,7 +101,7 @@ const report = {
     jpl_frame: "ICRF",
     jpl_correction: "geometric; no corrections",
     swiss_flags: flags,
-    time_alignment: "Swiss calc_ut uses the exact JDUT epoch printed in the JPL Horizons vector table"
+    time_alignment: "UT1 rows use printed JDUT; UTC rows are converted to UT1 with Swiss utc_to_jd; future UT~ rows remain approximate and are not strict acceptance fixtures"
   },
   caveats: [
     "Swiss Ephemeris 3.02.00 and Horizons both use DE441 for these bodies.",
