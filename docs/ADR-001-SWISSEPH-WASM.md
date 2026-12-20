@@ -1,0 +1,65 @@
+# Architecture decision: Swiss Ephemeris 3 for the browser app
+
+Status: **Accepted for a proof-of-concept; production integration is not yet approved.**
+
+Date: 2026-12-20
+
+## Context
+
+MY & SG CALENDAR is currently a static browser application hosted on GitHub Pages and intended to work as an installable/offline PWA. The requested supported calendar range is 1940-2100.
+
+The project selected the Swiss Ephemeris AGPL route. The official Swiss Ephemeris 3 source repository states that its built-in planetary ephemeris covers 1200 CE through 2400 CE, based on JPL DE441. Therefore the requested 1940-2100 range falls within the built-in ephemeris range and does not require downloading the 51 extended-range files.
+
+## Binding evaluation
+
+### Official Node.js binding: `swisseph3`
+
+Repository: https://github.com/aloistr/nse3
+
+- Official Node.js binding for Swiss Ephemeris 3.
+- Native Node N-API addon, with native build/prebuild requirements.
+- Includes built-in DE441 ephemeris for 1200-2400 CE.
+- Appropriate for Node-based fixture generation, reference calculations and server-side tooling.
+- Not suitable as a direct dependency in the existing browser-only GitHub Pages app.
+
+### Third-party browser binding: `@swisseph/browser`
+
+Repository: https://github.com/swisseph-js/swisseph
+
+- Provides a browser WebAssembly API and an AGPL licence declaration.
+- Its documentation describes an optional ephemeris-file download from a CDN and a built-in Moshier fallback.
+- The reviewed package metadata does not establish that its WASM binary is built from the official Swiss Ephemeris 3 source or that it embeds the official SE3 built-in DE441 data.
+- Do not integrate it until source provenance, upstream version, build reproducibility, data origin, AGPL notices and numerical outputs have been independently verified.
+
+### Recommended browser integration
+
+Build a small WebAssembly module from the official `aloistr/swisseph3` C source using a pinned Emscripten toolchain, with a deliberately narrow C API for the app.
+
+- Keep the browser runtime offline; no CDN ephemeris downloads.
+- Use the official built-in SE3 planetary data for 1940-2100.
+- Expose only the functions needed for Julian day conversion, Sun/Moon positions, sidereal mode/ayanamsa, and rise/set calculations.
+- Keep all calculation settings explicit: time scale, flags, geocentric/topocentric centre, zodiac, ayanamsa and observer coordinates.
+- Keep the existing production calendar UI and calculation path untouched until the WASM engine passes the independent fixtures.
+- Retain a Node-based test/fixture tool using the official `swisseph3` binding where useful, but do not ship the Node native addon inside the browser PWA.
+
+## Important calculation and accuracy note
+
+Swiss Ephemeris 3 is based on JPL DE441. The reference suite should compare against JPL Horizons using explicitly matched time scales, coordinate frames, observer centre, correction flags and units. A second comparison against DE440 can help quantify differences for the 1940-2100 interval, but a DE440-vs-DE441 difference must not be misreported as a coding error.
+
+The ephemeris engine alone does not define the Drik Panchangam convention. Ayanamsa, apparent/mean longitude convention, sunrise boundary, and local-day rules must still be agreed and documented.
+
+## Licensing and provenance gates
+
+Before bundling or publishing the WASM module:
+
+1. Pin an exact official Swiss Ephemeris 3 source commit/release and verify its upstream licence notice.
+2. Pin Emscripten version and exact build flags; preserve build scripts.
+3. Verify the output contains the official built-in ephemeris for the requested date range.
+4. Include upstream copyright/licence notices and source attribution as required.
+5. Confirm the whole covered application source and distribution satisfy AGPL-3.0 obligations, including network-use requirements where applicable.
+6. Review all non-Swiss datasets and assets separately.
+7. Produce reproducible numerical tests before connecting the engine to the live app.
+
+## Decision
+
+Proceed with a proof-of-concept based on **official Swiss Ephemeris 3 C source compiled to browser WebAssembly**. Do not install the third-party browser package or Node binding into the live app at this stage. Do not modify the existing calendar calculations until the WASM proof-of-concept and independent tests pass.
