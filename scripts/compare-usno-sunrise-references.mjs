@@ -17,7 +17,7 @@ if (records.length !== 68) {
 }
 
 function minuteOfDay(value) {
-  const match = /^(\\d{2}):(\\d{2})(?::\\d{2})?$/.exec(value ?? "");
+  const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value ?? "");
   if (!match) throw new Error(`Unexpected clock value: ${value}`);
   return Number(match[1]) * 60 + Number(match[2]);
 }
@@ -72,7 +72,7 @@ for (const [id, max] of [...perLocation.entries()].sort(([a], [b]) => a.localeCo
 }
 if (compared !== 136) failures.push(`Expected 136 sunrise/sunset comparisons; completed ${compared}`);
 if (failures.length) {
-  console.error(failures.join("\\n"));
+  console.error(failures.join("\n"));
   process.exitCode = 1;
 } else {
   console.log("All provisional upper-limb comparisons are within the 2-minute tolerance.");
