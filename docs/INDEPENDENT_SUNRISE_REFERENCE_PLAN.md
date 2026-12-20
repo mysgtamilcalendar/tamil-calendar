@@ -24,6 +24,10 @@ References:
 
 USNO's documented sunrise/sunset convention is the upper edge of the solar disk at the horizon, with average atmospheric refraction and a level, unobstructed horizon. In its computational definition, the Sun's centre is 90.8333 degrees from the zenith (50 arcminutes below the horizontal plane). The service notes that real observed times can differ due to atmospheric conditions, local topography and observer height.
 
+USNO's site privacy/security notice states that site information is public and may be distributed or copied unless otherwise specified, and requests appropriate byline/photo/image credits. This is useful permission guidance for the calculated service output, but it is not a substitute for retaining attribution or checking any restrictions attached to specific almanac material or third-party contributions. The acquisition script therefore records attribution and redistribution status for each response, and does not treat the output as automatically cleared for bundling without review.
+
+Source: https://aa.usno.navy.mil/about/PrivacyNotice
+
 This makes USNO suitable as an independent comparison for a matching astronomical upper-limb convention, subject to matching the input coordinates and documenting its assumptions. It is not a direct reference for the app's Hindu middle-limb method.
 
 ## Acquisition procedure
@@ -36,7 +40,7 @@ For each selected location and date:
 4. Preserve the complete raw response, exact request URL, API version, retrieval timestamp (UTC), and the provider's returned location metadata.
 5. Record the provider's sunrise/sunset definition and the app engine's matching convention, time scale, observer centre, refraction and solar-radius assumptions.
 6. Convert both results to the same time scale and local-date interpretation before computing differences. Do not compare formatted clock strings alone.
-7. Store values only after a second reviewer verifies the source response and all metadata. Record redistribution/reuse permission before committing provider output to the public repository.
+7. Store values only after a second reviewer verifies the source response and all metadata. Preserve USNO attribution. Before committing provider output to the public repository, confirm that the specific response contains no excluded third-party material and record the review decision.
 
 ## Initial sampling matrix
 
