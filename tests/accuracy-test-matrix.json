@@ -353,7 +353,7 @@
   "sunrise_implementation": {
     "module": "src/astro/sunrise.js",
     "export": "calculateSolarEvents",
-    "status": "isolated; not connected to production UI",
+    "status": "isolated; not connected to production UI; exact Drik reference sunrise convention not yet selected",
     "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572604804",
     "tested": [
       "Penang",
@@ -363,9 +363,10 @@
       "input validation"
     ],
     "pending": [
+      "confirm the exact Drik Ganita reference almanac/edition and whether it uses upper-edge or middle-limb sunrise",
+      "obtain licensed edition-matched sunrise and Panchangam transition fixtures for the selected convention",
       "independently verify all 17 location coordinates and elevations",
-      "dense comparisons near sunrise and Panchangam transition boundaries",
-      "licensed edition-matched Drik Hindu-rising reference"
+      "dense comparisons near sunrise, date rollover and Tithi/Nakshatra boundaries"
     ],
     "reference_comparison": {
       "reference": "US Naval Observatory Astronomical Applications API v4.0.1",
@@ -402,8 +403,12 @@
       "max_absolute_sunset_difference_seconds": 32,
       "proposed_threshold_seconds": 60,
       "status": "all 111 sampled model-to-model comparisons across 17 app locations within proposed 60-second threshold",
-      "limitation": "Coordinates were copied from existing STATE_COORDS and are not independently verified. USNO times are minute-rounded; comparison uses zero elevation and UTC+8; not actual atmospheric observations or validation of Hindu Panchangam sunrise.",
+      "limitation": "USNO validates only sampled astronomical upper-limb model consistency. It does not validate Hindu middle-limb calculations or establish the convention used by the selected Drik Ganita almanac.",
       "event_comparisons": 222
+    },
+    "conventions": {
+      "astronomicalUpperLimb": "apparent upper limb with atmospheric refraction; matches the convention compared against USNO and Drik Panchang's published Edge setting, subject to source configuration",
+      "hinduMiddleLimb": "geocentric solar disc centre without refraction or solar ecliptic latitude; Swiss Ephemeris SE_BIT_HINDU_RISING"
     }
   }
 }
