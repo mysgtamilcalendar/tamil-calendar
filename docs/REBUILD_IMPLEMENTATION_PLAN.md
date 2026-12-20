@@ -171,3 +171,12 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Browser bundle workflow passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575081205. It verified generated HTML, JavaScript and WASM assets and uploaded artifact `swe3wasm-browser-poc` (artifact ID 17345565288; 14-day retention). This verifies bundling, not yet execution in a real/headless browser.
 - Updated `docs/ADR-001-SWISSEPH-WASM.md` with the proof-of-concept result and remaining production gates.
 - The proof of concept is not connected to the live calendar. Do not change the production calculation path until runtime browser tests, offline caching, reference fixtures and licence review are complete.
+
+
+### Progress update — 20 December 2026 (headless browser runtime verification)
+
+- Added pinned Playwright 1.66.1 and a browser smoke test at `experiments/swe3wasm-browser/browser-smoke.mjs`.
+- The browser workflow now installs Chromium, builds the isolated Vite bundle, serves it locally, opens it in headless Chromium, waits for the WASM status, verifies Swiss Ephemeris 3.02.00 and finite Lahiri sidereal Sun/Moon outputs, and fails on browser page errors.
+- Runtime browser workflow passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575622054.
+- Core Node test workflow passed on the same commit: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575622079.
+- This confirms the pinned WASM module can execute in Chromium when served by Vite. It does not yet prove GitHub Pages deployment MIME behavior, mobile Safari/Android compatibility, service-worker precaching, clean-install offline operation, or production integration.
