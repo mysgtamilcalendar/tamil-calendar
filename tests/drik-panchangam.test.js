@@ -42,3 +42,20 @@ test("boundary search rejects invalid dates and invalid tolerances", async () =>
   assert.throws(() => calculateDrikPanchangamBoundaries(swe, Number.NaN), TypeError);
   assert.throws(() => calculateDrikPanchangamBoundaries(swe, 2460000, { toleranceSeconds: 0 }), RangeError);
 });
+
+test("next-boundary solver handles the 360-to-0 degree wrap", async () => {
+  const { findNextAngularBoundary } = await import("../src/astro/drik-panchangam.js");
+  const start = 2460000;
+  const definition = {
+    key: "synthetic",
+    step: 12,
+    count: 30,
+    read: (jd) => (350 + (jd - start) * 15) % 360
+  };
+  const boundary = findNextAngularBoundary({}, start, definition, { toleranceSeconds: 0.1 });
+  const expectedSeconds = (10 / 15) * 86400;
+  assert.equal(boundary.currentIndex, 29);
+  assert.equal(boundary.nextIndex, 0);
+  assert.ok(Math.abs(boundary.secondsUntilBoundary - expectedSeconds) <= 0.2);
+  assert.ok(boundary.targetAngle < 1e-9 || boundary.targetAngle > 360 - 1e-9);
+});
