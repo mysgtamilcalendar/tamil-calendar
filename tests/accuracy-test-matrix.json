@@ -363,16 +363,16 @@
       "input validation"
     ],
     "pending": [
+      "dense comparisons near sunrise and Panchangam transition boundaries",
       "licensed edition-matched Drik Hindu-rising reference",
-      "denser date sampling and boundary-day tests",
-      "all supported locations and confirmed coordinates"
+      "validate all supported locations and confirmed coordinates"
     ],
     "reference_comparison": {
       "reference": "US Naval Observatory Astronomical Applications API v4.0.1",
-      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573580956",
-      "artifact_id": 17344039689,
+      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573685294",
+      "artifact_id": 17344666497,
       "artifact_name": "usno-swiss-sunrise-comparison",
-      "sample_count": 15,
+      "sample_count": 65,
       "locations": [
         "Penang",
         "Kuala Lumpur",
@@ -381,15 +381,15 @@
         "Singapore"
       ],
       "dates": [
-        "2026-03-20",
-        "2026-06-21",
-        "2026-12-20"
+        "one date in each month of 2026",
+        "2024-02-29"
       ],
-      "max_absolute_sunrise_difference_seconds": 29,
+      "max_absolute_sunrise_difference_seconds": 33,
       "max_absolute_sunset_difference_seconds": 32,
       "proposed_threshold_seconds": 60,
-      "status": "all sampled model-to-model comparisons within proposed threshold",
-      "limitation": "USNO events are rounded to the nearest minute; this does not certify actual observed sunrise or Hindu Panchangam sunrise."
+      "status": "all 65 sampled model-to-model comparisons within proposed 60-second threshold",
+      "limitation": "USNO times are minute-rounded; comparison uses zero elevation and UTC+8; not actual atmospheric observations or validation of Hindu Panchangam sunrise.",
+      "event_comparisons": 130
     }
   }
 }
