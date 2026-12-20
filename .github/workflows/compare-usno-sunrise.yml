@@ -1,0 +1,35 @@
+name: Compare Swiss sunrise with USNO reference
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/compare-usno-sunrise.mjs'
+      - 'src/astro/sunrise.js'
+      - '.github/workflows/compare-usno-sunrise.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare-sunrise:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install pinned project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Fetch USNO reference and compare astronomical events
+        run: node scripts/compare-usno-sunrise.mjs
+      - name: Upload USNO comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: usno-swiss-sunrise-comparison
+          path: artifacts/usno-sunrise/comparison.json
+          if-no-files-found: error
+          retention-days: 30
