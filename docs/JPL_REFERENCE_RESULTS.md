@@ -24,8 +24,8 @@ The Swiss J2000 vectors are transformed into ICRF using the IAU 2000 frame-bias 
 
 The table shows angular differences after frame-bias alignment for epochs with explicit UT1 or UTC labels.
 
-| Body | Epoch | Date | Aligned angular difference |
-|---|---|---:|---:|
+| Body | Epoch | Body | Epoch | Date | Aligned angular difference |
+|---|---|---:|---:|---:|
 | Sun | UT1 | 1940-06-15 | 0.000127 arcsec |
 | Sun | UTC | 1984-07-15 | 0.000058 arcsec |
 | Sun | UTC | 2000-01-01 | 0.000040 arcsec |
