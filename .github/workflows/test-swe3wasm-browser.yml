@@ -1,0 +1,44 @@
+name: Swiss Ephemeris browser WASM proof of concept
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "experiments/swe3wasm-browser/**"
+      - "package.json"
+      - ".github/workflows/test-swe3wasm-browser.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "experiments/swe3wasm-browser/**"
+      - "package.json"
+      - ".github/workflows/test-swe3wasm-browser.yml"
+  workflow_dispatch:
+
+jobs:
+  browser-wasm-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build isolated browser proof of concept
+        run: npm run build:wasm-poc
+      - name: Verify generated browser assets
+        shell: bash
+        run: |
+          test -s dist/swe3wasm-browser/index.html
+          find dist/swe3wasm-browser -type f -name "*.wasm" -size +1k | grep -q .
+          find dist/swe3wasm-browser -type f -name "*.js" -size +1k | grep -q .
+      - name: Upload proof-of-concept build
+        uses: actions/upload-artifact@v4
+        with:
+          name: swe3wasm-browser-poc
+          path: dist/swe3wasm-browser/
+          if-no-files-found: error
+          retention-days: 14
