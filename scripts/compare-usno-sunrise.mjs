@@ -89,17 +89,17 @@ for (const location of locations) {
     const usnoSunrise = findPhenomenon(sun.sundata, /rise/i);
     const usnoSunset = findPhenomenon(sun.sundata, /set/i);
     const swissSunrise = secondsOfLocalTime(candidate.astronomicalUpperLimb.sunrise.localTime);
-    const swissSunset = secondsOfLocalTime(candidate.astronomical.sunset.localTime);
+    const swissSunset = secondsOfLocalTime(candidate.astronomicalUpperLimb.sunset.localTime);
 
     report.samples.push({
       location,
       date,
       usnoApiVersion: reference.apiversion,
       usnoSunrise: usnoSunrise === null ? null : sun.sundata.find((x) => /rise/i.test(String(x.phen))).time,
-      swissSunrise: candidate.astronomical.sunrise.localTime,
+      swissSunrise: candidate.astronomicalUpperLimb.sunrise.localTime,
       sunriseDifferenceSeconds: usnoSunrise === null ? null : signedDifferenceSeconds(swissSunrise, usnoSunrise),
       usnoSunset: usnoSunset === null ? null : sun.sundata.find((x) => /set/i.test(String(x.phen))).time,
-      swissSunset: candidate.astronomical.sunset.localTime,
+      swissSunset: candidate.astronomicalUpperLimb.sunset.localTime,
       sunsetDifferenceSeconds: usnoSunset === null ? null : signedDifferenceSeconds(swissSunset, usnoSunset),
       usnoRawSunData: sun.sundata
     });
