@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mysgtamilcalendar.github.io/tamil-calendar/tests/fixtures/drik-reference-fixtures.schema.json",
+  "title": "Drik Ganita reference fixture",
+  "description": "Provenance-complete independent reference values for validating the Drik calculation engine. This schema defines the fixture format; it contains no invented expected values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fixtureId",
+    "localDate",
+    "instantUtc",
+    "reference",
+    "calculationSettings",
+    "expected",
+    "tolerances"
+  ],
+  "properties": {
+    "fixtureId": { "type": "string", "minLength": 1 },
+    "localDate": { "type": "string", "format": "date" },
+    "instantUtc": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latitude", "longitude", "timeZone"],
+      "properties": {
+        "name": { "type": "string" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "elevationMeters": { "type": "number" },
+        "timeZone": { "type": "string", "minLength": 1 },
+        "coordinateSource": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "ephemeris", "retrievedAt", "queryUrl", "querySettings"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "ephemeris": { "type": "string", "minLength": 1 },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "queryUrl": { "type": "string", "format": "uri" },
+        "querySettings": { "type": "object" },
+        "redistributionStatus": { "type": "string", "minLength": 1 }
+      }
+    },
+    "calculationSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeScale", "observerCentre", "coordinateFrame", "longitudeType", "zodiac", "ayanamsa", "correctionFlags", "engineVersion"],
+      "properties": {
+        "timeScale": { "type": "string" },
+        "observerCentre": { "type": "string" },
+        "coordinateFrame": { "type": "string" },
+        "longitudeType": { "type": "string" },
+        "zodiac": { "type": "string", "enum": ["sidereal", "tropical"] },
+        "ayanamsa": { "type": "string" },
+        "correctionFlags": { "type": "object" },
+        "deltaTModel": { "type": "string" },
+        "engineVersion": { "type": "string" },
+        "dataFiles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "sunLongitudeDegrees": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "moonLongitudeDegrees": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "tithiTransitionUtc": { "type": "string", "format": "date-time" },
+        "nakshatraTransitionUtc": { "type": "string", "format": "date-time" },
+        "yogaTransitionUtc": { "type": "string", "format": "date-time" },
+        "karanaTransitionUtc": { "type": "string", "format": "date-time" },
+        "sunriseUtc": { "type": "string", "format": "date-time" },
+        "sunsetUtc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "angularArcseconds": { "type": "number", "exclusiveMinimum": 0 },
+        "transitionSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "solarEventSeconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
