@@ -28,6 +28,12 @@ No native Android or iOS project/build configuration was identified in the initi
 8. **Data/offline layer** — version calculation data and cache required assets/data explicitly. Clearly distinguish precomputed reference data from live calculation.
 9. **Mobile delivery layer** — evaluate a maintainable Android/iOS wrapper or native implementation after web correctness is established; test actual signed builds on devices.
 
+## Latest safety improvement (2026-12-20)
+
+- The live calendar summary now displays a bilingual warning that current Panchangam values are approximate, use simplified calculations, and are not verified Drik Ganita or Traditional Vakya results.
+- The warning also states that sunrise and daily timings are not yet calculated from the selected location coordinates and advises users to verify important dates/timings with a trusted local Panchangam.
+- This is a disclosure improvement only; it does not correct the underlying calculations or make the app ready for publication.
+
 ## Implementation sequence
 
 ### Stage 0 — Repository baseline and safeguards
