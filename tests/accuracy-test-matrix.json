@@ -248,6 +248,23 @@
         "network use",
         "permission denial"
       ]
+    },
+    {
+      "id": "SUN-002",
+      "area": "Astronomical vs Panchangam sunrise definition",
+      "standard": "Drik",
+      "expected": "Keep apparent upper-limb astronomical sunrise separate from Hindu centre-of-disc, no-refraction geocentric Panchangam sunrise; do not substitute one for the other",
+      "cases": [
+        "Penang",
+        "Kuala Lumpur",
+        "Kota Kinabalu",
+        "Kuching",
+        "Singapore",
+        "Tithi boundary near sunrise",
+        "Nakshatra boundary near sunrise"
+      ],
+      "protocol": "docs/DRIK_SUNRISE_PROTOCOL.md",
+      "status": "convention documented; implementation and edition-matched Panchangam reference fixtures pending"
     }
   ],
   "fixture_requirements": {
@@ -304,7 +321,8 @@
         "2100-06-15 12:00"
       ],
       "note": "DE440 and DE441 are distinct solutions fitted to the same observational data. Raw vector residuals also include J2000/FK5-to-ICRF frame alignment."
-    }
+    },
+    "sunrise_protocol": "docs/DRIK_SUNRISE_PROTOCOL.md"
   },
   "drik_boundary_solver_validation": {
     "status": "automated smoke and self-consistency tests passed",
