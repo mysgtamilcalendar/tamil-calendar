@@ -3,8 +3,8 @@
 Date of acquisition: 20 December 2026  
 USNO API: Astronomical Applications API v4.0.1, Complete Sun and Moon Data for One Day  
 Swiss library: Swiss Ephemeris 3.02.00 via `swe3wasm@3.2.0`  
-Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405  
-Artifact: `usno-swiss-sunrise-comparison` (artifact ID 17344029393; 30-day retention)
+Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046344  
+Artifact: `usno-swiss-sunrise-comparison` (artifact ID 17344412078; 30-day retention)
 
 ## Method
 
