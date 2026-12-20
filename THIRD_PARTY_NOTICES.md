@@ -8,13 +8,13 @@ The complete, unmodified AGPL version 3 text is in the repository root `LICENSE`
 
 ## Swiss Ephemeris selection
 
-The project has selected the Swiss Ephemeris AGPL route for evaluation and integration. The official Swiss Ephemeris licensing statement says developers choosing AGPL must comply with AGPL terms, including licensing the whole software project under AGPL or a compatible licence. The choice must be made before distribution of software containing Swiss Ephemeris or activation of a public service using it.
+The project has selected the Swiss Ephemeris AGPL route. The repository currently declares AGPL-3.0-only and pins the official Astrodienst-maintained `swe3wasm` 3.2.0 package (containing Swiss Ephemeris 3.02.00) as a dependency for validation. The package is not yet imported by the live browser app. The official Swiss Ephemeris licensing statement says developers choosing AGPL must comply with AGPL terms, including licensing the whole software project under AGPL or a compatible licence. The choice must be made before distribution of software containing Swiss Ephemeris or activation of a public service using it.
 
 Official information:
 - https://www.astro.com/swisseph/swephinfo_e.htm
 - https://github.com/aloistr/swisseph3
 
-No Swiss Ephemeris source code, binary, data file, or language binding is bundled by this licensing-preparation commit. The exact upstream version, data files, and notices must be pinned and reviewed before integration.
+The exact `swe3wasm@3.2.0` dependency is pinned in `package.json` for validation. Its WASM binary is fetched by npm during dependency installation; it is not yet bundled into the deployed PWA. Before any store distribution, preserve the upstream licence notice and source, pin dependency provenance, and bundle the corresponding source/build information required by AGPL.
 
 ## Compliance checklist before release
 
