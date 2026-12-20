@@ -111,8 +111,8 @@ function validateLocation(location) {
 }
 
 function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere) {
-  const panchangam = convention === "panchangam";
-  const flags = eventFlag | (panchangam ? swe.SE_BIT_HINDU_RISING : 0);
+  const hinduMiddleLimb = convention === "hinduMiddleLimb";
+  const flags = eventFlag | (hinduMiddleLimb ? swe.SE_BIT_HINDU_RISING : 0);
   const result = swe.rise_trans(
     jdStartUt1,
     swe.SE_SUN,
@@ -120,8 +120,8 @@ function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosp
     swe.SEFLG_SWIEPH,
     flags,
     [location.longitude, location.latitude, location.elevationMeters],
-    panchangam ? 0 : atmosphere.pressureHpa,
-    panchangam ? 0 : atmosphere.temperatureC
+    hinduMiddleLimb ? 0 : atmosphere.pressureHpa,
+    hinduMiddleLimb ? 0 : atmosphere.temperatureC
   );
   if (result.retflag === -2) return null;
   if (result.retflag === swe.ERR) {
@@ -163,11 +163,11 @@ export function calculateSolarEvents(swe, date, inputLocation, options = {}) {
     location: { ...location },
     timeScale: "UT1",
     ephemeris: swe.version(),
-    astronomical: calculateConvention("astronomical"),
-    panchangam: calculateConvention("panchangam"),
+    astronomicalUpperLimb: calculateConvention("astronomicalUpperLimb"),
+    hinduMiddleLimb: calculateConvention("hinduMiddleLimb"),
     conventions: {
-      astronomical: "apparent upper limb with atmospheric refraction",
-      panchangam: "Hindu centre-of-disc rising/setting; geocentric, without refraction"
+      astronomicalUpperLimb: "apparent upper limb with atmospheric refraction",
+      hinduMiddleLimb: "geocentric centre-of-disc rising/setting without atmospheric refraction or solar ecliptic latitude"
     },
     atmosphere
   };
