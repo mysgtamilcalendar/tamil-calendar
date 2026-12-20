@@ -1,3 +1,4 @@
+import { j2000ToIcrs } from "./frame-bias-iau2000.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import initSwe3 from "swe3wasm";
@@ -35,7 +36,9 @@ for (const epoch of reference.results) {
     const calc = swe.calc(epoch.jd_tt_for_swiss, bodyId, flags);
     if (calc.retflag === swe.ERR) throw new Error(`Swiss calculation failed for ${body} at ${epoch.date_tdb}: ${calc.serr}`);
     const swiss = calc.xx.slice(0, 3);
-    const delta = swiss.map((v, i) => v - jpl[i]);
+    const swissIcrs = j2000ToIcrs(swiss);
+    const deltaRaw = swiss.map((v, i) => v - jpl[i]);
+    const delta = swissIcrs.map((v, i) => v - jpl[i]);
     comparisons.push({
       body,
       date_tdb: epoch.date_tdb,
@@ -43,9 +46,13 @@ for (const epoch of reference.results) {
       jd_tt_for_swiss: epoch.jd_tt_for_swiss,
       de440_icrf_vector_au: jpl,
       swiss_de441_j2000_equatorial_vector_au: swiss,
-      vector_difference_au: delta,
-      vector_difference_norm_au: norm(delta),
+      swiss_frame_aligned_icrs_vector_au: swissIcrs,
+      vector_difference_au_unadjusted_frame: deltaRaw,
+      vector_difference_norm_au_unadjusted_frame: norm(deltaRaw),
       angular_difference_arcsec_unadjusted_frame: angularDifferenceArcsec(swiss, jpl),
+      vector_difference_au_frame_aligned: delta,
+      vector_difference_norm_au_frame_aligned: norm(delta),
+      angular_difference_arcsec_frame_aligned: angularDifferenceArcsec(swissIcrs, jpl),
       swiss_returned_flags: calc.retflag,
       swiss_error_text: calc.serr
     });
@@ -63,7 +70,7 @@ const report = {
   caveats: [
     "DE440 and DE441 were fitted to the same observational data but use different lunar core/mantle damping assumptions.",
     "DE440 and DE441 are distinct solutions, not wholly independent observational datasets.",
-    "JPL ICRF and Swiss J2000/FK5 frames require a formal frame-bias rotation before strict angular acceptance.",
+    "Swiss J2000 vectors are transformed to ICRF with the IAU 2000 frame-bias matrix; raw and frame-aligned residuals are both retained.",
     "TDB and TT differ by a small periodic term; the supplied TT conversion is used for Swiss calc()."
   ],
   comparisons
