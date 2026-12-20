@@ -6,7 +6,7 @@ Status: **successful diagnostic cross-ephemeris comparison with IAU 2000 frame-b
 
 ## Run provenance
 
-- GitHub Actions run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50570496898
+- GitHub Actions run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50570912392
 - Artifact: `jpl-de440-de441-reference-comparisons` (30-day retention)
 - Independent reference kernel: official JPL NAIF `de440s.bsp`
 - Kernel SHA-256: `c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2`
@@ -31,7 +31,7 @@ The table shows angular difference **after** the IAU 2000 frame-bias transformat
 | Date (TDB) | Sun difference | Moon difference |
 |---|---:|---:|
 | 1940-06-15 | 0.000148 arcsec | 0.000402 arcsec |
-| 1984-07-15 | 0.000020 arcsec | 0.001003 arcsec |
+| 1984-07-15 | 0.000058 arcsec | 0.000305 arcsec |
 | 2000-01-01 | 0.000041 arcsec | 0.000598 arcsec |
 | 2026-12-20 | 0.000016 arcsec | 0.001537 arcsec |
 | 2050-06-15 | 0.000227 arcsec | 0.002424 arcsec |
