@@ -27,11 +27,11 @@ The table shows angular differences after frame-bias alignment for epochs with e
 | Body | Epoch | Date | Aligned angular difference |
 |---|---|---:|---:|
 | Sun | UT1 | 1940-06-15 | 0.000127 arcsec |
-| Sun | UTC | 1984-10-31 | 0.000020 arcsec |
+| Sun | UTC | 1984-07-15 | 0.000020 arcsec |
 | Sun | UTC | 2000-01-01 | 0.000040 arcsec |
 | Sun | UTC | 2026-12-20 | 0.000016 arcsec |
 | Moon | UT1 | 1940-06-15 | 0.000317 arcsec |
-| Moon | UTC | 1984-10-31 | 0.000911 arcsec |
+| Moon | UTC | 1984-07-15 | 0.000911 arcsec |
 | Moon | UTC | 2000-01-01 | 0.000318 arcsec |
 | Moon | UTC | 2026-12-20 | 0.000250 arcsec |
 
