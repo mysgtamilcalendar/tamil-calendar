@@ -354,12 +354,14 @@
     "module": "src/astro/sunrise.js",
     "export": "calculateSolarEvents",
     "status": "isolated; not connected to production UI; exact Drik reference sunrise convention not yet selected",
-    "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572604804",
+    "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305",
     "tested": [
       "Penang",
       "Singapore",
       "historical IANA time-zone conversion",
-      "event ordering",
+      "all 17 configured locations",
+      "three seasonal dates",
+      "upper-limb and middle-limb event ordering",
       "input validation"
     ],
     "pending": [
