@@ -126,4 +126,4 @@ A store release is not approved solely because the website loads or the PWA mani
 - No live calendar calculations have been replaced.
 
 Latest successful core test run at the time of this update:
-https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572421898
+https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
