@@ -412,5 +412,11 @@
       "astronomicalUpperLimb": "apparent upper limb with atmospheric refraction; matches the convention compared against USNO and Drik Panchang's published Edge setting, subject to source configuration",
       "hinduMiddleLimb": "geocentric solar disc centre without refraction or solar ecliptic latitude; Swiss Ephemeris SE_BIT_HINDU_RISING"
     }
+  },
+  "reference_source_assessment": {
+    "drik": "docs/DRIK_REFERENCE_ASSESSMENT.md",
+    "status": "Kannan Panchangam identified as a strong Malaysia/Singapore paired Vakya and Drik reference lead; exact edition, city rules, sunrise convention and reuse permissions unconfirmed",
+    "vakya": "docs/VAKYA_SOURCE_ASSESSMENT.md",
+    "rule": "Do not approve reference fixtures or production outputs until source edition, calculation conventions and usage rights are documented."
   }
 }
