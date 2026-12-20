@@ -46,7 +46,17 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 15000 });
   if (!(await page.locator("#yearSel").count())) throw new Error("Calendar year selector is missing");
-  if (!(await page.locator("#monthSel option").count())) throw new Error("Calendar month options are missing");
+  const expectedMaxYear = await page.evaluate(() => {
+    const now = new Date();
+    return now.getFullYear() + (now.getMonth() >= 10 ? 1 : 0);
+  });
+  const yearOptions = await page.locator("#yearSel option").allTextContents();
+  if (Number(yearOptions.at(-1)) !== expectedMaxYear) {
+    throw new Error(`Year selector ends at ${yearOptions.at(-1)}; expected ${expectedMaxYear}`);
+  }
+  if (await page.locator("#monthSel option").count() !== 12) {
+    throw new Error("Calendar must provide all twelve months");
+  }
   const rasiReadings = await page.evaluate(() => Array.from({ length: 12 }, (_, index) =>
     horoscopeReading(index, new Date(2026, 11, 20))
   ));
