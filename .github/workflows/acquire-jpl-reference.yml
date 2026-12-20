@@ -1,10 +1,11 @@
-name: Acquire JPL Horizons reference data
+name: Acquire and compare JPL Horizons reference data
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/fetch-jpl-reference.mjs'
+      - 'scripts/compare-jpl-reference.mjs'
       - '.github/workflows/acquire-jpl-reference.yml'
 
 permissions:
@@ -20,12 +21,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
       - name: Fetch raw JPL Horizons vectors
         run: node scripts/fetch-jpl-reference.mjs artifacts/jpl-horizons-reference.json
-      - name: Upload raw reference responses
+      - name: Compare Swiss Ephemeris vectors with JPL
+        run: node scripts/compare-jpl-reference.mjs artifacts/jpl-horizons-reference.json artifacts/jpl-horizons-comparison.json
+      - name: Upload raw and comparison reports
         uses: actions/upload-artifact@v4
         with:
-          name: jpl-horizons-reference-raw
-          path: artifacts/jpl-horizons-reference.json
+          name: jpl-horizons-reference-and-comparison
+          path: |
+            artifacts/jpl-horizons-reference.json
+            artifacts/jpl-horizons-comparison.json
           if-no-files-found: error
           retention-days: 30
