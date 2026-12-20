@@ -56,7 +56,7 @@ Initial regional reference locations should include Penang, Kuala Lumpur, Kota K
 
 ## Astronomical reference comparison outcome
 
-The automated USNO comparison completed successfully for Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore across 13 dates per location: one date in each month of 2026 plus 29 February 2024. All 65 sunrise and 65 sunset comparisons were within the proposed 60-second target. Maximum absolute differences were 33 seconds for sunrise and 32 seconds for sunset. See `docs/USNO_SUNRISE_RESULTS.md` and workflow run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573685294.
+The automated USNO comparison completed successfully across all 17 app locations. It collected 111 location/date samples and 222 event comparisons. Six representative locations received monthly 2026 sampling plus a 2024 leap-day case; the other 11 locations received three seasonal samples each. All comparisons were within the proposed 60-second target. Maximum absolute differences were 33 seconds for sunrise and 32 seconds for sunset. The coordinates were copied from the app's existing `STATE_COORDS` table and are not independently surveyed. See `docs/USNO_SUNRISE_RESULTS.md` and workflow run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405.
 
 This is sample-level model comparison only. USNO output is minute-rounded and actual atmospheric/local-horizon observations can differ. It does not validate Hindu Panchangam sunrise.
 
