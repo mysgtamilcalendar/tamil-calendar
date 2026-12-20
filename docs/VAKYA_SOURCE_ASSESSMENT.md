@@ -83,3 +83,20 @@ https://kannanpanchangam.com/contact/
 ## Current decision
 
 The 1962 critical edition is a primary research reference, not yet a production specification. Kannan Panchangam 2020-2021, 2024-2025 and 2026-2027 are contemporary Malaysia/Singapore paired reference candidates. The 2024-2025 and 2026-2027 editions explicitly indicate Malaysia/Singapore coverage; the 2020-2021 cover says Malaysia Time. Exact adaptations, rules and reuse rights remain unconfirmed. Continue the Drik engine independently. Keep Vakya implementation blocked until an exact edition, rules and rights are established.
+
+### Additional verified archive coverage (20 December 2026)
+
+The publisher's Panchangam archive lists these English editions:
+- 2021-2022 Pilava (ENG): https://kannanpanchangam.com/download/1590/
+- 2022-2023 Subakiruthu (ENG): https://kannanpanchangam.com/download/1596/
+- 2023-2024 Sobakiruthu (ENG): https://kannanpanchangam.com/download/1605/
+- 2024-2025 Kurothi (ENG): https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A9%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf
+- 2025-2026 Vishvavasu (ENG): https://kannanpanchangam.com/download/1617/
+- 2026-2027 Parabhava (ENG): https://kannanpanchangam.com/download/2382/
+
+The archive page is https://kannanpanchangam.com/panchangam/. The 2025-2026 Vishvavasu PDF is 160 pages. Its index lists Vakya matters on pages 12-35 and Drikkanitha matters on pages 48-71; it also lists Malaysia city longitude/latitude tables on pages 145-146 and sunrise/sunset tables on pages 148-149. Its introduction explicitly says the book is calculated in Malaysian Standard Time using Kuala Lumpur latitude, longitude and sunrise, and describes Tamil date as sunrise-to-next-sunrise. It also explains local city adjustments and the distinction between tithi/nakshatra ending times and sunrise-day presentation.
+
+The archive also lists 2013-2014 through 2020-2021 and 2021-2022 (Tamil); the 2021-2022, 2022-2023, 2023-2024, 2024-2025, 2025-2026 and 2026-2027 English links above are the identified English archive sequence. Direct access to some older archive PDFs was not successful during this check, so their covers, page structure and actual paired content still require inspection.
+
+**Correction to earlier cross-reference notes:** pages 12-35 (Vakya) and 48-71 (Drik) are verified for the **2025-2026 Vishvavasu** edition, not yet for 2024-2025 Kurothi. Do not transfer those page numbers to another edition.
+
