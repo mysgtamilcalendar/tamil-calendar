@@ -294,7 +294,7 @@
       "results": "docs/DE440_CROSSCHECK_RESULTS.md",
       "status": "diagnostic cross-ephemeris workflow passed; formal frame-bias rotation still required",
       "source": "official JPL NAIF DE440s kernel",
-      "kernel_sha256": "c1c7feeab882263fc493a9d5a2bddd71b54826cdf65d8d17a76126b260a49f2",
+      "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
       "dates_tdb": [
         "1940-06-15 12:00",
         "1984-10-31 12:00",
