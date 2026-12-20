@@ -39,7 +39,7 @@ test("all 17 configured calendar locations return ordered solar events in both c
         timeZone: "Asia/Kuala_Lumpur"
       });
 
-      for (const convention of ["astronomical", "panchangam"]) {
+      for (const convention of ["astronomicalUpperLimb", "hinduMiddleLimb"]) {
         const events = result[convention];
         if (!events.sunrise || !events.sunset) {
           failures.push(`${name} ${date} ${convention}: missing sunrise or sunset`);
@@ -51,7 +51,7 @@ test("all 17 configured calendar locations return ordered solar events in both c
       }
 
       assert.ok(
-        result.astronomical.sunrise.jdUt1 < result.panchangam.sunrise.jdUt1,
+        result.astronomicalUpperLimb.sunrise.jdUt1 < result.hinduMiddleLimb.sunrise.jdUt1,
         `${name} ${date}: apparent upper-limb sunrise should precede Hindu centre crossing`
       );
       assert.ok(
