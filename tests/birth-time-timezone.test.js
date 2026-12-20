@@ -10,7 +10,7 @@ assert.ok(helperStart >= 0 && helperEnd > helperStart, "birthWallTimeToUtc() mus
 const helper = html.slice(helperStart, helperEnd);
 
 function convert(date, time, zone) {
-  return vm.runInNewContext("(" + helper + "); birthWallTimeToUtc(date,time,timeZone);", {
+  return vm.runInNewContext("(" + helper + ")(date,time,timeZone)", {
     date, time, timeZone: zone, Date, Intl, Number, RangeError
   });
 }
