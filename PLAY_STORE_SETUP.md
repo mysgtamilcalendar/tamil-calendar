@@ -35,3 +35,11 @@ The app is hosted under `/tamil-calendar/`, while Digital Asset Links must be se
 
 ## Status
 Preparation files are added. No Android AAB has been generated, no signing certificate exists yet, Digital Asset Links is not configured, and no Play Store submission has been made.
+
+## iOS is a separate release
+The web manifest and service worker do not create an iOS app. No native iOS project, signed archive or TestFlight build is present. An iOS implementation and App Store review must be planned and tested separately; a thin website wrapper may not meet Apple's minimum-functionality expectations.
+
+## Privacy and release gates
+A working draft is maintained at `docs/PRIVACY_POLICY_DRAFT.md`. It is not a final public policy: publisher identity and a monitored privacy contact must be supplied, and the final release build must be audited before Google Play Data safety or Apple App Privacy declarations are completed.
+
+See `docs/STORE_RELEASE_GATES.md` for the full Android/iOS publication checklist and blocking items. Do not submit either store build until those gates are closed.
