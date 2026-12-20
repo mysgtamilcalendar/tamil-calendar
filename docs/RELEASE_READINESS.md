@@ -49,6 +49,13 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
 - The embedded 2026 festival dataset has a limited coverage test; it is not a permission-cleared, comprehensive 1940–2100 festival/observance dataset. The standalone `data/festivals.json` file is empty.
 - This means Stage 4 is not complete. Do not present the current one-month data bundle as full-year or multi-year Panchangam coverage.
 
+
+## Stage 5 current evidence
+
+- A new GitHub Actions workflow, `.github/workflows/browser-offline-tests.yml`, now runs the actual app's Playwright navigation/responsive/offline smoke test and the isolated Swiss Ephemeris WASM Chromium/WebKit proof-of-concept test.
+- First workflow run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50615395392 (pending at the time of this update).
+- This hosted-browser test is not a substitute for physical Android/iOS devices, real airplane-mode first install, accessibility testing or production-host cache/update testing.
+
 ## Production protection
 
 - Keep PR #3 as a draft until validation and review gates pass.
