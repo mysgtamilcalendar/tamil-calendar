@@ -26,7 +26,7 @@ const locations = [
 ];
 const dates = ["2026-03-20", "2026-06-21", "2026-12-20"];
 
-test("all 17 configured calendar locations return ordered solar events in both conventions", async () => {
+test("all 17 configured calendar locations return ordered solar events in both explicit conventions", async () => {
   const swe = await initSwe3();
   const failures = [];
 
@@ -39,25 +39,24 @@ test("all 17 configured calendar locations return ordered solar events in both c
         timeZone: "Asia/Kuala_Lumpur"
       });
 
-      for (const convention of ["astronomicalUpperLimb", "hinduMiddleLimb"]) {
-        const events = result[convention];
-        if (!events.sunrise || !events.sunset) {
-          failures.push(`${name} ${date} ${convention}: missing sunrise or sunset`);
-          continue;
-        }
+      const upper = result.astronomicalUpperLimb;
+      const middle = result.hinduMiddleLimb;
+      if (!upper.sunrise || !upper.sunset || !middle.sunrise || !middle.sunset) {
+        failures.push(`${name} ${date}: missing event`);
+        continue;
+      }
+
+      for (const [convention, events] of [
+        ["astronomicalUpperLimb", upper],
+        ["hinduMiddleLimb", middle]
+      ]) {
         assert.equal(events.sunrise.localDate, date, `${name} ${date} ${convention} sunrise local date`);
         assert.equal(events.sunset.localDate, date, `${name} ${date} ${convention} sunset local date`);
         assert.ok(events.sunrise.jdUt1 < events.sunset.jdUt1, `${name} ${date} ${convention} event order`);
       }
 
-      assert.ok(
-        result.astronomicalUpperLimb.sunrise.jdUt1 < result.hinduMiddleLimb.sunrise.jdUt1,
-        `${name} ${date}: apparent upper-limb sunrise should precede Hindu centre crossing`
-      );
-      assert.ok(
-        result.panchangam.sunset.jdUt1 < result.astronomical.sunset.jdUt1,
-        `${name} ${date}: Hindu centre crossing should precede apparent upper-limb sunset`
-      );
+      assert.ok(upper.sunrise.jdUt1 < middle.sunrise.jdUt1);
+      assert.ok(middle.sunset.jdUt1 < upper.sunset.jdUt1);
     }
   }
 
