@@ -7,19 +7,25 @@
  * Usage:
  *   node scripts/acquire-usno-sunrise-references.mjs [output-file]
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { LOCATIONS } from "../src/data/locations.js";
 
-const LOCATION_IDS = ["penang", "kl", "johor", "singapore"];
-const DATES = ["2026-03-20", "2026-06-21", "2026-12-20", "2024-02-29"];
-const TIME_ZONE_HOURS = 8;
+const MATRIX_PATH = new URL("../tests/fixtures/usno-sunrise-reference-request-matrix.json", import.meta.url);
+const MATRIX = JSON.parse(await readFile(MATRIX_PATH, "utf8"));
+const DATES = MATRIX.dates;
+const TIME_ZONE_HOURS = MATRIX.timeZoneHours;
 const OUTPUT = resolve(process.argv[2] ?? "artifacts/usno-sunrise-reference-responses.json");
-const API = "https://aa.usno.navy.mil/api/rstt/oneday";
+const API = MATRIX.endpoint;
 
-const locations = LOCATION_IDS.map((id) => {
-  const location = LOCATIONS.find((item) => item.id === id);
-  if (!location) throw new Error(`Missing configured location: ${id}`);
+const locations = MATRIX.locations.map((entry) => {
+  const location = LOCATIONS.find((item) => item.id === entry.id);
+  if (!location) throw new Error(`Missing configured location: ${entry.id}`);
+  for (const key of ["latitude", "longitude", "timeZone"]) {
+    if (location[key] !== entry[key]) {
+      throw new Error(`Reference matrix ${entry.id} ${key} differs from app registry; reconcile before acquisition.`);
+    }
+  }
   return location;
 });
 
