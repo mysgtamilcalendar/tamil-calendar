@@ -3,8 +3,8 @@
 Date of acquisition: 20 December 2026  
 USNO API: Astronomical Applications API v4.0.1, Complete Sun and Moon Data for One Day  
 Swiss library: Swiss Ephemeris 3.02.00 via `swe3wasm@3.2.0`  
-Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573580956  
-Artifact: `usno-swiss-sunrise-comparison` (artifact ID 17344039689; 30-day retention)
+Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573685294  
+Artifact: `usno-swiss-sunrise-comparison` (artifact ID 17344666497; 30-day retention)
 
 ## Method
 
@@ -23,29 +23,23 @@ The difference is Swiss time minus USNO time. USNO publishes event times to the 
 
 ## Results
 
-| Location | Date | Sunrise difference | Sunset difference |
-|---|---|---:|---:|
-| Penang | 20 Mar 2026 | -2 s | +28 s |
-| Penang | 21 Jun 2026 | +16 s | -26 s |
-| Penang | 20 Dec 2026 | -19 s | +30 s |
-| Kuala Lumpur | 20 Mar 2026 | -29 s | +3 s |
-| Kuala Lumpur | 21 Jun 2026 | -9 s | +10 s |
-| Kuala Lumpur | 20 Dec 2026 | +19 s | +2 s |
-| Kota Kinabalu | 20 Mar 2026 | +2 s | +30 s |
-| Kota Kinabalu | 21 Jun 2026 | +18 s | -25 s |
-| Kota Kinabalu | 20 Dec 2026 | -19 s | +32 s |
-| Kuching | 20 Mar 2026 | -11 s | +22 s |
-| Kuching | 21 Jun 2026 | -6 s | -18 s |
-| Kuching | 20 Dec 2026 | -8 s | +5 s |
-| Singapore | 20 Mar 2026 | -2 s | +31 s |
-| Singapore | 21 Jun 2026 | +25 s | +31 s |
-| Singapore | 20 Dec 2026 | -19 s | -24 s |
+The table gives the maximum absolute difference across each location's 13 date samples.
+
+| Location | Samples | Maximum sunrise difference | Maximum sunset difference |
+|---|---:|---:|---:|
+| Penang | 13 | 29 s | 32 s |
+| Kuala Lumpur | 13 | 29 s | 29 s |
+| Kota Kinabalu | 13 | 28 s | 32 s |
+| Kuching | 13 | 33 s | 31 s |
+| Singapore | 13 | 32 s | 31 s |
+
+Dates: 15 January, 15 February, 20 March, 15 April, 15 May, 21 June, 15 July, 15 August, 15 September, 15 October, 15 November and 20 December 2026; plus 29 February 2024.
 
 ## Outcome
 
-- 15 location/date samples completed.
-- 30 event comparisons completed (15 sunrise and 15 sunset).
-- Maximum absolute sunrise difference: **29 seconds**.
+- 65 location/date samples completed (13 dates at each of five locations).
+- 130 event comparisons completed (65 sunrise and 65 sunset).
+- Maximum absolute sunrise difference: **33 seconds** (Kuching).
 - Maximum absolute sunset difference: **32 seconds**.
 - All sampled differences are within the proposed 60-second engineering target.
 
