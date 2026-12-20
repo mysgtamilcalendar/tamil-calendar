@@ -24,7 +24,13 @@ try {
     browsers.push(browser);
     const page = await browser.newPage();
     const pageErrors = [];
+    const wasmResponses = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("response", async (response) => {
+      if (/\\.wasm(?:\\?|$)/i.test(response.url())) {
+        wasmResponses.push({ status: response.status(), contentType: response.headers()["content-type"] || "" });
+      }
+    });
 
     const response = await page.goto(baseUrl, { waitUntil: "networkidle" });
     if (!response?.ok()) throw new Error(`${name} page returned HTTP ${response?.status()}`);
@@ -45,6 +51,10 @@ try {
     if (!/Sun sidereal longitude: [0-9.]+°/.test(status) ||
         !/Moon sidereal longitude: [0-9.]+°/.test(status)) {
       throw new Error(`${name}: finite Sun/Moon sidereal longitudes were not displayed`);
+    }
+    if (!wasmResponses.length) throw new Error(`${name}: no WebAssembly network response was observed`);
+    if (wasmResponses.some((item) => item.status !== 200 || !item.contentType.toLowerCase().includes("application/wasm"))) {
+      throw new Error(`${name}: unexpected WASM response metadata: ${JSON.stringify(wasmResponses)}`);
     }
     if (pageErrors.length) throw new Error(`${name} page errors: ${pageErrors.join("; ")}`);
 
