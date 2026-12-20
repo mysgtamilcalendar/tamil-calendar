@@ -8,7 +8,7 @@ import { calculateSolarEvents } from "../src/astro/sunrise.js";
 const fixture = JSON.parse(await readFile(new URL("./fixtures/usno-sunrise-reference-samples.json", import.meta.url), "utf8"));
 
 function minuteOfDay(value) {
-  const match = /^(\\d{2}):(\\d{2})(?::\\d{2})?$/.exec(value);
+  const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value);
   assert.ok(match, `unexpected clock value: ${value}`);
   return Number(match[1]) * 60 + Number(match[2]);
 }
