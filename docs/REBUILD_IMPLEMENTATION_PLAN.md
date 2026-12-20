@@ -160,3 +160,14 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
   - Vakya assessment: `30347d8cfe9710387cb60df5c5c3d94432a8c042`
   - Drik assessment: `86cb551b188c6d25a379f9ad712956de5318bd47`
 - Latest test verification remains the successful core run for the prior documentation commit: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574666898. A fresh test run should be checked after this plan update.
+
+
+### Progress update — 20 December 2026 (daylight utility and browser WASM build)
+
+- Added `src/astro/daylight.js`, an isolated utility that divides a supplied sunrise-to-sunset interval into eight equal parts. It intentionally does not label any part as Rahu Kalam, Yamagandam, Kuligai or Nalla Neram; those labels remain blocked on the selected tradition's documented rules.
+- Added `tests/daylight.test.js` for contiguous equal intervals, variable day length and invalid inputs. Core test workflow passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575081132.
+- Confirmed from the official `aloistr/swe3wasm` README that version 3.2.0 is intended for browsers, workers and Node.js, includes built-in ephemeris data for 1200-2400, and supports Vite without extra configuration. This corrects the earlier assumption that the package was only suitable for Node-based validation.
+- Added a Vite browser proof of concept under `experiments/swe3wasm-browser/`, pinned Vite 8.4.4, and added `.github/workflows/test-swe3wasm-browser.yml`.
+- Browser bundle workflow passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575081205. It verified generated HTML, JavaScript and WASM assets and uploaded artifact `swe3wasm-browser-poc` (artifact ID 17345565288; 14-day retention). This verifies bundling, not yet execution in a real/headless browser.
+- Updated `docs/ADR-001-SWISSEPH-WASM.md` with the proof-of-concept result and remaining production gates.
+- The proof of concept is not connected to the live calendar. Do not change the production calculation path until runtime browser tests, offline caching, reference fixtures and licence review are complete.
