@@ -369,8 +369,8 @@
     ],
     "reference_comparison": {
       "reference": "US Naval Observatory Astronomical Applications API v4.0.1",
-      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573482978",
-      "artifact_id": 17344168855,
+      "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573580956",
+      "artifact_id": 17344039689,
       "artifact_name": "usno-swiss-sunrise-comparison",
       "sample_count": 15,
       "locations": [
