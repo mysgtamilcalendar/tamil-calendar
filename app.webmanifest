@@ -1,0 +1,28 @@
+{
+  "id": "/tamil-calendar/",
+  "name": "MY & SG CALENDAR",
+  "short_name": "MY & SG CAL",
+  "description": "Malaysia and Singapore Tamil calendar with Panchangam, festivals, Rasi horoscope and traditional calendar tools.",
+  "lang": "en-MY",
+  "start_url": "/tamil-calendar/",
+  "scope": "/tamil-calendar/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E0",
+  "theme_color": "#8B0000",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    {
+      "src": "/tamil-calendar/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/tamil-calendar/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
