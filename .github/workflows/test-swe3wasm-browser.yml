@@ -28,7 +28,7 @@ jobs:
       - name: Install pinned project dependencies
         run: npm install --no-audit --no-fund
       - name: Install Chromium for browser runtime test
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Build isolated browser proof of concept
         run: npm run build:wasm-poc
       - name: Run headless Chromium WebAssembly smoke test
