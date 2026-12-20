@@ -4,12 +4,7 @@ Status: initial provisional comparison completed; reference observations remain 
 
 ## Purpose
 
-Acquire independent sunrise/sunset reference observations for the first four MY & SG CALENDAR validation locations:
-
-- Penang
-- Kuala Lumpur
-- Johor Bahru
-- Singapore
+Acquire independent sunrise/sunset reference observations for all 17 registered MY & SG CALENDAR locations, covering 13 Peninsular Malaysia locations, Labuan, Sabah, Sarawak and Singapore.
 
 The first comparison is an astronomical upper-limb comparison. It is not a validation of the Hindu middle-limb sunrise convention, nor of Drik Panchangam day assignment.
 
@@ -38,7 +33,7 @@ The checked-in request matrix is `tests/fixtures/usno-sunrise-reference-request-
 node scripts/acquire-usno-sunrise-references.mjs
 ```
 
-It writes 16 raw responses to `artifacts/usno-sunrise-reference-responses.json` by default (four locations × four dates). An alternate output path can be supplied as the first argument. The script does not alter application data or commit the downloaded responses. It records retrieval timestamps, API version, request URLs and an explicit unreviewed/redistribution-not-cleared status. A test checks that the request matrix stays aligned with the application registry.
+It writes 68 raw responses to `artifacts/usno-sunrise-reference-responses.json` by default (17 locations × four dates). An alternate output path can be supplied as the first argument. The script does not alter application data or commit the downloaded responses. It records retrieval timestamps, API version, request URLs and an explicit unreviewed/redistribution-not-cleared status. A test checks that the request matrix stays aligned with the application registry.
 
 The GitHub Actions workflow runs the acquisition automatically when the relevant files change in a pull request targeting `main`, and it also supports manual dispatch once the workflow file is present on the repository's default branch. GitHub requires that default-branch presence for `workflow_dispatch`. Each run uploads the raw JSON as a seven-day artifact for review; it does not commit the raw responses or change the production app.
 
@@ -64,15 +59,15 @@ Use a minimum of three seasonal dates for each of the four locations:
 
 Add 29 February 2024 (or another leap-day sample within the supported range) as a separate calendar/time conversion check. These samples are a smoke-test matrix, not sufficient evidence for full 1940–2100 accuracy.
 
-The 17-location request matrix is now defined, but the 68 new responses have not yet been acquired or compared. The wider 1940–2100 sampled-year matrix remains a separate validation stage.
+The 17-location request matrix has been acquired and compared in GitHub Actions run [50583846892](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892). The automated comparison checked 136 sunrise/sunset events across 68 location/date records. The maximum rounded-minute difference was 1 minute; all comparisons were within the provisional two-minute tolerance. This is a successful calculation-plumbing and convention-alignment check for the provisional city coordinates and 0 m baseline, not a certification of town-level sunrise accuracy or formal acceptance of the raw reference data. The wider 1940–2100 sampled-year matrix remains a separate validation stage.
 
 ## Initial comparison result (20 December 2026)
 
-A first provisional sample set has been checked in at `tests/fixtures/usno-sunrise-reference-samples.json`: 16 observations covering sunrise and sunset for four locations (Penang, Kuala Lumpur, Johor Bahru and Singapore) across four dates (20 March 2026, 21 June 2026, 20 December 2026 and 29 February 2024). The values were acquired from the USNO one-day API. The fixture explicitly retains `provisional-unreviewed` and `redistribution-not-cleared` status; its coordinates are the application's provisional representative city coordinates and the comparison uses the documented 0 m test baseline.
+An initial provisional sample set has been checked in at `tests/fixtures/usno-sunrise-reference-samples.json`: 16 observations covering sunrise and sunset for four locations across four dates. The expanded 17-location run acquired 68 raw location/date responses and compared 136 sunrise/sunset events. The values were acquired from the USNO one-day API. The fixture explicitly retains `provisional-unreviewed` and `redistribution-not-cleared` status; its coordinates are the application's provisional representative city coordinates and the comparison uses the documented 0 m test baseline.
 
-The comparison test calculates the application's astronomical upper-limb events and checks local clock times against those 16 USNO samples with a provisional two-minute tolerance. GitHub Actions run [50583467957](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583467957) completed successfully on 20 December 2026: all 56 Node tests passed, including the provisional USNO comparison test. This is evidence that the current implementation agrees with this limited sample set within the configured tolerance. It is not independent reviewer sign-off, not a cleared redistribution decision, and not proof of full-range or town-level sunrise accuracy.
+The expanded comparison script calculates the application's astronomical upper-limb events and checks local clock times against all 68 USNO records (136 events) with a provisional two-minute tolerance. GitHub Actions run [50583846892](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892) completed successfully on 20 December 2026. All 136 comparisons were within tolerance, with a maximum rounded-minute difference of 1 minute. This is evidence that the current implementation agrees with this limited seasonal/leap-day sample set within the configured tolerance. It is not independent reviewer sign-off, not a cleared redistribution decision, and not proof of full-range or town-level sunrise accuracy.
 
-Before treating these values as formal reference fixtures, reviewers must verify the raw USNO responses, confirm coordinate/elevation assumptions, record attribution/reuse clearance, and sign off the accepted tolerance. Expand coverage to the full location registry and additional dates only after those provenance and convention checks are addressed.
+Before treating these values as formal reference fixtures, reviewers must verify the raw USNO responses, confirm coordinate/elevation assumptions, record attribution/reuse clearance, and sign off the accepted tolerance. Add additional dates across 1940–2100 after those provenance and convention checks are addressed.
 
 ## Fixture acceptance requirements
 
