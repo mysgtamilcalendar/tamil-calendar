@@ -37,3 +37,18 @@ test("extracts sunrise and sunset from the documented GeoJSON response structure
 test("rejects a response without ordinary rise/set values", () => {
   assert.throws(() => extractSolarEvents({ properties: { data: { sundata: [] } } }, "2026-03-20", 8), /no ordinary sunrise\/sunset/);
 });
+
+test("rejects malformed dates, impossible clock times, and invalid offsets", () => {
+  assert.throws(() => localTimeToUt1("2026-02-30", "06:10", 8), /Invalid USNO local date/);
+  assert.throws(() => localTimeToUt1("2026-03-20", "24:10", 8), /Unexpected USNO time value/);
+  assert.throws(() => localTimeToUt1("2026-03-20", "06:10", 15), /Unexpected USNO time-zone offset/);
+});
+
+test("ignores null entries while finding rise and set events", () => {
+  const body = { properties: { data: { sundata: [
+    null, { phen: "Rise", time: "06:05" }, null, { phen: "Set", time: "18:20" }
+  ] } } };
+  const events = extractSolarEvents(body, "2026-03-20", 8);
+  assert.equal(events.sunrise.localTime, "06:05");
+  assert.equal(events.sunset.localTime, "18:20");
+});
