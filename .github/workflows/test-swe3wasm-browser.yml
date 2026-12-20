@@ -33,6 +33,8 @@ jobs:
         run: npm run build:wasm-poc
       - name: Run headless Chromium and WebKit WebAssembly smoke tests
         run: npm run test:wasm-browser
+      - name: Test app first install and offline reload in Chromium
+        run: npm run test:pwa-offline
       - name: Verify generated browser assets
         shell: bash
         run: |
