@@ -1,0 +1,32 @@
+name: Browser and offline smoke tests
+
+on:
+  push:
+    branches: [main, 'fix/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Test app navigation, responsive layouts and offline reload
+        run: npm run test:pwa-offline
+      - name: Build isolated Swiss Ephemeris browser proof of concept
+        run: npm run build:wasm-poc
+      - name: Test Swiss Ephemeris WASM in Chromium and WebKit
+        run: npm run test:wasm-browser
