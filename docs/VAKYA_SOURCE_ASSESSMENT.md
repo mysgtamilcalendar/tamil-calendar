@@ -100,3 +100,19 @@ The archive also lists 2013-2014 through 2020-2021 and 2021-2022 (Tamil); the 20
 
 **Correction to earlier cross-reference notes:** pages 12-35 (Vakya) and 48-71 (Drik) are verified for the **2025-2026 Vishvavasu** edition, not yet for 2024-2025 Kurothi. Do not transfer those page numbers to another edition.
 
+
+
+### Additional calculation-rule observations from the 2025-2026 Vishvavasu edition
+
+The 2025-2026 edition's English instructions state that:
+- the base almanac is calculated in Malaysian Standard Time using Kuala Lumpur latitude, longitude and sunrise;
+- its Tamil date runs from one sunrise to the next;
+- Tithi and Nakshatra endings are expressed as clock times, with the next segment beginning after the listed end time;
+- it presents separate Vakya and Drik sections;
+- local timing adjustments are described through a monthly sunrise-difference table, and it says Tithi/Nakshatra ending times and planetary positions do not change between Malaysian/Singapore cities under its stated method, while Udhayathi time should use the relevant city's sunrise.
+
+The same instructions describe local Rahu Kalam and other timing adjustments by adding/subtracting city sunrise differences. This is a specific published convention to document if the aim is to reproduce this edition; it must not automatically be assumed to be the correct rule for every other almanac or the app's preferred future location engine.
+
+The PDF text search did not identify an explicit ayanamsa name or a precise upper-limb/middle-limb sunrise definition. These remain unresolved. Its statements about the method are the publisher's own description, not an independent proof of astronomical accuracy.
+
+Source: https://kannanpanchangam.com/download/1617/ (English instructions, printed pages 3-5; index identifies Vakya pages 12-35 and Drik pages 48-71).
