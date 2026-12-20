@@ -119,6 +119,12 @@ export function findNextAngularBoundary(swe, jdUt1, definition, options = {}) {
 }
 
 export function calculateDrikPanchangamBoundaries(swe, jdUt1, options = {}) {
+  if (!Number.isFinite(jdUt1)) throw new TypeError("jdUt1 must be finite");
+  const toleranceSeconds = options.toleranceSeconds ?? 0.5;
+  const maxSearchDays = options.maxSearchDays ?? 3;
+  if (!(toleranceSeconds > 0) || !(maxSearchDays > 0)) {
+    throw new RangeError("Search tolerances must be positive");
+  }
   const ayanamsa = options.ayanamsa ?? swe.SE_SIDM_LAHIRI;
   const positions = readSiderealLongitudes(swe, jdUt1, ayanamsa);
   const tithiAngle = normalizeDegrees(positions.moonLongitude - positions.sunLongitude);
