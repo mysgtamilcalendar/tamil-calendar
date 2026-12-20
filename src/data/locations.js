@@ -21,7 +21,7 @@ export const LOCATIONS = Object.freeze([
   { id: "melaka", nameEn: "Melaka", nameTa: "மலாக்கா", latitude: 2.1896, longitude: 102.2501, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
   { id: "johor", nameEn: "Johor", nameTa: "ஜோகூர்", latitude: 1.4927, longitude: 103.7414, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
   { id: "pahang", nameEn: "Pahang", nameTa: "பகாங்", latitude: 3.8077, longitude: 103.3260, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
-  { id: "terengganu", nameEn: "Terengganu", nameTa: "தெரengகானு", latitude: 5.3290, longitude: 103.1375, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
+  { id: "terengganu", nameEn: "Terengganu", nameTa: "தெரங்கானு", latitude: 5.3290, longitude: 103.1375, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
   { id: "kelantan", nameEn: "Kelantan", nameTa: "கிளாந்தான்", latitude: 6.1254, longitude: 102.2386, timeZone: "Asia/Kuala_Lumpur", coordinateStatus: "provisional" },
   { id: "labuan", nameEn: "Labuan", nameTa: "லாபுவான்", latitude: 5.2831, longitude: 115.2308, timeZone: "Asia/Kuching", coordinateStatus: "provisional" },
   { id: "sabah", nameEn: "Sabah", nameTa: "சபா", latitude: 5.9804, longitude: 116.0735, timeZone: "Asia/Kuching", coordinateStatus: "provisional" },
