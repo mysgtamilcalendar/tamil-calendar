@@ -1,71 +1,69 @@
 # Drik sunrise and sunset validation protocol
 
-Status: **isolated implementation and tests pass; 15 astronomical location/date comparisons against USNO are within the proposed 60-second target; edition-matched Drik Hindu-rising validation remains pending.**
+Status: **isolated implementation and tests pass; astronomical upper-limb events passed 111 USNO comparisons across all 17 app locations; the exact sunrise convention for the selected Drik Ganita reference is not yet confirmed.**
 
-## Why two event definitions must be kept separate
+## Keep the two definitions explicit
 
-Swiss Ephemeris documents two distinct definitions:
+Swiss Ephemeris supports two different solar rise/set conventions:
 
-1. **Astronomical sunrise/sunset**: the apparent upper limb of the solar disk meets the horizon. This includes solar semidiameter and atmospheric refraction and uses the observer's local/topocentric horizon.
-2. **Hindu Panchangam sunrise/sunset**: the solar disk centre meets the horizon, with no atmospheric refraction; the calculation uses the geocentric Sun and ignores its small ecliptic latitude.
+1. **Astronomical upper limb** — the apparent upper edge of the solar disc reaches the horizon. This includes the solar semidiameter and atmospheric refraction and uses the observer's local/topocentric horizon.
+2. **Hindu middle limb** — the centre of the solar disc reaches the horizon, without atmospheric refraction. Swiss Ephemeris uses the geocentric Sun and ignores its small ecliptic latitude.
 
-Swiss Ephemeris exposes the second convention with `SE_BIT_HINDU_RISING`. It is not a cosmetic display option: the two event times differ, and Panchangam day assignment can change near a Tithi or Nakshatra boundary. The application must never silently use one convention for the other.
+The second convention is not a universal definition for every Panchangam. It must not be labelled simply as “the Panchangam sunrise” without naming the source and rule set.
 
-## Proposed calculation outputs
+## Public Drik Panchang methodology lead
 
-Keep separate fields in the calculation layer:
+Drik Panchang's published sunrise utility displays both **Edge** and **Middle Limb** values. Its current settings page identifies **Edges** as the default and says it uses the Sun's upper edge with refraction; it also says elevation is disabled by default. The same utility explains that Panchang makers do not all use the same sunrise definition.
 
-- `astronomicalSunriseUt1` / `astronomicalSunsetUt1`
-- `panchangamSunriseUt1` / `panchangamSunsetUt1`
+This is a useful public benchmark lead, not proof that every Drik Ganita almanac follows the same setting. The app must identify the exact reference almanac/edition and its configuration before selecting a production day-assignment convention. Do not copy its code or redistribute its displayed data without permission.
 
-The selected Drik reference almanac must determine which event definition controls the traditional day assignment. Until that reference convention is confirmed, do not connect either value to the production calendar.
+References:
+- Drik Panchang sunrise definitions and current settings: https://www.drikpanchang.com/panchang/sunrise/panchang-sunrise.html
+- Drik Panchang settings: https://www.drikpanchang.com/settings/drikpanchang-settings.html
+- Drik Panchang FAQ on Hindu sunrise: https://www.drikpanchang.com/faq/faq-ans2.html
 
-## Current isolated implementation
+## Calculation outputs
 
-Implemented in `src/astro/sunrise.js` as `calculateSolarEvents()`. It returns separate astronomical and Panchangam sunrise/sunset values, keeps event instants in UT1, converts local midnight using IANA time-zone rules, and formats results in the selected local zone. Automated tests cover Penang and Singapore, a historical date, date boundaries, convention ordering and invalid inputs. Latest successful core test run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572604804. This module is not connected to the production calendar UI.
+The isolated module in `src/astro/sunrise.js` returns separate fields:
+
+- `astronomicalUpperLimb.sunrise` / `astronomicalUpperLimb.sunset`
+- `hinduMiddleLimb.sunrise` / `hinduMiddleLimb.sunset`
+
+Each event includes its UT1 Julian day and local date/time. The `conventions` object describes each method. The module is not connected to the live calendar UI.
 
 ## Swiss Ephemeris implementation contract
 
-Use the pinned `swe3wasm@3.2.0` package (Swiss Ephemeris 3.02.00). Its JavaScript API exposes the C function as `rise_trans()`, with the C arguments in the same order and output fields `retflag`, `tret` and `serr`.
+Use the pinned `swe3wasm@3.2.0` package (Swiss Ephemeris 3.02.00). Its JavaScript API exposes the C function as `rise_trans()`, with output fields `retflag`, `tret` and `serr`.
 
 - Body: `SE_SUN`.
 - Event: `SE_CALC_RISE` or `SE_CALC_SET`.
 - Ephemeris: `SEFLG_SWIEPH`.
-- Panchangam convention: OR the event with `SE_BIT_HINDU_RISING`.
-- Astronomical convention: use the default event flags (apparent upper limb with refraction).
+- Astronomical upper limb: default rise/set event flags; pressure and temperature are explicit inputs. If pressure is zero, Swiss Ephemeris estimates it from observer elevation and temperature.
+- Hindu middle limb: OR the event with `SE_BIT_HINDU_RISING`. Swiss Ephemeris documents this flag as combining no refraction, disc centre and geocentric Sun without ecliptic latitude. Pressure, temperature and observer elevation do not affect this convention.
 - Observer coordinates: east-positive longitude, north-positive latitude, elevation in metres above sea level.
-- For astronomical events, pressure and temperature are explicit inputs. If pressure is zero, Swiss Ephemeris estimates it from observer elevation and temperature. Record the actual inputs in every result.
-- For Hindu events, pressure, temperature and observer elevation do not affect the convention described by Swiss Ephemeris.
 - Start the search at the selected local civil date's midnight converted to UT1; convert returned UT1 event instants to local civil time only for presentation. Do not add a fixed UTC offset to a Julian day by hand.
 - Treat `retflag = -2` as no rise/set event, and `retflag = ERR` as a calculation error. Never substitute a guessed time.
 
-The `swe3wasm` maintainer's `examples/rise_set.mjs` demonstrates the package call shape, local-time conversion and result handling. The Swiss Ephemeris 3.02.00 manual, section 8.12 and 8.12.1, defines the event flags and the distinction between astronomical and Hindu rising.
+The `swe3wasm` maintainer's `examples/rise_set.mjs` demonstrates the package call shape and local-time conversion. The Swiss Ephemeris manual, section 8.12.1, defines the distinction between astronomical and Hindu rising.
 
-## Independent reference strategy
+## Astronomical upper-limb comparison with USNO
 
-Use the U.S. Naval Observatory (USNO) Complete Sun and Moon Data API as an independent cross-check for **astronomical** sunrise and sunset. It accepts a date, latitude/longitude and optional time-zone offset, and covers 1700-2100. The documented one-day endpoint uses sea-level height by default; this comparison therefore sets the Swiss observer elevation to zero. The API reports local-time phenomena and null when an event does not occur.
+The USNO Complete Sun and Moon Data API provides an independent cross-check for conventional astronomical sunrise and sunset. Its one-day endpoint uses the apparent upper limb with average atmospheric refraction and returns local-time phenomena. The comparison used zero observer elevation for Swiss Ephemeris, matching the USNO endpoint's default sea-level reference, and UTC+8.
 
-The USNO computational definition is the Sun's centre at a geometric zenith distance of 90.8333 degrees (50 arcminutes below the horizontal plane), representing the upper limb with average refraction. It notes that actual observed times can differ by a minute or more due to atmospheric conditions and local topography. Therefore:
-- compare like-for-like astronomical events only;
-- record coordinates, elevation, time zone, date, USNO API version and retrieval date;
-- account for USNO's published output precision and do not claim observational precision beyond the reference;
-- do not use USNO astronomical sunrise as a reference for the Hindu Panchangam sunrise convention;
-- obtain a licensed, edition-matched Drik almanac or independently documented Hindu-rising reference before accepting Panchangam sunrise results.
+The automated comparison completed successfully across all 17 app locations. It collected 111 location/date samples and 222 event comparisons. Six representative locations received monthly 2026 sampling plus a 2024 leap-day case; the other 11 locations received three seasonal samples each. All comparisons were within the proposed 60-second target. Maximum absolute differences were 33 seconds for sunrise and 32 seconds for sunset.
 
-Initial regional reference locations should include Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore. Expand to every supported location after the representative comparison pipeline is stable.
+Coordinates were copied from the app's existing `STATE_COORDS` table and are not independently surveyed. USNO output is rounded to the nearest minute; this is a sample-level model comparison, not a guarantee of actual observed sunrise.
 
-## Astronomical reference comparison outcome
-
-The automated USNO comparison completed successfully across all 17 app locations. It collected 111 location/date samples and 222 event comparisons. Six representative locations received monthly 2026 sampling plus a 2024 leap-day case; the other 11 locations received three seasonal samples each. All comparisons were within the proposed 60-second target. Maximum absolute differences were 33 seconds for sunrise and 32 seconds for sunset. The coordinates were copied from the app's existing `STATE_COORDS` table and are not independently surveyed. See `docs/USNO_SUNRISE_RESULTS.md` and workflow run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405.
-
-This is sample-level model comparison only. USNO output is minute-rounded and actual atmospheric/local-horizon observations can differ. It does not validate Hindu Panchangam sunrise.
+See `docs/USNO_SUNRISE_RESULTS.md` and workflow run:
+https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50573830405
 
 ## Remaining validation work
 
-- Acquire and archive USNO astronomical sunrise/sunset fixtures for representative Malaysia and Singapore locations and dates. The initial automated comparison covers five locations (Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore) on three 2026 seasonal dates (March, June and December).
-- Compare astronomical event instants with the USNO API using matched coordinates, height, time zone and atmospheric convention; account for its rounding and atmospheric uncertainty.
-- Validate Hindu Panchangam sunrise against a licensed, edition-matched Drik almanac or another independently documented Hindu-rising reference.
-- Expand tests to every supported location, local date rollover, and dates near Panchangam boundaries.
+- Confirm the exact Drik Ganita reference almanac/edition and whether it uses upper-edge or middle-limb sunrise for daily assignment.
+- Compare the selected convention against licensed, edition-matched reference values. USNO cannot validate the Hindu middle-limb convention.
+- Independently verify the 17 app coordinates and determine whether location elevation should be zero or city-specific.
+- Add dense samples around sunrise, date rollover and Tithi/Nakshatra transition boundaries.
+- Keep the two outputs separately labelled in the UI; never silently substitute one for the other.
 
 ## Acceptance and release gates
 
@@ -73,9 +71,9 @@ This is sample-level model comparison only. USNO output is minute-rounded and ac
 - Each event is returned as a UT1 instant and converted to the selected location's local date/time.
 - Sunrise and sunset must be ordered and belong to the intended local civil date.
 - No missing or duplicated events; explicit handling for no-event/error returns.
-- Astronomical and Panchangam modes must be independently tested.
-- The proposed 60-second target applies only to matched model/reference conventions and rounded reference data; it is not a guarantee of actual observed sunrise.
-- Do not use either event in production Panchangam day assignment until the chosen Drik reference convention and transition-date comparisons are documented.
+- Both event conventions must be independently tested.
+- The proposed 60-second target applies only to matched astronomical upper-limb model/reference settings and rounded reference data; it does not apply to Hindu middle-limb results.
+- Do not use either event in production day assignment until the chosen Drik reference convention and transition-date comparisons are documented.
 
 ## References
 
