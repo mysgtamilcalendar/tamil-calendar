@@ -68,6 +68,19 @@ try {
     }
   }
 
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(100);
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth
+    }));
+    if (dimensions.document > dimensions.viewport + 1 || dimensions.body > dimensions.viewport + 1) {
+      throw new Error(`Horizontal page overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+    }
+  }
+
   await context.setOffline(true);
   const offlineLoad = await page.reload({ waitUntil: "domcontentloaded" });
   if (!offlineLoad?.ok()) throw new Error(`Offline navigation did not return a successful cached response: ${offlineLoad?.status()}`);
