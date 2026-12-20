@@ -38,11 +38,11 @@ A custom C-to-WASM bridge and Emscripten workflow were briefly created as an exp
 
 The existing app is primarily a standalone `index.html` PWA. A separate Vite proof of concept now verifies that the pinned package can be bundled for browsers; it remains isolated from the live app.
 
-Browser proof of concept (implemented, isolated; build verified, runtime browser test pending):
+Browser proof of concept (implemented, isolated; Chromium runtime test passed):
 - `experiments/swe3wasm-browser/` imports the pinned package through Vite and calculates a neutral test-date Sun/Moon result.
 - `npm run build:wasm-poc` builds to `dist/swe3wasm-browser/`.
 - `.github/workflows/test-swe3wasm-browser.yml` builds the browser bundle and verifies that the generated HTML, JavaScript and `.wasm` assets exist.
-- Successful workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575081205. Artifact `swe3wasm-browser-poc` was uploaded (artifact ID 17345565288; 14-day retention).
+- Successful runtime workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575622054. The earlier build-only artifact is retained separately; the runtime workflow also uploads a fresh `swe3wasm-browser-poc` artifact.
 
 Before production integration:
 1. Confirm the deployed WASM URL and MIME type work on GitHub Pages.
@@ -69,7 +69,7 @@ The current repository smoke tests verify:
 - the WASM package initializes and reports Swiss Ephemeris 3.02.00;
 - Sun and Moon calculations return finite normalized longitudes and speeds at sample dates distributed across 1940-2100;
 - the isolated Vite browser bundle builds successfully and contains the expected JavaScript and WebAssembly assets;
-- the isolated browser entry point is wired to calculate Lahiri sidereal Sun and Moon longitudes; the current workflow verifies the production bundle and emitted assets, but does not yet execute the page in a headless browser.
+- headless Chromium loads the built page, instantiates the WASM module, calculates Lahiri sidereal Sun and Moon longitudes, checks the reported Swiss Ephemeris version, and fails on page errors.
 
 These are package-integration and date-range smoke tests only. They do not establish arcsecond accuracy, Drik convention correctness, Panchangam transition accuracy, sunrise accuracy, or astrology chart accuracy.
 
