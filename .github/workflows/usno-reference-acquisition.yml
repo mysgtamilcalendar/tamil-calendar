@@ -1,6 +1,13 @@
 name: USNO reference acquisition
 
 on:
+  push:
+    branches: ['fix/location-specific-sunrise-timezones']
+    paths:
+      - '.github/workflows/usno-reference-acquisition.yml'
+      - 'scripts/acquire-usno-sunrise-references.mjs'
+      - 'scripts/usno-time-normalization.mjs'
+      - 'tests/fixtures/usno-sunrise-reference-request-matrix.json'
   pull_request:
     branches: [main]
     paths:
