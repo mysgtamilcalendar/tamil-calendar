@@ -180,3 +180,12 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Runtime browser workflow passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575622054.
 - Core Node test workflow passed on the same commit: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575622079.
 - This confirms the pinned WASM module can execute in Chromium when served by Vite. It does not yet prove GitHub Pages deployment MIME behavior, mobile Safari/Android compatibility, service-worker precaching, clean-install offline operation, or production integration.
+
+
+### Progress update — 20 December 2026 (Chromium and WebKit runtime verification)
+
+- Extended the isolated Playwright smoke test to run the same Swiss Ephemeris WASM checks in both headless Chromium and WebKit.
+- Both browser engines passed: the Vite-served page initialized Swiss Ephemeris 3.02.00, returned finite Lahiri sidereal Sun and Moon longitudes, and produced no page errors. Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575730663.
+- Updated the workflow step labels and ADR to accurately describe the two-engine test.
+- Calendar core tests passed on the latest documentation/licence commit: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575814261. GitHub Pages build and deployment also passed: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575813536.
+- These results validate the isolated browser proof of concept only. GitHub Pages WASM MIME behaviour, mobile Safari/Android devices, offline first launch, independent Panchangam reference fixtures and live calendar integration remain separate gates.
