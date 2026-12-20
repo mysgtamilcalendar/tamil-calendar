@@ -45,8 +45,13 @@ function parseVectors(resultText) {
 function norm(v) { return Math.hypot(...v); }
 function angularDifferenceArcsec(a, b) {
   const na = norm(a), nb = norm(b);
-  const dot = a.reduce((sum, value, i) => sum + value * b[i], 0) / (na * nb);
-  return Math.acos(Math.max(-1, Math.min(1, dot))) * 180 / Math.PI * 3600;
+  const cross = [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+  const dot = a.reduce((sum, value, i) => sum + value * b[i], 0);
+  return Math.atan2(norm(cross), dot) * 180 / Math.PI * 3600;
 }
 
 const results = [];
