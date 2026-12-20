@@ -43,7 +43,7 @@ The `swe3wasm` maintainer's `examples/rise_set.mjs` demonstrates the package cal
 
 ## Independent reference strategy
 
-Use the U.S. Naval Observatory (USNO) Complete Sun and Moon Data API as an independent cross-check for **astronomical** sunrise and sunset. It accepts date, latitude/longitude, optional time-zone and height inputs, and covers 1700-2100. The API reports local-time phenomena and null when an event does not occur.
+Use the U.S. Naval Observatory (USNO) Complete Sun and Moon Data API as an independent cross-check for **astronomical** sunrise and sunset. It accepts a date, latitude/longitude and optional time-zone offset, and covers 1700-2100. The documented one-day endpoint uses sea-level height by default; this comparison therefore sets the Swiss observer elevation to zero. The API reports local-time phenomena and null when an event does not occur.
 
 The USNO computational definition is the Sun's centre at a geometric zenith distance of 90.8333 degrees (50 arcminutes below the horizontal plane), representing the upper limb with average refraction. It notes that actual observed times can differ by a minute or more due to atmospheric conditions and local topography. Therefore:
 - compare like-for-like astronomical events only;
@@ -56,7 +56,7 @@ Initial regional reference locations should include Penang, Kuala Lumpur, Kota K
 
 ## Remaining validation work
 
-- Acquire and archive USNO astronomical sunrise/sunset fixtures for representative Malaysia and Singapore locations and dates.
+- Acquire and archive USNO astronomical sunrise/sunset fixtures for representative Malaysia and Singapore locations and dates. The initial automated comparison covers five locations (Penang, Kuala Lumpur, Kota Kinabalu, Kuching and Singapore) on three 2026 seasonal dates (March, June and December).
 - Compare astronomical event instants with the USNO API using matched coordinates, height, time zone and atmospheric convention; account for its rounding and atmospheric uncertainty.
 - Validate Hindu Panchangam sunrise against a licensed, edition-matched Drik almanac or another independently documented Hindu-rising reference.
 - Expand tests to every supported location, local date rollover, and dates near Panchangam boundaries.
