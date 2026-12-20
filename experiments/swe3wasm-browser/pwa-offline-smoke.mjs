@@ -78,6 +78,14 @@ try {
     }
   }
 
+  await page.click("#b-fest");
+  await page.locator("#festivalYearSel").selectOption(String(expectedMaxYear));
+  const festivalPanelText = await page.locator("#tab-fest").innerText();
+  if (expectedMaxYear !== 2026 && !festivalPanelText.includes(`Festival dates for ${expectedMaxYear}`)) {
+    throw new Error("Festival tab does not clearly identify the selected year with no verified festival dataset");
+  }
+  await page.click("#b-calendar");
+
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(100);
