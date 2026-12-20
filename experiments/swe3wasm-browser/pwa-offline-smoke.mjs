@@ -59,10 +59,12 @@ try {
       }
     }
   }
-  for (const languageIndex of [0, 1]) {
-    const uniqueOverview = new Set(rasiReadings.map(reading => reading.overview[languageIndex]));
-    if (uniqueOverview.size !== 12) {
-      throw new Error(`Rasi overview content is repeated in language index ${languageIndex}`);
+  for (const field of horoscopeFields) {
+    for (const languageIndex of [0, 1]) {
+      const uniqueText = new Set(rasiReadings.map(reading => reading[field][languageIndex]));
+      if (uniqueText.size !== 12) {
+        throw new Error(`Rasi ${field} content is repeated in language index ${languageIndex}`);
+      }
     }
   }
 
