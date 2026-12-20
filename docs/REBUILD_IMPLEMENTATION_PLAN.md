@@ -127,3 +127,23 @@ A store release is not approved solely because the website loads or the PWA mani
 
 Latest successful core test run at the time of this update:
 https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
+
+
+### Progress update — 20 December 2026 (reference archive expansion)
+
+- Expanded the Vakya and Drik source assessments to record three publisher-hosted Kannan Panchangam English editions: 2020-2021 Sarvari, 2024-2025 Kurothi and 2026-2027 Parabhava. Each is identified as a paired Vakya/Drik reference candidate; the 2020-2021 cover indicates Malaysia Time, the 2024-2025 cover indicates Malaysia and Singapore Time, and the 2026-2027 introduction describes Malaysian Standard Time and a Kuala Lumpur baseline.
+- Added direct publisher-hosted PDF links and a Singapore 2024 accurate-time table as a regional cross-check lead. These are source-discovery records only; no numerical table content has been copied into the app or tests.
+- Explicitly kept all three editions as candidates, not approved authorities. Their edition-specific calculation settings, any changes between years, and written rights for test-fixture storage and app redistribution remain to be confirmed with the publisher.
+- Updated source assessments:
+  - `docs/VAKYA_SOURCE_ASSESSMENT.md`
+  - `docs/DRIK_REFERENCE_ASSESSMENT.md`
+- The documentation-only commit `3a36e154c66fb2c6132fae5ad4de04d5a8480aed` passed the Calendar core tests successfully: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574666898
+- Repository tree review confirms that the current branch does not contain the previously described standalone official Swiss Ephemeris C-source WebAssembly build workflow or bridge files. The pinned `swe3wasm` package is currently used by Node-based validation tests only. Browser/PWA integration must not be claimed complete; a reproducible browser build path still needs to be designed and verified.
+
+### Next implementation gates
+
+1. Contact the publisher for written permission and per-edition calculation settings; do not infer permission from public PDF availability.
+2. Verify the 2020-2021, 2024-2025 and 2026-2027 books page-by-page for section structure, city coverage, sunrise conventions and overlap-year consistency.
+3. Obtain a 2025-2026 edition if available and confirm its title/year directly with the publisher.
+4. Build and test a reproducible browser-compatible Swiss Ephemeris module in a separate branch or isolated workflow before considering integration.
+5. Continue dense Drik boundary tests and local sunrise-day assignment only after the reference conventions are confirmed.
