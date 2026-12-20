@@ -1,0 +1,58 @@
+# Drik Ganita independent validation plan
+
+Prepared: 2026-12-20
+
+Status: **experimental solver and self-consistency tests exist; independent ephemeris comparison fixtures are not yet acquired. The Drik engine is not approved for production use.**
+
+## Current implementation
+
+`src/astro/drik-panchangam.js` calculates sidereal Sun/Moon longitudes using Swiss Ephemeris 3 with Lahiri ayanamsa, then finds the next angular boundaries for:
+
+- Tithi: elongation of Moon minus Sun, 12° segments;
+- Nakshatra: sidereal Moon longitude, 27 equal segments;
+- Yoga: sum of sidereal Sun and Moon longitudes, 27 equal segments;
+- Karana: 6° half-tithi segments, with the traditional seven movable and four fixed names.
+
+The solver brackets the next boundary and bisects to a configurable time tolerance. The current tests establish basic bounds, wrapping, supported date-span finiteness and internal boundary crossing. These are software/self-consistency tests, not independent accuracy evidence. The module is explicitly experimental and disconnected from the production calendar UI.
+
+## Independent ephemeris candidate: NASA/JPL Horizons
+
+JPL Horizons provides an independent numerical ephemeris service and an API. Its observer-table quantity 31 is documented as apparent observer ecliptic longitude and latitude, including light-time, gravitational deflection and stellar aberration. For a geocentric comparison, use the Earth geocentre as the observing centre and query the Sun and Moon separately.
+
+References:
+- API specification: https://ssd-api.jpl.nasa.gov/doc/horizons.html
+- Horizons manual: https://ssd.jpl.nasa.gov/horizons/manual.html
+- Swiss Ephemeris 3 manual, appendix comparing Horizons frames: https://www.astro.com/swisseph/swisseph3.pdf
+
+## Comparison protocol
+
+1. Request apparent geocentric ecliptic longitude/latitude for the Sun (Horizons target 10) and Moon (target 301), centre `500@399`, with explicit TT timestamps.
+2. Preserve the full request parameters, API response, API version, retrieval time, target IDs, centre, coordinate quantity, timescale and frame metadata.
+3. Match the Horizons ecliptic frame and apparent-position corrections before comparing with Swiss Ephemeris. Horizons quantity 31 uses IAU 1976/1980 ecliptic-of-date conventions; Swiss Ephemeris documents dedicated JPL-Horizons compatibility flags/options. Do not compare values in mismatched frames or with different light-time/aberration settings.
+4. Convert each timestamp consistently between TT and UT1 using a documented Delta-T source. Do not label TT as UTC or UT1.
+5. Convert the matched tropical ecliptic longitudes to Lahiri sidereal longitudes using a separately checked ayanamsa convention.
+6. Compare Sun and Moon longitudes first. Only after the individual positions pass, compare derived tithi elongation and yoga sum, then independently recompute tithi/nakshatra/yoga/karana boundary instants.
+7. Use multiple dates across 1940–2100, with denser samples around sign changes, tithi/nakshatra transitions and leap days. Include both ordinary and retrograde/fast-changing lunar conditions.
+8. Keep reference fixtures provisional until a reviewer checks raw responses, query metadata, coordinate frames, time scales and reuse/attribution conditions.
+
+## Required tests
+
+- Sun and Moon apparent longitude/latitude match independent Horizons samples within a pre-agreed angular tolerance.
+- Lahiri ayanamsa values match an independently documented reference at the same TT/UT1 instants.
+- Derived tithi and yoga angular values agree after frame and time-scale normalization.
+- Boundary times bracket the correct before/after segment, and independent boundary times agree within a separately approved tolerance.
+- Nakshatra and karana indexing, including all segment boundaries and the 360° wrap, are checked against a documented convention.
+- The same tests cover 1940–2100 and all relevant calendar-day boundaries.
+- Malaysia and Singapore local-date assignment is tested separately from geocentric astronomical instants.
+
+## Known implementation decisions to confirm
+
+- Whether all Panchangam positions should use apparent geocentric ecliptic-of-date or another explicitly selected convention.
+- Whether Lahiri/Chitrapaksha is the intended ayanamsa for both Drik display and transition times.
+- Whether the app's calendar day is sunrise-to-next-sunrise and which sunrise limb convention controls day assignment.
+- Exact names, numbering and display rules for the 27 nakshatras, 27 yogas and 60 karanas.
+- Whether tithi/nakshatra/yoga/karana display includes transition time beyond local midnight or only the current sunrise day.
+
+## Release gate
+
+No production switch or accuracy claim until the independent longitude and transition fixtures pass, reference provenance and reuse are reviewed, and the user-facing conventions are documented. The existing production Panchangam data must remain separate from this experimental engine until then.
