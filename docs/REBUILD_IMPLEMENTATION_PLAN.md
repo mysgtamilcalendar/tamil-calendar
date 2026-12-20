@@ -110,6 +110,7 @@ A store release is not approved solely because the website loads or the PWA mani
 - Sampled DE440-versus-DE441 Sun/Moon vectors are below 0.006 arcsecond after frame alignment at six TDB epochs spanning 1940-2100. This is sample-level numerical consistency, not a blanket accuracy certification.
 - Experimental Drik Tithi, Nakshatra, Yoga and Karana next-boundary solver added in `src/astro/drik-panchangam.js`. Its 0.5-second setting is solver precision, not a guarantee of reference accuracy.
 - Expanded Drik boundary smoke/self-consistency coverage to 11 dates across 1940-2100, including leap-day and century-edge samples; the full core test workflow passed. This does not replace licensed almanac transition comparisons.
+- Documented separate astronomical and Hindu Panchangam sunrise/sunset conventions, Swiss Ephemeris event flags, UT1/local-time handling and USNO cross-check limitations in `docs/DRIK_SUNRISE_PROTOCOL.md`.
 - Historical Vākyakaraṇa critical edition identified as a primary research source; see `docs/VAKYA_SOURCE_ASSESSMENT.md`.
 
 ### Still blocked / not production-ready
