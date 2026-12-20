@@ -1,6 +1,6 @@
 # Independent sunrise reference acquisition plan
 
-Status: procedure documented; no reference observations have been copied into fixtures yet.
+Status: initial provisional comparison completed; reference observations remain unreviewed and are not release fixtures.
 
 ## Purpose
 
@@ -65,6 +65,14 @@ Use a minimum of three seasonal dates for each of the four locations:
 Add 29 February 2024 (or another leap-day sample within the supported range) as a separate calendar/time conversion check. These samples are a smoke-test matrix, not sufficient evidence for full 1940–2100 accuracy.
 
 The 17-location application matrix and the wider 1940–2100 sampled-year matrix remain separate validation stages.
+
+## Initial comparison result (20 December 2026)
+
+A first provisional sample set has been checked in at `tests/fixtures/usno-sunrise-reference-samples.json`: 16 observations covering sunrise and sunset for four locations (Penang, Kuala Lumpur, Johor Bahru and Singapore) across four dates (20 March 2026, 21 June 2026, 20 December 2026 and 29 February 2024). The values were acquired from the USNO one-day API. The fixture explicitly retains `provisional-unreviewed` and `redistribution-not-cleared` status; its coordinates are the application's provisional representative city coordinates and the comparison uses the documented 0 m test baseline.
+
+The comparison test calculates the application's astronomical upper-limb events and checks local clock times against those 16 USNO samples with a provisional two-minute tolerance. GitHub Actions run [50583467957](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583467957) completed successfully on 20 December 2026: all 56 Node tests passed, including the provisional USNO comparison test. This is evidence that the current implementation agrees with this limited sample set within the configured tolerance. It is not independent reviewer sign-off, not a cleared redistribution decision, and not proof of full-range or town-level sunrise accuracy.
+
+Before treating these values as formal reference fixtures, reviewers must verify the raw USNO responses, confirm coordinate/elevation assumptions, record attribution/reuse clearance, and sign off the accepted tolerance. Expand coverage to the full location registry and additional dates only after those provenance and convention checks are addressed.
 
 ## Fixture acceptance requirements
 
