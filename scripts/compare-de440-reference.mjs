@@ -61,7 +61,7 @@ for (const epoch of reference.results) {
 
 const report = {
   schema_version: "1.0",
-  status: "diagnostic cross-ephemeris comparison; frame-bias alignment required before acceptance",
+  status: "diagnostic cross-ephemeris comparison; IAU 2000 frame-bias aligned; sample-level only",
   generated_at: new Date().toISOString(),
   de440_kernel_sha256: reference.kernel_sha256,
   de440_source: reference.source_url,
