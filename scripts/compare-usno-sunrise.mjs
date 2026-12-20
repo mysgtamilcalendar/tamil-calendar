@@ -3,18 +3,32 @@ import initSwe3 from "swe3wasm";
 import { calculateSolarEvents } from "../src/astro/sunrise.js";
 
 const locations = [
-  { id: "penang", name: "Penang", latitude: 5.4164, longitude: 100.3327 },
-  { id: "kuala-lumpur", name: "Kuala Lumpur", latitude: 3.1390, longitude: 101.6869 },
-  { id: "kota-kinabalu", name: "Kota Kinabalu", latitude: 5.9804, longitude: 116.0735 },
-  { id: "kuching", name: "Kuching", latitude: 1.5533, longitude: 110.3592 },
-  { id: "singapore", name: "Singapore", latitude: 1.3521, longitude: 103.8198 }
+  // Representative locations receive monthly samples.
+  { id: "perlis", name: "Perlis", latitude: 6.44, longitude: 100.20, monthly: true },
+  { id: "kedah", name: "Kedah", latitude: 5.99, longitude: 100.47, monthly: false },
+  { id: "penang", name: "Penang", latitude: 5.3655, longitude: 100.4602, monthly: true },
+  { id: "perak", name: "Perak", latitude: 4.60, longitude: 101.09, monthly: false },
+  { id: "selangor", name: "Selangor", latitude: 3.0738, longitude: 101.5183, monthly: false },
+  { id: "kuala-lumpur", name: "Kuala Lumpur", latitude: 3.1390, longitude: 101.6869, monthly: true },
+  { id: "putrajaya", name: "Putrajaya", latitude: 2.9264, longitude: 101.6964, monthly: false },
+  { id: "negeri-sembilan", name: "Negeri Sembilan", latitude: 2.7258, longitude: 101.9424, monthly: false },
+  { id: "melaka", name: "Melaka", latitude: 2.1896, longitude: 102.2501, monthly: false },
+  { id: "johor", name: "Johor", latitude: 1.4927, longitude: 103.7414, monthly: false },
+  { id: "pahang", name: "Pahang", latitude: 3.8126, longitude: 103.3256, monthly: false },
+  { id: "terengganu", name: "Terengganu", latitude: 5.3117, longitude: 103.1324, monthly: false },
+  { id: "kelantan", name: "Kelantan", latitude: 6.1254, longitude: 102.2381, monthly: false },
+  { id: "labuan", name: "Labuan", latitude: 5.2831, longitude: 115.2308, monthly: false },
+  { id: "sabah", name: "Sabah", latitude: 5.9804, longitude: 116.0735, monthly: true },
+  { id: "sarawak", name: "Sarawak", latitude: 1.5533, longitude: 110.3592, monthly: true },
+  { id: "singapore", name: "Singapore", latitude: 1.3521, longitude: 103.8198, monthly: true }
 ];
-const dates = [
+const monthlyDates = [
   "2026-01-15", "2026-02-15", "2026-03-20", "2026-04-15",
   "2026-05-15", "2026-06-21", "2026-07-15", "2026-08-15",
   "2026-09-15", "2026-10-15", "2026-11-15", "2026-12-20",
   "2024-02-29"
 ];
+const seasonalDates = ["2026-03-20", "2026-06-21", "2026-12-20"];
 const TIME_ZONE = "Asia/Kuala_Lumpur";
 const TZ_HOURS = 8;
 
@@ -47,12 +61,12 @@ const report = {
   timezone: TIME_ZONE,
   timezoneOffsetHours: TZ_HOURS,
   swissEphemerisVersion: swe.version(),
-  note: "USNO times are reported to minute precision. Height is left at the API default (sea-level reference); Swiss observer elevation is zero. Monthly 2026 sampling plus a 2024 leap-day case. This is a model comparison, not a comparison with observed weather-dependent horizon events.",
+  note: "USNO times are reported to minute precision. Height is left at the API default (sea-level reference); Swiss observer elevation is zero. Five representative locations receive monthly 2026 sampling plus a 2024 leap-day case; the other 12 app locations receive equinox/solstice seasonal samples. Coordinates match the current app STATE_COORDS and are not independently surveyed. This is a model comparison, not observed weather-dependent horizon events.",
   samples: []
 };
 
 for (const location of locations) {
-  for (const date of dates) {
+  for (const date of (location.monthly ? monthlyDates : seasonalDates)) {
     const url = new URL("https://aa.usno.navy.mil/api/rstt/oneday");
     url.searchParams.set("date", date);
     url.searchParams.set("coords", `${location.latitude}, ${location.longitude}`);
