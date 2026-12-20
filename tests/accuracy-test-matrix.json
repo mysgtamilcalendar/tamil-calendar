@@ -415,8 +415,17 @@
   },
   "reference_source_assessment": {
     "drik": "docs/DRIK_REFERENCE_ASSESSMENT.md",
-    "status": "Kannan Panchangam identified as a strong Malaysia/Singapore paired Vakya and Drik reference lead; exact edition, city rules, sunrise convention and reuse permissions unconfirmed",
     "vakya": "docs/VAKYA_SOURCE_ASSESSMENT.md",
+    "candidate": "Kannan Panchangam 2026-2027 Parabhava edition",
+    "source_url": "https://kannanpanchangam.com/download/2382/",
+    "sections": {
+      "vakya_pages": "18-41",
+      "drik_pages": "74-97",
+      "sunrise_difference_page": 169,
+      "city_coordinates_pages": "170-171",
+      "sunrise_sunset_pages": "174-175"
+    },
+    "status": "strong paired Malaysia/Singapore reference candidate; exact sunrise convention, computational settings, city rules and reuse permissions remain unconfirmed",
     "rule": "Do not approve reference fixtures or production outputs until source edition, calculation conventions and usage rights are documented."
   }
 }
