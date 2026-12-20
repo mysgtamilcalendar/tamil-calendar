@@ -8,7 +8,7 @@ const helper = html.match(/function birthWallTimeToUtc\(date,time,timeZone\)\{[\
 assert.ok(helper, "birthWallTimeToUtc() must exist");
 
 function convert(date, time, zone) {
-  return vm.runInNewContext("(" + helper[0] + "); birthWallTimeToUtc(date,time,timeZone);", {
+  return vm.runInNewContext("(" + helper + "); birthWallTimeToUtc(date,time,timeZone);", {
     date, time, timeZone: zone, Date, Intl, Number, RangeError
   });
 }
