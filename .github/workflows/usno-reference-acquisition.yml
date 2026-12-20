@@ -1,0 +1,29 @@
+name: USNO reference acquisition
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Acquire raw USNO sunrise/sunset responses
+        run: node scripts/acquire-usno-sunrise-references.mjs
+      - name: Upload raw responses for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: usno-sunrise-reference-responses
+          path: artifacts/usno-sunrise-reference-responses.json
+          if-no-files-found: error
+          retention-days: 7
