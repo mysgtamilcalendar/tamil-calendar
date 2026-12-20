@@ -2,7 +2,7 @@
 
 Prepared: 2026-12-20
 
-Status: **historical computational source and a contemporary Malaysia/Singapore paired Vakya+Drik almanac identified; production Vakya implementation remains blocked on exact edition rules and reuse permission.**
+Status: **historical computational source and multiple contemporary Malaysia/Singapore paired Vakya+Drik almanacs identified; production Vakya implementation remains blocked on exact edition rules and reuse permission.**
 
 ## Primary computational source identified
 
@@ -36,24 +36,50 @@ https://asianethnology.org/article/154583-chanting-horoscopic-narratives-explori
 A public modern reference page reports that its own Vakya engine is checked against a named printed Vakya almanac for 2026-27. This is a useful lead for identifying a benchmark edition, not permission to copy its calculations, data or text:
 https://www.epanchang.com/vakya-panchangam-calendar
 
-## Contemporary Malaysia/Singapore reference candidate
+## Contemporary Malaysia/Singapore reference candidates
 
-The 2026-2027 Parabhava edition of Kannan Panchangam is publicly available at:
-https://kannanpanchangam.com/download/2382/
+The publisher's official site says Kannan Panchangam has been published for Malaysia and Singapore since 2011-12, and that Vakya and Thiru Ganita (Drik) are included separately:
+https://kannanpanchangam.com/
 
-Its contents list a separate Vakya Panchangam section on pages 18-41 and a separate Drikkanita section on pages 74-97. The introduction says the almanac is calculated for Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise; it defines the Tamil date as sunrise-to-next-sunrise and presents Tithi/Nakshatra ending times separately by method.
+The following English editions have been identified from publisher-hosted PDFs:
 
-This is a useful contemporary reference candidate for a Malaysia/Singapore app, but it does not replace the need to document the exact Vakya lineage, tables, constants, adaptations and local-day conventions. The PDF's public availability does not grant permission to transcribe or redistribute its tables, text or numeric values. The publisher's reuse permission and computational details must be confirmed before the app adopts it as a formal benchmark or production authority.
+| Edition | Verified cover details | Source |
+|---|---|---|
+| 2020-2021 Sarvari | English; Vakkiyam + Dhirukkanitham; cast for Malaysia Time | https://kannanpanchangam.com/wp-content/uploads/2023/12/KP20-21-Sarvari.pdf |
+| 2024-2025 Kurothi | English; Vakkiyam + Dhirukkanitham; cast for Malaysia and Singapore Time | https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf |
+| 2026-2027 Parabhava | English; separate Vakya and Drik sections; Malaysian Standard Time; Kuala Lumpur baseline described in introduction | https://kannanpanchangam.com/download/2382/ |
+
+The 2026-2027 edition's contents list a separate Vakya Panchangam section on pages 18-41 and a separate Drikkanita section on pages 74-97. Its introduction says the almanac is calculated for Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise; it defines the Tamil date as sunrise-to-next-sunrise and presents Tithi/Nakshatra ending times separately by method.
+
+These three editions provide possible historical, contemporary and overlapping-year comparison windows. They are not yet approved as computational authorities. Differences between editions may reflect changed rules, corrections or editorial conventions; they must not be treated as errors without publisher clarification.
+
+The publisher also hosts some standalone city-specific accurate-time tables, including Singapore 2024:
+https://kannanpanchangam.com/wp-content/uploads/2023/12/2024-Accurate-Times-Singapore.pdf
+This is a useful local timing cross-check, not a substitute for a complete paired Vakya/Drik source.
+
+### Rights and settings limitations
+
+The PDFs' public availability is not an explicit licence to transcribe or redistribute tables, text or numeric values. The publisher's reuse permission and computational details must be confirmed before using the editions as formal benchmark fixtures or production authority.
+
+Open questions for each edition:
+- exact Vakya lineage, source tables, constants, epoch and any edition-specific corrections;
+- sunrise convention (upper edge or middle limb), elevation and coordinate policy;
+- time-scale, ayanāṃśa, tithi/nakshatra boundary and local-day rules;
+- whether the 2026/2027 city-specific approach applies to both methods and to all pages;
+- permission to store numerical values in this repository and redistribute them in the app.
+
+Publisher contact page:
+https://kannanpanchangam.com/contact/
 
 ## Required before coding
 
 1. Select the exact Vakya lineage and printed almanac edition to reproduce.
-2. Obtain a lawfully accessible copy of the selected edition for at least one complete year.
+2. Obtain confirmation from the publisher of the computational settings for each selected edition.
 3. Document its epoch, Kali-day count, śodhya/dhruva constants, vākyas and table readings, planetary correction rules, ayanāṃśa, sunrise basis, time units and local-day conventions.
-4. Capture independently checked examples for Sun/Moon longitudes and tithi/nakshatra/yoga/karana endings.
-5. Record rights for the source text, commentary, tables, scans and any transcribed values. Public web availability does not automatically grant reuse rights.
+4. Obtain written permission specifying whether benchmark values may be stored in this repository, used in automated tests and redistributed in the app.
+5. Capture independently checked examples for Sun/Moon longitudes and tithi/nakshatra/yoga/karana endings only after rights and source settings are clear.
 6. Build the Vakya engine as a separate implementation and test suite. Never substitute Drik results when Vakya source data is unavailable.
 
 ## Current decision
 
-The 1962 critical edition is a primary research reference, not yet a production specification. The Kannan 2026-2027 Parabhava almanac is a promising contemporary Malaysia/Singapore paired reference, but its exact Vakya adaptations and reuse rights remain unconfirmed. Continue the Drik engine independently. Keep Vakya implementation blocked until an exact edition, rules and rights are established.
+The 1962 critical edition is a primary research reference, not yet a production specification. Kannan Panchangam 2020-2021, 2024-2025 and 2026-2027 are contemporary Malaysia/Singapore paired reference candidates. The 2024-2025 and 2026-2027 editions explicitly indicate Malaysia/Singapore coverage; the 2020-2021 cover says Malaysia Time. Exact adaptations, rules and reuse rights remain unconfirmed. Continue the Drik engine independently. Keep Vakya implementation blocked until an exact edition, rules and rights are established.
