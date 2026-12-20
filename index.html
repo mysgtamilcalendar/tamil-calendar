@@ -1121,7 +1121,7 @@ function renderFestivalYear(year){
   if(monthValue>=0&&fm!==monthValue&&!(fm===-1&&festivalMonthFilter==='all'))continue;
   h+='<div class="festivalItem">'+festivalSymbol(f[1],artForName(f[1]),'festivalArt')+'<b>'+f[1]+'</b><div class="festivalDateLine">📅 '+festivalDateLabel(iso,fy)+'</div><small>'+f[2]+'</small><span class="festivalTag">'+f[3]+'</span></div>';shown++;
  }
- if(!shown)h+='<div class="festivalIntro">Festival dates for "+fy+" are not yet available in the verified dataset. 2026 is currently populated; future-year festivals will appear here once their dates are checked against reliable Malaysia and Singapore sources. Please check back for updates.</div>';
+ if(!shown)h+='<div class="festivalIntro">Festival dates for '+fy+' are not yet available in the verified dataset. 2026 is currently populated; future-year festivals will appear here once their dates are checked against reliable Malaysia and Singapore sources. Please check back for updates.</div>';
  h+='</div><p class="festivalIntro"><b>Date accuracy:</b> The embedded dated list currently contains 2026 entries. Public-holiday dates and religious observances can vary by country, state, moon sighting and local tradition. Kaamatan is specific to Sabah/Labuan, Gawai to Sarawak, and Singapore National Day to Singapore. Other years are not populated until verified.</p></div>';
  $('tab-fest').innerHTML=h;
  $('festivalCountrySel').value=festivalCountryFilter;$('festivalMonthSel').value=festivalMonthFilter;
