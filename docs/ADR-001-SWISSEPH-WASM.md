@@ -63,3 +63,9 @@ Before bundling or publishing the WASM module:
 ## Decision
 
 Proceed with a proof-of-concept based on **official Swiss Ephemeris 3 C source compiled to browser WebAssembly**. Do not install the third-party browser package or Node binding into the live app at this stage. Do not modify the existing calendar calculations until the WASM proof-of-concept and independent tests pass.
+
+## Proof-of-concept build pin
+
+The first experimental build uses the official upstream Swiss Ephemeris 3 repository commit `893f42e8a127a5cb112dfc0e1de2d944f5afd42e` (version 3.02.00 at that commit) and Emscripten 4.0.10. The GitHub Actions workflow checks out this exact source commit and uploads a build artifact. This pin is for reproducibility, not a claim that the source commit is signed or independently audited; the GitHub commit metadata reports the commit as unsigned.
+
+The bridge currently exposes only initialization, Julian Day conversion, sidereal mode, ayanamsa, geocentric calculation, error retrieval and shutdown. It does not yet expose sunrise/sunset or Panchangam boundary solvers, and it is not called by the live application.
