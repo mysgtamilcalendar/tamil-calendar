@@ -18,7 +18,7 @@ This document is the release checklist for the existing web app and future Andro
 - [ ] Expand festival, observance, Karinaal and Muhurtham data only from documented, permission-cleared sources.
 - [ ] Add visible calculation-standard and source/version labels to results.
 
-**Current state:** Swiss Ephemeris WASM is an isolated proof of concept, not the live calendar engine. Browser execution passed Chromium and WebKit in a Vite test page. Independent accuracy fixtures and tradition settings remain incomplete.
+**Current state:** Swiss Ephemeris WASM remains an isolated proof of concept, not the live calendar engine. The provisional USNO upper-limb comparison checked 136 events across all 17 registered locations and four dates; the maximum rounded-minute difference was 1 minute. Coordinate/elevation provenance, formal reference reuse review, Hindu middle-limb validation and independent Drik/Vakya accuracy fixtures remain incomplete. Browser execution passed Chromium and WebKit in a Vite test page.
 
 ## Gate 2 — User experience and regional behaviour
 
