@@ -22,8 +22,15 @@ test("calculates finite geocentric Sun and Moon positions throughout 1940-2100",
   }
 });
 
-test("rejects unsupported invalid date inputs at the application boundary", async () => {
+test("calculates Lahiri sidereal Moon longitude and ayanamsa", async () => {
   if (!swe) swe = await initSwe3();
-  const invalid = Number.NaN;
-  assert.ok(!Number.isFinite(invalid), "caller must validate dates before passing them to the native API");
+  const jd = swe.julday(2026, 12, 11, 12, swe.SE_GREG_CAL);
+  swe.set_sid_mode(swe.SE_SIDM_LAHIRI);
+  const ayanamsa = swe.get_ayanamsa_ex_ut(jd, swe.SEFLG_SWIEPH);
+  const result = swe.calc_ut(jd, swe.SE_MOON, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL);
+  assert.notEqual(result.retflag, swe.ERR, result.serr || "sidereal Moon calculation failed");
+  assert.ok(Number.isFinite(ayanamsa.daya));
+  assert.ok(ayanamsa.daya > 0 && ayanamsa.daya < 40);
+  assert.ok(Number.isFinite(result.xx[0]));
+  assert.ok(result.xx[0] >= 0 && result.xx[0] < 360);
 });
