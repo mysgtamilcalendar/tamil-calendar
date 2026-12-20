@@ -288,11 +288,11 @@
         "reason": "Horizons labels future epoch UT~; future leap-second/time-scale mapping is approximate"
       }
     ],
-    "note": "The present-era raw angular residuals are diagnostic only because JPL ICRF and Swiss J2000/FK5 frames require a formal frame-bias rotation and tolerance budget before acceptance.",
+    "note": "IAU 2000 frame-bias transform is now applied. Sampled Horizons/DE441 and direct DE440/DE441 comparisons are below 1 arcsecond after frame alignment. This is sample-level numerical consistency, not blanket accuracy certification.",
     "de440_cross_check": {
       "protocol": "docs/DE440_CROSSCHECK_PROTOCOL.md",
       "results": "docs/DE440_CROSSCHECK_RESULTS.md",
-      "status": "diagnostic cross-ephemeris workflow passed; formal frame-bias rotation still required",
+      "status": "workflow passed; IAU 2000 frame-bias aligned; all six sampled TDB epochs below 1 arcsecond",
       "source": "official JPL NAIF DE440s kernel",
       "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
       "dates_tdb": [
