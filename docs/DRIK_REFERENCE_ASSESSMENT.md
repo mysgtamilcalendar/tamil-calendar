@@ -84,3 +84,19 @@ The 2025-2026 Vishvavasu PDF is 160 pages. Its index lists Vakya matters on page
 The 2024-2025 cover confirms Vakkiyam + Dhirukkanitham and Malaysia/Singapore time, but its internal section pagination has not been independently verified here. Do not reuse the 2025-2026 page numbers for it.
 
 Older archive links are publisher-listed, but the linked PDF content for the 2021-2022 through 2023-2024 English editions was not fully inspected in this pass. Treat their exact content/settings as unverified until opened and checked.
+
+
+### Additional calculation-rule observations from the 2025-2026 Vishvavasu edition
+
+The 2025-2026 edition's English instructions state that:
+- the base almanac is calculated in Malaysian Standard Time using Kuala Lumpur latitude, longitude and sunrise;
+- its Tamil date runs from one sunrise to the next;
+- Tithi and Nakshatra endings are expressed as clock times, with the next segment beginning after the listed end time;
+- it presents separate Vakya and Drik sections;
+- local timing adjustments are described through a monthly sunrise-difference table, and it says Tithi/Nakshatra ending times and planetary positions do not change between Malaysian/Singapore cities under its stated method, while Udhayathi time should use the relevant city's sunrise.
+
+The same instructions describe local Rahu Kalam and other timing adjustments by adding/subtracting city sunrise differences. This is a specific published convention to document if the aim is to reproduce this edition; it must not automatically be assumed to be the correct rule for every other almanac or the app's preferred future location engine.
+
+The PDF text search did not identify an explicit ayanamsa name or a precise upper-limb/middle-limb sunrise definition. These remain unresolved. Its statements about the method are the publisher's own description, not an independent proof of astronomical accuracy.
+
+Source: https://kannanpanchangam.com/download/1617/ (English instructions, printed pages 3-5; index identifies Vakya pages 12-35 and Drik pages 48-71).
