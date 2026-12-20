@@ -22,7 +22,7 @@ const BIRTH_PLACES = {
 };
 
 function resolve(placeKey, selected = "penang") {
-  return vm.runInNewContext(match[0] + "; birthPlaceState(placeKey);", {
+  return vm.runInNewContext(match[0] + "; birthPlaceState(" + JSON.stringify(placeKey) + ");", {
     STN, BIRTH_PLACES,
     $: () => ({ value: selected })
   });
