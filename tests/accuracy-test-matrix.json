@@ -5,7 +5,7 @@
     "Drik Ganita Panchangam",
     "Traditional Vakya Panchangam"
   ],
-  "status": "initial-swiss-wasm-smoke-tests-and-jpl-diagnostic-comparison-pass; formal independent accuracy fixtures remain pending",
+  "status": "swiss-wasm-smoke-tests-and-jpl-diagnostic-comparison-pass; drik-boundary-date-span-smoke-tests-pass; formal independent Panchangam accuracy fixtures remain pending",
   "acceptance_targets": {
     "drik_sun_moon_longitude_max_difference_arcseconds": 1,
     "panchangam_transition_max_difference_seconds": 60,
@@ -305,5 +305,29 @@
       ],
       "note": "DE440 and DE441 are distinct solutions fitted to the same observational data. Raw vector residuals also include J2000/FK5-to-ICRF frame alignment."
     }
+  },
+  "drik_boundary_solver_validation": {
+    "status": "automated smoke and self-consistency tests passed",
+    "sampled_dates": [
+      "1940-01-01",
+      "1955-06-15",
+      "1970-12-31",
+      "1984-07-15",
+      "2000-01-01",
+      "2010-06-30",
+      "2026-12-20",
+      "2040-02-29",
+      "2050-06-15",
+      "2075-09-01",
+      "2100-12-31"
+    ],
+    "tested_boundaries": [
+      "tithi",
+      "nakshatra",
+      "yoga",
+      "karana"
+    ],
+    "workflow_run": "https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50572421898",
+    "limitation": "This validates solver behavior across sampled dates only; it is not a comparison with a licensed printed Drik almanac or an independent transition-time reference."
   }
 }
