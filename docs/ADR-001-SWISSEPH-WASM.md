@@ -36,15 +36,20 @@ A custom C-to-WASM bridge and Emscripten workflow were briefly created as an exp
 
 ## Browser/PWA integration requirements
 
-The existing app is primarily a standalone `index.html` PWA and does not yet bundle npm dependencies for browser execution.
+The existing app is primarily a standalone `index.html` PWA. A separate Vite proof of concept now verifies that the pinned package can be bundled for browsers; it remains isolated from the live app.
+
+Browser proof of concept (implemented, isolated):
+- `experiments/swe3wasm-browser/` imports the pinned package through Vite and calculates a neutral test-date Sun/Moon result.
+- `npm run build:wasm-poc` builds to `dist/swe3wasm-browser/`.
+- `.github/workflows/test-swe3wasm-browser.yml` builds the browser bundle and verifies that the generated HTML, JavaScript and `.wasm` assets exist.
+- Successful workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50575081205. Artifact `swe3wasm-browser-poc` was uploaded (artifact ID 17345565288; 14-day retention).
 
 Before production integration:
-1. Add a reproducible browser bundling step (for example Vite) that imports `swe3wasm` and emits the JS/WASM assets into the deployed app.
-2. Confirm the deployed WASM URL and MIME type work on GitHub Pages.
-3. Update the service worker to precache the versioned WASM and JS assets, and verify cache updates across app upgrades.
-4. Test first launch online, then airplane-mode relaunch and calculation after the initial install/cache.
-5. Test supported Android browsers and the eventual iOS delivery approach.
-6. Keep the current production calendar UI and calculation path unchanged until independent reference fixtures pass.
+1. Confirm the deployed WASM URL and MIME type work on GitHub Pages.
+2. Update the service worker to precache the versioned WASM and JS assets, and verify cache updates across app upgrades.
+3. Test first launch online, then airplane-mode relaunch and calculation after the initial install/cache.
+4. Test supported Android browsers and the eventual iOS delivery approach.
+5. Keep the current production calendar UI and calculation path unchanged until independent reference fixtures pass.
 
 ## Reference and accuracy strategy
 
@@ -62,7 +67,9 @@ Every accepted fixture must include exact input instant, source, retrieval date,
 
 The current repository smoke tests verify:
 - the WASM package initializes and reports Swiss Ephemeris 3.02.00;
-- Sun and Moon calculations return finite normalized longitudes and speeds at sample dates distributed across 1940-2100.
+- Sun and Moon calculations return finite normalized longitudes and speeds at sample dates distributed across 1940-2100;
+- the isolated Vite browser bundle builds successfully and contains the expected JavaScript and WebAssembly assets;
+- the browser proof-of-concept entry point computes finite Lahiri sidereal Sun and Moon longitudes when run in a browser.
 
 These are package-integration and date-range smoke tests only. They do not establish arcsecond accuracy, Drik convention correctness, Panchangam transition accuracy, sunrise accuracy, or astrology chart accuracy.
 
