@@ -1,5 +1,5 @@
 export function localTimeToUt1(localDate, localTime, offsetHours) {
-  if (typeof localTime !== "string" || !/^\\d{2}:\\d{2}$/.test(localTime)) {
+  if (typeof localTime !== "string" || !/^\d{2}:\d{2}$/.test(localTime)) {
     throw new Error(`Unexpected USNO time value: ${localTime}`);
   }
   const [year, month, day] = localDate.split("-").map(Number);
