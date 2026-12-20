@@ -22,7 +22,7 @@ The exact `swe3wasm@3.2.0` dependency is pinned in `package.json`. The Vite `8.4
 - [ ] Review all existing source contributions and any copied or generated code for incompatible licences or additional notices.
 - [ ] Review every calendar dataset, ephemeris data file, font, image, icon, translation, and other asset separately. Preserve their own notices and terms; do not assume AGPL covers them.
 - [ ] Pin the exact Swiss Ephemeris 3 release/commit and its ephemeris data files.
-- [ ] Audit and record the Vite build tool and its transitive development dependencies; ensure build tooling is not accidentally copied into the runtime app.
+- [ ] Audit and record Vite and Playwright (Apache-2.0) plus their transitive development dependencies; ensure build/test tooling is not accidentally copied into the runtime app.
 - [ ] Include the exact Swiss Ephemeris copyright and licence notices required by upstream.
 - [ ] Review the licence of any JavaScript/WASM/native wrapper separately. A binding or port must not be assumed to remove Swiss Ephemeris dual-licensing conditions.
 - [ ] Provide the complete corresponding source and build/install scripts required for distributed binaries, including Android packages, in a practical way.
@@ -34,3 +34,8 @@ The exact `swe3wasm@3.2.0` dependency is pinned in `package.json`. The Vite `8.4
 ## Important scope note
 
 The root `LICENSE` expresses the intended project-source licence. It does not grant rights to third-party material whose copyright belongs to someone else. Files with their own licence or attribution terms remain governed by those terms. Release is blocked until the checklist above is reviewed and completed.
+
+
+## Development and test tooling
+
+The repository uses Vite 8.4.4 and Playwright 1.66.1 as pinned development dependencies for an isolated browser proof of concept and automated browser testing. Playwright is published under Apache-2.0. These packages are build/test tooling and are not intended to be included in the production runtime bundle. Their complete dependency tree should be retained in the dependency lockfile and included in the pre-release software inventory.
