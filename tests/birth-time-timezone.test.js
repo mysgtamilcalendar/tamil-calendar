@@ -4,8 +4,10 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const helper = html.match(/function birthWallTimeToUtc\(date,time,timeZone\)\{[\s\S]*?\n?\}/);
-assert.ok(helper, "birthWallTimeToUtc() must exist");
+const helperStart = html.indexOf("function birthWallTimeToUtc(");
+const helperEnd = html.indexOf("\\nfunction getPanch(", helperStart);
+assert.ok(helperStart >= 0 && helperEnd > helperStart, "birthWallTimeToUtc() must exist");
+const helper = html.slice(helperStart, helperEnd);
 
 function convert(date, time, zone) {
   return vm.runInNewContext("(" + helper + "); birthWallTimeToUtc(date,time,timeZone);", {
