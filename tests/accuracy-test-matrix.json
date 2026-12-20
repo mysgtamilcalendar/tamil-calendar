@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "app": "MY & SG CALENDAR",
+  "standards": [
+    "Drik Ganita Panchangam",
+    "Traditional Vakya Panchangam"
+  ],
+  "status": "test-plan-only; reference fixtures and executable engine tests are not yet populated",
+  "acceptance_targets": {
+    "drik_sun_moon_longitude_max_difference_arcseconds": 1,
+    "panchangam_transition_max_difference_seconds": 60,
+    "sunrise_sunset_max_difference_seconds": 60,
+    "note": "Targets apply only when reference settings, time scales, frames, observer coordinates and calculation traditions match."
+  },
+  "coverage": [
+    {
+      "id": "ASTRO-001",
+      "area": "Sun longitude",
+      "standard": "Drik",
+      "expected": "Compare Swiss Ephemeris candidate with matching JPL reference configuration",
+      "cases": [
+        "solstice",
+        "equinox",
+        "random dates across 1940-2100"
+      ]
+    },
+    {
+      "id": "ASTRO-002",
+      "area": "Moon longitude",
+      "standard": "Drik",
+      "expected": "Compare with matching JPL reference configuration",
+      "cases": [
+        "new moon",
+        "full moon",
+        "random dates across 1940-2100"
+      ]
+    },
+    {
+      "id": "ASTRO-003",
+      "area": "Ayanamsa",
+      "standard": "Drik",
+      "expected": "Selected Lahiri definition and version recorded; no implicit default",
+      "cases": [
+        "year boundaries",
+        "century boundaries"
+      ]
+    },
+    {
+      "id": "PANCH-001",
+      "area": "Tithi",
+      "standard": "Both",
+      "expected": "Correct index, start/end instants and source provenance",
+      "cases": [
+        "midnight crossing",
+        "sunrise crossing",
+        "boundary within one minute"
+      ]
+    },
+    {
+      "id": "PANCH-002",
+      "area": "Nakshatra",
+      "standard": "Both",
+      "expected": "Correct index and transition instants",
+      "cases": [
+        "all 27 boundaries",
+        "midnight crossing"
+      ]
+    },
+    {
+      "id": "PANCH-003",
+      "area": "Yoga",
+      "standard": "Both",
+      "expected": "Correct index and transition instants",
+      "cases": [
+        "all 27 boundaries"
+      ]
+    },
+    {
+      "id": "PANCH-004",
+      "area": "Karana",
+      "standard": "Both",
+      "expected": "Correct sequence and transition instants",
+      "cases": [
+        "fixed and repeating karanas",
+        "month boundary"
+      ]
+    },
+    {
+      "id": "VAKYA-001",
+      "area": "Traditional reference provenance",
+      "standard": "Vakya",
+      "expected": "Exact source, edition, rule set, reference location and rights documented",
+      "cases": [
+        "reference pages",
+        "daily value examples"
+      ]
+    },
+    {
+      "id": "REGION-001",
+      "area": "Location/timezone",
+      "standard": "Both",
+      "expected": "Coordinates and IANA timezone used for selected place",
+      "cases": [
+        "Penang",
+        "Kedah",
+        "Kuala Lumpur",
+        "Johor",
+        "Sabah",
+        "Sarawak",
+        "Singapore"
+      ]
+    },
+    {
+      "id": "SUN-001",
+      "area": "Sunrise/sunset",
+      "standard": "Both",
+      "expected": "Location-specific result within 60 seconds of agreed reference",
+      "cases": [
+        "equinox",
+        "solstice",
+        "high-latitude/timezone edge cases"
+      ]
+    },
+    {
+      "id": "TIME-001",
+      "area": "Rahu Kalam/Yamagandam/Kuligai/Nalla Neram",
+      "standard": "Both",
+      "expected": "Derived from documented weekday and sunrise-based rules",
+      "cases": [
+        "all weekdays",
+        "seasonal sunrise changes"
+      ]
+    },
+    {
+      "id": "ASTRO-004",
+      "area": "Lagna",
+      "standard": "Drik",
+      "expected": "Uses entered birth instant and birth coordinates",
+      "cases": [
+        "birthplace differs from selected calendar location",
+        "sign boundary"
+      ]
+    },
+    {
+      "id": "ASTRO-005",
+      "area": "D1/D9",
+      "standard": "Drik",
+      "expected": "All chart divisions derive from validated planetary longitudes",
+      "cases": [
+        "Navamsa boundaries",
+        "retrograde planets"
+      ]
+    },
+    {
+      "id": "ASTRO-006",
+      "area": "Rahu/Ketu",
+      "standard": "Drik",
+      "expected": "Documented node model and 180-degree opposition",
+      "cases": [
+        "multiple epochs"
+      ]
+    },
+    {
+      "id": "MATCH-001",
+      "area": "Eight Porutham",
+      "standard": "Traditional rules",
+      "expected": "Each rule independently verified against documented reference",
+      "cases": [
+        "positive examples",
+        "negative examples",
+        "boundary cases"
+      ]
+    },
+    {
+      "id": "CAL-001",
+      "area": "Historical coverage",
+      "standard": "Both",
+      "expected": "Supported date range 1940-2100 without invalid dates",
+      "cases": [
+        "leap years",
+        "month ends",
+        "century boundaries"
+      ]
+    },
+    {
+      "id": "CAL-002",
+      "area": "Year selector",
+      "standard": "UI",
+      "expected": "Next year visible from November only; current year has all 12 months",
+      "cases": [
+        "Oct 31",
+        "Nov 1",
+        "Dec 31",
+        "Jan 1"
+      ]
+    },
+    {
+      "id": "CAL-003",
+      "area": "Tamil month transitions",
+      "standard": "Both",
+      "expected": "Transition date matches the selected standard and source",
+      "cases": [
+        "all 12 month transitions"
+      ]
+    },
+    {
+      "id": "CONTENT-001",
+      "area": "Festivals/Muhurtham",
+      "standard": "Content",
+      "expected": "Versioned source-backed data; no silent empty years",
+      "cases": [
+        "2026",
+        "2027",
+        "future years",
+        "historical years"
+      ]
+    },
+    {
+      "id": "OFFLINE-001",
+      "area": "Clean-install offline",
+      "standard": "PWA",
+      "expected": "Essential calendar functionality available after install then offline",
+      "cases": [
+        "fresh cache",
+        "airplane mode",
+        "service worker update"
+      ]
+    },
+    {
+      "id": "MOBILE-001",
+      "area": "Android/iOS",
+      "standard": "Release",
+      "expected": "Separate build, install, navigation and device test evidence",
+      "cases": [
+        "small screen",
+        "large screen",
+        "orientation",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "PRIVACY-001",
+      "area": "Birth data and location",
+      "standard": "Release",
+      "expected": "Collection, storage, transmission, retention and deletion disclosed",
+      "cases": [
+        "local-only data",
+        "network use",
+        "permission denial"
+      ]
+    }
+  ],
+  "fixture_requirements": {
+    "required_fields": [
+      "fixture_id",
+      "date",
+      "time",
+      "timezone",
+      "latitude",
+      "longitude",
+      "standard",
+      "reference_name",
+      "reference_edition_or_version",
+      "reference_value",
+      "units",
+      "retrieval_or_publication_date",
+      "rights_or_permission_status"
+    ],
+    "rule": "Do not mark a reference comparison as passed when reference_value or provenance is missing."
+  }
+}
