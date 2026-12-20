@@ -6,7 +6,7 @@ Status: **successful DE441 cross-implementation consistency check; not independe
 
 ## Run provenance
 
-- GitHub Actions run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50570496898
+- GitHub Actions run: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50570912392
 - Raw and comparison artifact: `jpl-de440-de441-reference-comparisons` (30-day retention)
 - Swiss package: `swe3wasm@3.2.0`, Swiss Ephemeris 3.02.00
 - JPL service: NASA/JPL Horizons API
@@ -27,11 +27,11 @@ The table shows angular differences after frame-bias alignment for epochs with e
 | Body | Epoch | Date | Aligned angular difference |
 |---|---|---:|---:|
 | Sun | UT1 | 1940-06-15 | 0.000127 arcsec |
-| Sun | UTC | 1984-07-15 | 0.000020 arcsec |
+| Sun | UTC | 1984-07-15 | 0.000058 arcsec |
 | Sun | UTC | 2000-01-01 | 0.000040 arcsec |
 | Sun | UTC | 2026-12-20 | 0.000016 arcsec |
 | Moon | UT1 | 1940-06-15 | 0.000317 arcsec |
-| Moon | UTC | 1984-07-15 | 0.000911 arcsec |
+| Moon | UTC | 1984-07-15 | 0.000247 arcsec |
 | Moon | UTC | 2000-01-01 | 0.000318 arcsec |
 | Moon | UTC | 2026-12-20 | 0.000250 arcsec |
 
