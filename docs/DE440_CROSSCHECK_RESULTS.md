@@ -31,7 +31,7 @@ The table shows angular difference **after** the IAU 2000 frame-bias transformat
 | Date (TDB) | Sun difference | Moon difference |
 |---|---:|---:|
 | 1940-06-15 | 0.000148 arcsec | 0.000402 arcsec |
-| 1984-10-31 | 0.000020 arcsec | 0.001003 arcsec |
+| 1984-07-15 | 0.000020 arcsec | 0.001003 arcsec |
 | 2000-01-01 | 0.000041 arcsec | 0.000598 arcsec |
 | 2026-12-20 | 0.000016 arcsec | 0.001537 arcsec |
 | 2050-06-15 | 0.000227 arcsec | 0.002424 arcsec |
