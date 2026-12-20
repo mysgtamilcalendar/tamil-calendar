@@ -64,7 +64,7 @@ The JPL ICRF and FK5/J2000 axes are closely aligned but not mathematically ident
 
 Initial dates should cover:
 - 1940-06-15 12:00 UT
-- 1984-10-31 04:43 UT (historical test date; only if exact civil-time provenance is independently confirmed)
+- 1984-07-15 04:43 UT (historical test date; only if exact civil-time provenance is independently confirmed)
 - 2000-01-01 12:00 UT
 - 2026-12-20 12:00 UT
 - 2050-06-15 12:00 UT
