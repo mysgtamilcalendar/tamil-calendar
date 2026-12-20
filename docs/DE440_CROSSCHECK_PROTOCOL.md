@@ -1,6 +1,6 @@
 # Direct DE440 cross-check protocol
 
-Status: **automated acquisition and comparison added; execution pending.**
+Status: **automated acquisition and comparison completed; IAU 2000 frame-bias alignment applied. Results: docs/DE440_CROSSCHECK_RESULTS.md.**
 
 ## Why this is needed
 
@@ -21,14 +21,14 @@ Sources:
 4. Subtract the Earth geocentre vector from Sun and Moon vectors to form geocentric vectors.
 5. Use the corresponding TT Julian day from the Skyfield time object as the Swiss `calc()` input.
 6. Compare DE440 ICRF vectors against Swiss Ephemeris 3.02.00 DE441-based J2000 equatorial vectors.
-7. Report vector residuals and angular residuals without silently assuming the J2000/FK5 and ICRF axes are identical.
+7. Transform Swiss J2000 vectors into ICRF using the IAU 2000 frame-bias matrix, while preserving raw and aligned residuals.
 
 The six initial sample dates span 1940-2100. All are inside DE440s coverage.
 
 ## Interpretation limits
 
 - DE440 and DE441 are different dynamical solutions, but were fitted to the same observations. They are not independent observation sets.
-- JPL ICRF and Swiss J2000/FK5 require a documented frame-bias rotation before strict angular acceptance.
+- JPL ICRF and Swiss J2000/FK5 are aligned using the documented IAU 2000 frame-bias rotation; verify the transform independently before formal acceptance.
 - DE440 epochs are TDB; Swiss `calc()` expects TT. The generator records the corresponding TT Julian day for the same instant. The TDB-TT periodic difference is small but remains part of the documented conversion.
 - The test is intended to quantify DE440-versus-DE441 differences and catch gross integration errors. It is not a claim that either solution is an absolute truth.
 - The compact kernel is for validation only and is not shipped in the app.
