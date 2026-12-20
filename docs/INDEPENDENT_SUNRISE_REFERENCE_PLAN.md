@@ -30,6 +30,16 @@ Source: https://aa.usno.navy.mil/about/PrivacyNotice
 
 This makes USNO suitable as an independent comparison for a matching astronomical upper-limb convention, subject to matching the input coordinates and documenting its assumptions. It is not a direct reference for the app's Hindu middle-limb method.
 
+## Reproducible acquisition
+
+The checked-in request matrix is `tests/fixtures/usno-sunrise-reference-request-matrix.json`. The acquisition helper reads that matrix and verifies its coordinates/timezones against the app registry before making requests:
+
+```sh
+node scripts/acquire-usno-sunrise-references.mjs
+```
+
+It writes 16 raw responses to `artifacts/usno-sunrise-reference-responses.json` by default (four locations × four dates). An alternate output path can be supplied as the first argument. The script does not alter application data or commit the downloaded responses. It records retrieval timestamps, API version, request URLs and an explicit unreviewed/redistribution-not-cleared status. A test checks that the request matrix stays aligned with the application registry.
+
 ## Acquisition procedure
 
 For each selected location and date:
