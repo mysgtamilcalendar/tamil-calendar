@@ -17,7 +17,7 @@ Locations:
 - Kuching: 1.5533 N, 110.3592 E
 - Singapore: 1.3521 N, 103.8198 E
 
-Dates: 20 March, 21 June and 20 December 2026.
+Dates: one date in each month of 2026, plus 29 February 2024 (13 dates per location).
 
 The difference is Swiss time minus USNO time. USNO publishes event times to the nearest minute; differences therefore include USNO rounding. Negative means Swiss Ephemeris is earlier.
 
@@ -47,7 +47,7 @@ This is a successful **sampled model-to-model comparison**, not a blanket accura
 
 ## Remaining gates
 
-1. Expand the astronomical comparison across more dates, including month boundaries and a denser seasonal sample.
+1. Add dense samples around sunrise, date-rollover and Panchangam transition boundaries; monthly sampling is now complete for the five representative locations.
 2. Confirm the final elevation and atmospheric settings expected for calendar display.
 3. Obtain an edition-matched Drik reference for Hindu Panchangam sunrise and compare transition-day assignment.
 4. Validate all supported location coordinates and timezone identifiers.
