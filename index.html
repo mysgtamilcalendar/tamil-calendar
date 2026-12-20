@@ -752,17 +752,16 @@ function sync(){try{$('yearSel').value=sel.getFullYear();$('monthSel').value=sel
 function buildYear(){var y=$('yearSel');if(!y)return;var cur=y.value||sel.getFullYear();y.innerHTML='';for(var yy=1940;yy<=calendarMaxYear();yy++){var o=document.createElement('option');o.value=yy;o.textContent=yy;y.appendChild(o)}y.value=cur}
 function showTab(id){cur=id;var ids=['calendar','lagna','horo','panch','fest','baby','marriage','settings'];for(var i=0;i<ids.length;i++){var el=$('tab-'+ids[i]);if(el)el.style.display=ids[i]===id?'block':'none';var b=$('b-'+ids[i]);if(b)b.className=ids[i]===id?'on':''}render();try{if(id==='baby')renderBaby();}catch(e){}try{if(id==='marriage')calcM();}catch(e){}}
 function getTime(){try{return $('timeInp').value||''}catch(e){return ''}}
-function lagnaLongitude(d,t){
+function lagnaLongitude(d,t,locationKey){
  if(!t)return null;
- var a=t.split(':'),hh=parseInt(a[0],10),mm=parseInt(a[1]||'0',10);if(!Number.isFinite(hh)||!Number.isFinite(mm))return null;
- var st=$('state')?$('state').value:'penang',geo=STATE_COORDS[st]||STATE_COORDS.penang,lat=geo[0],lon=geo[1];
- /* Malaysia and Singapore civil time: UTC+08:00. */
- var utcMs=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),hh-8,mm,0),jd=utcMs/86400000+2440587.5,Tc=(jd-2451545.0)/36525;
+ var st=locationKey||( $('state')?$('state').value:'penang');
+ var geo=STATE_COORDS[st]||STATE_COORDS.penang,lat=geo[0],lon=geo[1];
+ var zone=st==='singapore'?'Asia/Singapore':((st==='sabah'||st==='sarawak')?'Asia/Kuching':'Asia/Kuala_Lumpur');
+ var utcMs;try{utcMs=birthWallTimeToUtc(d,t,zone)}catch(e){return null}
+ var jd=utcMs/86400000+2440587.5,Tc=(jd-2451545.0)/36525;
  var gmst=(280.46061837+360.98564736629*(jd-2451545.0)+0.000387933*Tc*Tc-Tc*Tc*Tc/38710000)%360;if(gmst<0)gmst+=360;
  var theta=((gmst+lon)%360)*Math.PI/180,phi=lat*Math.PI/180,eps=(23.439291-0.0130042*Tc)*Math.PI/180;
- /* Ecliptic longitude of the eastern horizon (ascendant). */
  var tropical=(Math.atan2(Math.cos(theta),-(Math.sin(eps)*Math.tan(phi)+Math.cos(eps)*Math.sin(theta)))*180/Math.PI+360)%360;
- /* Lahiri/Chitrapaksha ayanamsa, slowly precessed from a 1984 reference. */
  var ayan=23.8605+(jd-2446004.5)*(50.290966/3600/365.2422);
  return (tropical-ayan+360)%360;
 }
