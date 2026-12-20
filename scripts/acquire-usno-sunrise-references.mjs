@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+/**
+ * Fetch independent USNO one-day rise/set responses for the initial MY & SG
+ * CALENDAR reference matrix. Raw responses are written locally only; review
+ * source terms before committing or redistributing provider data.
+ *
+ * Usage:
+ *   node scripts/acquire-usno-sunrise-references.mjs [output-file]
+ */
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { LOCATIONS } from "../src/data/locations.js";
+
+const LOCATION_IDS = ["penang", "kl", "johor", "singapore"];
+const DATES = ["2026-03-20", "2026-06-21", "2026-12-20", "2024-02-29"];
+const TIME_ZONE_HOURS = 8;
+const OUTPUT = resolve(process.argv[2] ?? "artifacts/usno-sunrise-reference-responses.json");
+const API = "https://aa.usno.navy.mil/api/rstt/oneday";
+
+const locations = LOCATION_IDS.map((id) => {
+  const location = LOCATIONS.find((item) => item.id === id);
+  if (!location) throw new Error(`Missing configured location: ${id}`);
+  return location;
+});
+
+const records = [];
+for (const location of locations) {
+  for (const date of DATES) {
+    const url = new URL(API);
+    url.searchParams.set("date", date);
+    url.searchParams.set("coords", `${location.latitude},${location.longitude}`);
+    url.searchParams.set("tz", String(TIME_ZONE_HOURS));
+
+    const response = await fetch(url, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(30000)
+    });
+    const bodyText = await response.text();
+    let body;
+    try {
+      body = JSON.parse(bodyText);
+    } catch {
+      throw new Error(`USNO returned non-JSON for ${location.id} ${date}: HTTP ${response.status}`);
+    }
+    if (!response.ok || body.error) {
+      throw new Error(`USNO request failed for ${location.id} ${date}: HTTP ${response.status}; ${JSON.stringify(body.error ?? body)}`);
+    }
+
+    records.push({
+      location: {
+        id: location.id,
+        name: location.nameEn,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        coordinateStatus: location.coordinateStatus,
+        timeZone: location.timeZone,
+        elevationMeters: 0,
+        elevationStatus: "test-baseline-only; not a measured site elevation"
+      },
+      localDate: date,
+      request: { url: url.toString(), timeZoneHours: TIME_ZONE_HOURS },
+      response: {
+        httpStatus: response.status,
+        retrievedAt: new Date().toISOString(),
+        apiVersion: body.apiversion ?? null,
+        raw: body
+      },
+      validationStatus: "unreviewed",
+      redistributionStatus: "not-cleared"
+    });
+
+    // Be polite to the public service and avoid a burst of requests.
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 350));
+  }
+}
+
+await mkdir(dirname(OUTPUT), { recursive: true });
+await writeFile(OUTPUT, JSON.stringify({
+  title: "USNO one-day sunrise/sunset raw reference responses",
+  generatedAt: new Date().toISOString(),
+  provider: "U.S. Naval Observatory Astronomical Applications Department",
+  providerDocumentation: "https://aa.usno.navy.mil/data/api.html",
+  convention: "USNO documented upper-limb sunrise/sunset; not Hindu middle-limb",
+  note: "Coordinates are provisional app reference points; elevation 0 m is only a test baseline. Raw provider output is not approved for redistribution.",
+  records
+}, null, 2) + "\n", "utf8");
+
+process.stdout.write(`Saved ${records.length} raw USNO responses to ${OUTPUT}\n`);
