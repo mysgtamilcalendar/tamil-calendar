@@ -40,6 +40,8 @@ node scripts/acquire-usno-sunrise-references.mjs
 
 It writes 16 raw responses to `artifacts/usno-sunrise-reference-responses.json` by default (four locations × four dates). An alternate output path can be supplied as the first argument. The script does not alter application data or commit the downloaded responses. It records retrieval timestamps, API version, request URLs and an explicit unreviewed/redistribution-not-cleared status. A test checks that the request matrix stays aligned with the application registry.
 
+For an environment with outbound access to USNO, the repository also provides a manual GitHub Actions workflow: open **Actions → USNO reference acquisition → Run workflow**. It runs the script on a GitHub-hosted runner and uploads the raw JSON as a seven-day artifact for review; it does not commit the raw responses or change the production app.
+
 ## Acquisition procedure
 
 For each selected location and date:
