@@ -1,6 +1,6 @@
 # Drik Ganita reference-source assessment
 
-Status: **candidate references identified; no single almanac edition has been approved as the production authority.**
+Status: **a specific 2026-2027 Malaysia/Singapore paired Vakya + Drik almanac has now been identified as the strongest candidate; production authority and reuse permissions are not yet approved.**
 
 ## 1. Kannan Panchangam — strongest regional reference lead
 
@@ -21,7 +21,28 @@ Open questions:
 
 Publisher page: https://kannanpanchangam.com/
 
-## 2. Drik Panchang — useful digital Thiru Ganita benchmark
+## 2. Kannan Panchangam 2026-2027 Parabhava edition — concrete paired reference
+
+A publicly accessible 176-page English edition is available:
+https://kannanpanchangam.com/download/2382/
+
+Its contents identify separate calculation sections:
+- Vakya Panchangam: pages 18-41.
+- Drikkanita Panchangam: pages 74-97.
+- Kuala Lumpur sunrise-difference table: page 169.
+- Malaysian city coordinates: pages 170-171.
+- Kuala Lumpur sunrise/sunset tables: pages 174-175.
+
+The introduction says the almanac is calculated in Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise. It defines the Tamil date as sunrise-to-next-sunrise and explains that Tithi and Nakshatra ending times are printed as clock times. It also states that Drik and Vakya are presented separately.
+
+This is now the strongest paired benchmark candidate for the app's two requested standards. Important limitations:
+- the base almanac uses Kuala Lumpur as its reference; city-specific daily sunrise/sunset and auspicious-time rules need careful interpretation;
+- the sunrise convention (upper edge or middle limb), elevation policy, ephemeris, ayanamsa and detailed computational settings are not fully specified in the extracted introduction;
+- the public PDF is not an explicit licence to copy tables, text or data into the app or repository.
+
+Do not commit its numeric values as fixtures or reproduce its contents until the publisher's reuse permission and exact calculation settings are confirmed.
+
+## 3. Drik Panchang — useful digital Thiru Ganita benchmark
 
 The Kuala Lumpur Tamil Panchang page is explicitly labelled as based on Thiru Ganita and publishes local sunrise/sunset, Tithi, Nakshatra, Yoga, Karana and daily timing values. Its settings page provides both Thiru Ganita and Vakyam options for Tamil Panchangam.
 
@@ -38,13 +59,13 @@ References:
 - Sunrise definition and settings: https://www.drikpanchang.com/panchang/sunrise/panchang-sunrise.html
 - Panchang settings: https://www.drikpanchang.com/settings/drikpanchang-settings.html
 
-## 3. Drikganita.com — secondary software comparison
+## 4. Drikganita.com — secondary software comparison
 
 Its Kuala Lumpur page describes Swiss Ephemeris with Lahiri ayanamsa and city-specific coordinates. It may help detect gross differences in calculated values, but it is not an edition-matched printed almanac and should not be treated as the final authority for the app's Drik Ganita tradition.
 
 Reference: https://drikganita.com/cities/kuala-lumpur/tamil-panchangam
 
-## 4. Proposed reference acceptance procedure
+## 5. Proposed reference acceptance procedure
 
 Before accepting a Drik reference fixture:
 
@@ -57,4 +78,4 @@ Before accepting a Drik reference fixture:
 
 ## Current decision
 
-No candidate is yet approved as the production authority. The regional Kannan Panchangam is the strongest lead for a matched Malaysia/Singapore Vakya and Drik reference. Drik Panchang is a useful digital Thiru Ganita benchmark. The live app remains unchanged until an edition and its calculation conventions are confirmed.
+No candidate is yet approved as the production authority. The 2026-2027 Kannan Panchangam Parabhava edition is the strongest paired Malaysia/Singapore reference candidate for Vakya and Drik. Drik Panchang is a useful additional digital Thiru Ganita benchmark. The live app remains unchanged until an edition and its calculation conventions are confirmed.
