@@ -12,11 +12,11 @@ function evaluateDeclaration(pattern, label) {
 }
 
 const festivalData = evaluateDeclaration(
-  /var CALENDAR_FESTIVALS_2026=(\{[\s\S]*?\n\};)/,
+  /var CALENDAR_FESTIVALS_2026=(\{[\s\S]*?\n\})\s*;/,
   "2026 festival data"
 );
 const karinalData = evaluateDeclaration(
-  /var KARINAL_DATES=(\{[\s\S]*?\n\};)/,
+  /var KARINAL_DATES=(\{[\s\S]*?\n\})\s*;/,
   "Karinaal year data"
 );
 const eventFunction = html.match(/function calendarFestivalEvents\(d\)\{[^}]+\}/);
@@ -40,8 +40,8 @@ test("2026 festival events are available on their recorded dates", () => {
 });
 
 test("unsupported years do not inherit 2026 festival dates", () => {
-  assert.deepEqual(calendarFestivalEvents(new Date(2025, 0, 14)), []);
-  assert.deepEqual(calendarFestivalEvents(new Date(2027, 0, 14)), []);
+  assert.equal(calendarFestivalEvents(new Date(2025, 0, 14)).length, 0);
+  assert.equal(calendarFestivalEvents(new Date(2027, 0, 14)).length, 0);
 });
 
 test("Christmas is added independently for years outside the 2026 dataset", () => {
