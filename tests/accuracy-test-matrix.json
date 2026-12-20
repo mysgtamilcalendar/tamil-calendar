@@ -274,7 +274,7 @@
     "comparison_kind": "DE441 cross-implementation consistency only; not independent physical ephemeris validation",
     "accepted_epochs": [
       "1940-06-15 12:00 UT1",
-      "1984-10-31 12:00 UTC",
+      "1984-07-15 12:00 UTC",
       "2000-01-01 12:00 UTC",
       "2026-12-20 12:00 UTC"
     ],
@@ -297,7 +297,7 @@
       "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
       "dates_tdb": [
         "1940-06-15 12:00",
-        "1984-10-31 12:00",
+        "1984-07-15 12:00",
         "2000-01-01 12:00",
         "2026-12-20 12:00",
         "2050-06-15 12:00",
