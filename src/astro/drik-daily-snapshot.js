@@ -11,14 +11,8 @@ function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
     Math.floor(utc.dsec), Math.round((utc.dsec - Math.floor(utc.dsec)) * 1000)
   );
   const formatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
   });
   const parts = Object.fromEntries(formatter.formatToParts(new Date(utcMs))
     .filter(part => part.type !== "literal")
@@ -67,8 +61,7 @@ function summarizeBoundary(swe, boundary, timeZone) {
  */
 export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
   if (!location || typeof location !== "object") throw new TypeError("location is required");
-  const required = ["latitude", "longitude", "timeZone"];
-  for (const key of required) {
+  for (const key of ["latitude", "longitude", "timeZone"]) {
     if (location[key] === undefined || location[key] === null) {
       throw new TypeError(`location.${key} is required`);
     }
@@ -95,6 +88,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     maxSearchDays: options.maxSearchDays ?? 3,
     ayanamsa: options.ayanamsa
   });
+  const sunriseLocal = formatLocalDateTimeFromJdUt1(swe, sunrise.jdUt1, location.timeZone);
+  const sunsetLocal = formatLocalDateTimeFromJdUt1(swe, sunset.jdUt1, location.timeZone);
 
   return {
     schemaVersion: 1,
@@ -112,8 +107,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
       elevationMeters: location.elevationMeters ?? 0,
       timeZone: location.timeZone
     },
-    sunrise: { jdUt1: sunrise.jdUt1, utc: sunrise.utc, local: sunrise.localDateTime },
-    sunset: { jdUt1: sunset.jdUt1, utc: sunset.utc, local: sunset.localDateTime },
+    sunrise: { jdUt1: sunrise.jdUt1, utc: sunriseLocal.utc, local: sunriseLocal.localDateTime },
+    sunset: { jdUt1: sunset.jdUt1, utc: sunsetLocal.utc, local: sunsetLocal.localDateTime },
     angularSegmentsAtSunrise: {
       tithi: summarizeBoundary(swe, drik.boundaries.tithi, location.timeZone),
       nakshatra: summarizeBoundary(swe, drik.boundaries.nakshatra, location.timeZone),
