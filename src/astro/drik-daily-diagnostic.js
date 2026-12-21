@@ -65,14 +65,16 @@ function validateLocation(location) {
 function buildMetricSegments(swe, metric, startJd, endJd, options) {
   const segments = [];
   let cursor = startJd;
-  const epsilonDays = 1.1 / 86400;
+  const epsilonDays = 60 / 86400;
   let guard = 0;
-  while (cursor < endJd && guard++ < 20) {
+  while (cursor < endJd && guard++ < 10) {
     const probe = Math.min(cursor + epsilonDays, endJd - 0.1 / 86400);
     const snapshot = calculateDrikPanchangamBoundaries(swe, probe, options);
     const boundary = snapshot.boundaries[metric].boundaryJdUt1;
     const segmentEnd = Math.min(boundary, endJd);
-    if (!(segmentEnd > cursor)) throw new Error(`Non-increasing ${metric} boundary sequence`);
+    if ((segmentEnd - cursor) * 86400 < 30) {
+      throw new Error(`Unstable ${metric} boundary progression: less than 30 seconds between transitions`);
+    }
     segments.push({
       index: snapshot.indices[metric],
       startJdUt1: cursor,
