@@ -26,7 +26,11 @@ test("partial Drik daily record maps sunrise-day intervals and local weekday", a
   assert.ok(record.nakshatra.every(item => item.nameTa));
   assert.ok(record.yoga.every(item => item.nameTa === null));
   assert.ok(record.omittedFields.includes("festivals"));
-  assert.ok(record.omittedFields.includes("masa_amanta"));
+  assert.ok(record.masaAmanta);
+  assert.ok(record.masaPurnimanta);
+  assert.ok(record.ritu);
+  assert.ok(record.ayana);
+  assert.ok(record.omittedFields.includes("samvatsara"));
 });
 
 test("partial Drik daily record refuses missing or invalid snapshot data", () => {
