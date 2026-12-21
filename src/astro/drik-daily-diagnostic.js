@@ -68,7 +68,8 @@ function buildMetricSegments(swe, metric, startJd, endJd, options) {
   const epsilonDays = 1.1 / 86400;
   let guard = 0;
   while (cursor < endJd && guard++ < 20) {
-    const snapshot = calculateDrikPanchangamBoundaries(swe, cursor, options);
+    const probe = Math.min(cursor + epsilonDays, endJd - 0.1 / 86400);
+    const snapshot = calculateDrikPanchangamBoundaries(swe, probe, options);
     const boundary = snapshot.boundaries[metric].boundaryJdUt1;
     const segmentEnd = Math.min(boundary, endJd);
     if (!(segmentEnd > cursor)) throw new Error(`Non-increasing ${metric} boundary sequence`);
@@ -80,9 +81,9 @@ function buildMetricSegments(swe, metric, startJd, endJd, options) {
       end: jdUtToLocalIso(swe, segmentEnd, options.timeZone)
     });
     if (segmentEnd >= endJd) break;
-    cursor = boundary + epsilonDays;
+    cursor = boundary;
   }
-  if (guard >= 20) throw new Error(`Too many ${metric} transitions in one Panchangam day`);
+  if (cursor < endJd) throw new Error(`Too many ${metric} transitions in one Panchangam day`);
   return segments;
 }
 
