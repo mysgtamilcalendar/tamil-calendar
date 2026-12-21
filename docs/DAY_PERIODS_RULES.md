@@ -59,4 +59,9 @@ The PDF's Good Horai Time Chart (printed page 149) is a list of favorable Hora w
 - Pradosha Kala: first three of the 15 equal nighttime muhurtas after sunset (3/15 of night).
 - Nishita Kala: 8th of 15 equal nighttime muhurtas (7/15 to 8/15 of night).
 
-These are experimental windows for later festival-specific rules; the current Kannan Malaysia/Singapore conventions still need confirmation.
+These are experimental windows for later festival-specific rules; the current Kannan Malaysia/Singapore conventions still need confirmation. The Pradosha window is used to produce a Trayodashi candidate when any part of the window overlaps; a separate adjacent-day resolver is still required when two evenings qualify.
+
+
+## Validation
+
+GitHub Actions passed on commit `78998c730adbcfe4aed0b6d5bd51a6501cab6622`: 81 tests passed, 0 failed.
