@@ -30,6 +30,15 @@ export const FESTIVAL_CANDIDATE_RULES = [
     basis: "Pournami and Uttara Phalguni overlap during daylight"
   },
   {
+    id: "deepavali",
+    name: "Tamil Deepavali (Naraka Chaturdashi)",
+    solarMonth: "Aippasi",
+    amantaMonth: "Ashvina",
+    tithiIndices: [28],
+    window: "arunodaya",
+    basis: "Krishna Chaturdashi active during Arunodaya"
+  },
+  {
     id: "vinayagar-chaturthi",
     name: "Vinayagar Chaturthi",
     amantaMonth: "Bhadrapada",
@@ -176,7 +185,8 @@ export function calculateFestivalCandidates(context, rules = FESTIVAL_CANDIDATE_
     madhyahna: context.dayPeriods.madhyahna,
     aparahna: context.dayPeriods.aparahna,
     nishita: context.dayPeriods.nishita,
-    pradosha: context.dayPeriods.pradosha
+    pradosha: context.dayPeriods.pradosha,
+    arunodaya: context.dayPeriods.arunodaya
   };
 
   const candidates = rules
@@ -184,9 +194,13 @@ export function calculateFestivalCandidates(context, rules = FESTIVAL_CANDIDATE_
     .filter(rule => !rule.amantaMonth || rule.amantaMonth === context.lunarMonths?.amanta?.name)
     .filter(rule => !rule.purnimantaMonth || rule.purnimantaMonth === context.lunarMonths?.purnimanta?.name)
     .filter(rule => windows[rule.window])
-    .filter(rule => overlapsWindow(
-      context.segments.tithi, context.segments.nakshatra, windows[rule.window], rule
-    ))
+    .filter(rule => rule.window !== "arunodaya" || context.preSunriseSegments)
+    .filter(rule => {
+      const metricSegments = rule.window === "arunodaya" ? context.preSunriseSegments : context.segments;
+      return overlapsWindow(
+        metricSegments.tithi, metricSegments.nakshatra, windows[rule.window], rule
+      );
+    })
     .map(rule => ({
       id: rule.id,
       name: rule.name,
