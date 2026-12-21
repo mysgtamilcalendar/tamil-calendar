@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/acquire-jpl-horizons-reference.mjs'
       - 'tests/jpl-horizons-reference.test.js'
+      - 'tests/jpl-horizons-elongation.test.js'
+      - 'scripts/compare-jpl-horizons-elongation.mjs'
       - '.github/workflows/jpl-horizons-reference.yml'
   workflow_dispatch:
 
@@ -28,9 +30,13 @@ jobs:
         run: node --test tests/jpl-horizons-reference.test.js
       - name: Acquire independent JPL Horizons Sun/Moon reference positions
         run: node scripts/acquire-jpl-horizons-reference.mjs artifacts/jpl-horizons-reference-capture.json
-      - name: Upload raw reference capture for review (not committed to the repository)
+      - name: Compare geocentric Sun-Moon elongation (diagnostic only)
+        run: node scripts/compare-jpl-horizons-elongation.mjs artifacts/jpl-horizons-reference-capture.json artifacts/jpl-horizons-elongation-comparison.json
+      - name: Upload raw reference capture and diagnostic comparison
         uses: actions/upload-artifact@v4
         with:
           name: jpl-horizons-reference-capture
-          path: artifacts/jpl-horizons-reference-capture.json
+          path: |
+            artifacts/jpl-horizons-reference-capture.json
+            artifacts/jpl-horizons-elongation-comparison.json
           retention-days: 14
