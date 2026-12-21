@@ -325,3 +325,10 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Regression coverage includes representative Tamil months, the 1987 Prabhava cycle anchor and its 60-year repeat, historical/future dates, and all 17 configured locations across four seasonal dates.
 - GitHub Actions passed on commit `75586cb2ed407f3c1f647358e726e3476ae1a1cf`: 63 tests passed, 0 failed. See `docs/DRIK_SOLAR_MONTHS.md`.
 - This remains experimental and uses local-city sunrise. It is not yet the Parabhava KL-baseline city-adjustment model, and no production data has been changed.
+
+
+### Correction — Tamil solar month civil-date rule
+
+The solar-month implementation was corrected after inspecting Article 28 of Sewell and Dikshit's *The Indian Calendar* (1896), held in the Government of India's Archaeological Survey of India library. It documents the Tamil rule: if Sankranti occurs after sunrise but before sunset, the month is assigned to that same civil date; if it occurs after sunset, the month begins the following date. This differs from the earlier experimental "first sunrise after ingress" assumption.
+
+The implementation now determines the sign at the selected local sunset and applies this Tamil sunset cutoff. The publisher must still confirm that this historical Tamil rule is the exact rule used in the current Malaysian/Singapore Kannan edition. Source: https://ignca.gov.in/Asi_data/34958.pdf (Article 28, printed pages 12-13).
