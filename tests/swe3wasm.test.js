@@ -34,3 +34,19 @@ test("calculates Lahiri sidereal Moon longitude and ayanamsa", async () => {
   assert.ok(Number.isFinite(result.xx[0]));
   assert.ok(result.xx[0] >= 0 && result.xx[0] < 360);
 });
+
+
+test("Lahiri mode 1 reproduces the documented IAE-1985 epoch anchor", async () => {
+  if (!swe) swe = await initSwe3();
+  // Swiss Ephemeris documents 23°15′00.658″ at 1956-03-21 00:00 TDT
+  // for its standard Lahiri (IAE-1985) mode. Convert TT to UT1 for the *_ut API.
+  const jdTT = swe.julday(1956, 3, 21, 0, swe.SE_GREG_CAL);
+  const deltaTDays = swe.deltat(jdTT);
+  const jdUT1 = jdTT - deltaTDays;
+  swe.set_sid_mode(swe.SE_SIDM_LAHIRI);
+  const result = swe.get_ayanamsa_ex_ut(jdUT1, swe.SEFLG_SWIEPH);
+  const expectedDegrees = 23 + 15 / 60 + 0.658 / 3600;
+  assert.ok(Number.isFinite(result.daya));
+  assert.ok(Math.abs(result.daya - expectedDegrees) * 3600 < 0.02,
+    "standard Lahiri should match the documented IAE-1985 epoch anchor within 0.02 arcsec");
+});
