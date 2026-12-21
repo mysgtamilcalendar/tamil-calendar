@@ -45,7 +45,7 @@ The introduction's comparison tables report the Vākyakaraṇa values:
 - Sidereal year: 365.258681 days.
 - Sidereal month: 27.321679 days.
 - Sun cycles in a Mahāyuga: 4,320,000.
-- Moon cycles: 5,775,315.
+- Moon cycles: 57,753,315.
 - Lunar apogee cycles: 488,122.6.
 - Lunar node cycles: 232,307.7.
 
