@@ -89,11 +89,11 @@ Reference:
 
 ### First numerical diagnostic result (21 December 2026)
 
-The automated JPL capture and diagnostic comparison completed successfully in GitHub Actions run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50722831154.
+The expanded automated JPL capture and diagnostic comparison completed successfully in GitHub Actions run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50723068184.
 
-- 11 matching TT epochs from 1940 through 2100 were compared.
+- 203 matching TT epochs (one per year from 1940–2100, every leap day, and two additional dates) were compared; 406 independent Sun/Moon position rows were acquired.
 - Compared quantity: geocentric apparent Sun–Moon ecliptic longitude difference (elongation).
-- Maximum absolute difference: **0.00396 arcseconds** (approximately 3.96 milliarcseconds).
-- RMS difference: **0.00232 arcseconds** (approximately 2.32 milliarcseconds).
+- Maximum absolute difference: **0.0045 arcseconds** (approximately 4.5 milliarcseconds).
+- RMS difference: **0.0019 arcseconds** (approximately 1.9 milliarcseconds).
 
-This is a promising numerical cross-check for the sampled Sun–Moon elongation values. It is not a formal acceptance result because no tolerance has been approved, the samples are sparse, and it does not validate absolute sidereal longitudes, Lahiri ayanamsa, nakshatra/yoga indexing, karana naming, or any transition instant. Continue to keep the Drik engine experimental and disconnected from production.
+This is a promising numerical cross-check for the sampled Sun–Moon elongation values across the full requested year range. It is not a formal acceptance result because no tolerance has been approved, the samples are sparse, and it does not validate absolute sidereal longitudes, Lahiri ayanamsa, nakshatra/yoga indexing, karana naming, or any transition instant. Continue to keep the Drik engine experimental and disconnected from production.
