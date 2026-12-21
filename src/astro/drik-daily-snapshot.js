@@ -1,7 +1,8 @@
 // Experimental Drik daily snapshot builder.
-// This produces an auditable sunrise-time snapshot, not a complete daily
+// This produces auditable angular intervals, not a complete daily
 // Panchangam record and not a production data-file generator.
 import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
+import { calculateDrikAngularIntervals } from "./drik-intervals.js";
 import { calculateSolarEvents } from "./sunrise.js";
 
 function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
@@ -53,11 +54,32 @@ function summarizeBoundary(swe, boundary, timeZone) {
   };
 }
 
+function nextGregorianDate(date) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) throw new RangeError("date must use YYYY-MM-DD");
+  const [year, month, day] = match.slice(1).map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+  return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, "0")}-${String(next.getUTCDate()).padStart(2, "0")}`;
+}
+
+function withLocalTimes(swe, intervals, timeZone) {
+  return intervals.map(item => {
+    const start = formatLocalDateTimeFromJdUt1(swe, item.startJdUt1, timeZone);
+    const end = formatLocalDateTimeFromJdUt1(swe, item.endJdUt1, timeZone);
+    return {
+      ...item,
+      startUtc: start.utc,
+      endUtc: end.utc,
+      startLocal: start.localDateTime,
+      endLocal: end.localDateTime
+    };
+  });
+}
+
 /**
- * Calculate the active Drik angular segments at the selected location's
- * astronomical upper-limb sunrise. Indices are zero-based; names are
- * deliberately omitted until the product's transliteration/naming convention
- * has been reviewed and fixed.
+ * Calculate the Drik angular segments at local sunrise and expand their
+ * transitions through the next local sunrise. Indices are zero-based;
+ * display names remain deliberately separate pending terminology review.
  */
 export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
   if (!location || typeof location !== "object") throw new TypeError("location is required");
@@ -67,38 +89,49 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     }
   }
 
-  const solar = calculateSolarEvents(swe, date, {
+  const solarOptions = options.sunriseOptions ?? {};
+  const solarLocation = {
     latitude: location.latitude,
     longitude: location.longitude,
     elevationMeters: location.elevationMeters ?? 0,
     timeZone: location.timeZone
-  }, options.sunriseOptions ?? {});
-
+  };
+  const solar = calculateSolarEvents(swe, date, solarLocation, solarOptions);
+  const nextDate = nextGregorianDate(date);
+  const nextSolar = calculateSolarEvents(swe, nextDate, solarLocation, solarOptions);
   const sunrise = solar.astronomicalUpperLimb.sunrise;
   const sunset = solar.astronomicalUpperLimb.sunset;
-  if (!sunrise || !sunset) {
+  const nextSunrise = nextSolar.astronomicalUpperLimb.sunrise;
+  if (!sunrise || !sunset || !nextSunrise) {
     throw new Error(`Solar rise/set unavailable for ${date} at ${location.timeZone}`);
   }
-  if (sunrise.localDate !== date) {
-    throw new Error(`Calculated sunrise local date ${sunrise.localDate} does not match requested date ${date}`);
+  if (sunrise.localDate !== date || nextSunrise.localDate !== nextDate) {
+    throw new Error("Calculated sunrise local date does not match the requested local civil date");
   }
+  if (nextSunrise.jdUt1 <= sunrise.jdUt1) throw new Error("Next sunrise must follow the selected sunrise");
 
-  const drik = calculateDrikPanchangamBoundaries(swe, sunrise.jdUt1, {
+  const calculationOptions = {
     toleranceSeconds: options.toleranceSeconds ?? 0.5,
     maxSearchDays: options.maxSearchDays ?? 3,
     ayanamsa: options.ayanamsa
-  });
+  };
+  const drik = calculateDrikPanchangamBoundaries(swe, sunrise.jdUt1, calculationOptions);
+  const intervalResult = calculateDrikAngularIntervals(
+    swe, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions
+  );
   const sunriseLocal = formatLocalDateTimeFromJdUt1(swe, sunrise.jdUt1, location.timeZone);
   const sunsetLocal = formatLocalDateTimeFromJdUt1(swe, sunset.jdUt1, location.timeZone);
+  const nextSunriseLocal = formatLocalDateTimeFromJdUt1(swe, nextSunrise.jdUt1, location.timeZone);
 
   return {
-    schemaVersion: 1,
-    status: "experimental-sunrise-snapshot",
+    schemaVersion: 2,
+    status: "experimental-sunrise-to-sunrise-intervals",
     standard: drik.standard,
     ephemeris: drik.ephemeris,
     ayanamsa: drik.ayanamsa,
     date,
-    dateAssignment: "local civil date; angular segments sampled at local astronomical upper-limb sunrise",
+    nextLocalDate: nextDate,
+    dateAssignment: "local civil date; angular intervals span selected local astronomical sunrise to next local astronomical sunrise",
     location: {
       id: location.id ?? null,
       name: location.nameEn ?? location.name ?? null,
@@ -109,12 +142,17 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     },
     sunrise: { jdUt1: sunrise.jdUt1, utc: sunriseLocal.utc, local: sunriseLocal.localDateTime },
     sunset: { jdUt1: sunset.jdUt1, utc: sunsetLocal.utc, local: sunsetLocal.localDateTime },
+    nextSunrise: { jdUt1: nextSunrise.jdUt1, utc: nextSunriseLocal.utc, local: nextSunriseLocal.localDateTime },
     angularSegmentsAtSunrise: {
       tithi: summarizeBoundary(swe, drik.boundaries.tithi, location.timeZone),
       nakshatra: summarizeBoundary(swe, drik.boundaries.nakshatra, location.timeZone),
       yoga: summarizeBoundary(swe, drik.boundaries.yoga, location.timeZone),
       karana: summarizeBoundary(swe, drik.boundaries.karana, location.timeZone)
     },
+    angularIntervals: Object.fromEntries(
+      Object.entries(intervalResult.intervals)
+        .map(([key, intervals]) => [key, withLocalTimes(swe, intervals, location.timeZone)])
+    ),
     longitudes: drik.longitudes,
     warnings: [
       "Experimental diagnostic only; not a complete Panchangam record.",
