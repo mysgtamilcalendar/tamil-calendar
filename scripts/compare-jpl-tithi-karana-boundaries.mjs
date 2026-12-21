@@ -11,6 +11,10 @@ export const BOUNDARY_SAMPLE_DATES = [
   "2050-06-15", "2075-09-01", "2100-12-31"
 ];
 
+export function sortBoundarySamples(samples) {
+  return [...samples].sort((a, b) => a.boundaryJdTT - b.boundaryJdTT);
+}
+
 export function signedAngularDifference(a, b) {
   return ((a - b + 540) % 360) - 180;
 }
@@ -79,7 +83,7 @@ export async function compareBoundaryPositions(samples, sunRows, moonRows, swe) 
 
 async function main() {
   const swe = await initSwe3();
-  const samples = buildBoundarySamples(swe);
+  const samples = sortBoundarySamples(buildBoundarySamples(swe));
   const ttTimes = samples.map(sample => sample.boundaryJdTT);
   const captures = {};
   for (const target of [{ id: "10", name: "Sun" }, { id: "301", name: "Moon" }]) {
