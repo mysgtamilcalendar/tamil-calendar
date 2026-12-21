@@ -97,3 +97,13 @@ The expanded automated JPL capture and diagnostic comparison completed successfu
 - RMS difference: **0.0019 arcseconds** (approximately 1.9 milliarcseconds).
 
 This is a promising numerical cross-check for the sampled Sun–Moon elongation values across the full requested year range. It is not a formal acceptance result because no tolerance has been approved, the samples are sparse, and it does not validate absolute sidereal longitudes, Lahiri ayanamsa, nakshatra/yoga indexing, karana naming, or any transition instant. Continue to keep the Drik engine experimental and disconnected from production.
+
+
+### Tithi and Karana boundary diagnostic (21 December 2026)
+
+GitHub Actions run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50723531443 acquired JPL Sun/Moon positions at 22 Swiss-solver boundary epochs (tithi and karana boundaries for 11 dates spanning 1940–2100). The script converts the solver's UT1 boundary instants to TT using Swiss Ephemeris `deltat()`, requests Horizons quantity 31 at those exact TT epochs, measures the Sun–Moon elongation residual from the intended 6°/12° boundary, and converts that residual to an estimated time offset using local Swiss relative angular speed.
+
+- Maximum absolute estimated boundary offset: **0.3248 seconds**.
+- RMS estimated boundary offset: **0.1993 seconds**.
+
+This is an encouraging boundary-level diagnostic, but it is not an independently root-solved JPL event time. It depends on the local relative-speed estimate, and the sparse 11-date sample does not certify every transition or the full 1940–2100 interval. No formal acceptance tolerance has been approved. Continue with denser transition sampling, independent frame/time-scale review and separate nakshatra/yoga validation before promoting the engine.
