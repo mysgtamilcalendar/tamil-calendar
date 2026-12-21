@@ -27,6 +27,18 @@ The existing 17-location x 4-date USNO request matrix is reused. Each one-day re
 - The comparison checks the documented apparent-upper-limb convention; it does not validate a Hindu middle-limb convention.
 - If a 5-minute difference occurs, inspect event definitions, topocentric parallax, lunar semidiameter, atmospheric assumptions, elevation and local-date assignment before changing tolerances.
 
+## First automated comparison result (2026-12-21)
+
+The USNO acquisition and comparison workflow completed successfully for the current 17-location x 4-date matrix:
+
+- 68 raw one-day USNO responses acquired in CI.
+- 136 sunrise/sunset events compared; maximum rounded-minute difference: 1 minute.
+- 136 Moonrise/Moonset presence cases checked; 133 non-null lunar events compared.
+- Maximum rounded-minute Moonrise/Moonset difference: 1 minute.
+- No event-presence mismatches were reported.
+
+This is a preliminary benchmark only. The coordinates remain provisional, elevation is a 0 m baseline, and the reference times are rounded to the nearest minute. The raw USNO responses were retained only in the temporary CI artifact and were not committed.
+
 ## Release gate
 
 Do not display Moonrise/Moonset as verified in the live app until the CI comparison has completed successfully and the coordinate/elevation provenance has been reviewed for the intended release locations.
