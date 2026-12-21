@@ -58,9 +58,10 @@ export const FESTIVAL_CANDIDATE_RULES = [
     id: "skanda-sashti",
     name: "Skanda Sashti",
     solarMonth: "Aippasi",
-    tithiIndices: [5],
-    window: "sunrise",
-    basis: "Shukla Sashti active at sunrise in Aippasi"
+    tithiIndices: [4, 5],
+    requireAllTithis: true,
+    window: "daylight",
+    basis: "Panchami and Shukla Sashti both occur during daylight; adjacent-day selection is still required"
   },
   {
     id: "navaratri-start",
@@ -100,6 +101,14 @@ function overlapsWindow(tithiSegments, nakshatraSegments, window, rule) {
     const nakshatraIndex = indexAt(nakshatraSegments, window.pointJdUt1);
     return (rule.tithiIndices === undefined || rule.tithiIndices.includes(tithiIndex)) &&
       (rule.nakshatraIndices === undefined || rule.nakshatraIndices.includes(nakshatraIndex));
+  }
+
+  if (rule.requireAllTithis) {
+    const matched = new Set(tithiSegments
+      .filter(item => rule.tithiIndices.includes(item.index) &&
+        item.startJdUt1 < window.endJdUt1 && item.endJdUt1 > window.startJdUt1)
+      .map(item => item.index));
+    if (!rule.tithiIndices.every(index => matched.has(index))) return false;
   }
 
   return tithiSegments.some(tithi =>
