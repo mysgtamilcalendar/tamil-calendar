@@ -62,7 +62,7 @@ export function calculateDrikTamilSolarMonth(swe, jdUt1, options = {}) {
     standard: "Drik Ganita",
     ayanamsa: swe.get_ayanamsa_name(ayanamsa),
     sunriseJdUt1: jdUt1,
-    solarLongitude,
+    solarLongitudeDegrees: longitude,
     solarSignIndexZeroBased: signIndex,
     tamilMonthIndexZeroBased: signIndex,
     tamilMonth: TAMIL_SOLAR_MONTHS[signIndex],
