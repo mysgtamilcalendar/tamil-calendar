@@ -3,11 +3,14 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const HORIZONS_API = "https://ssd.jpl.nasa.gov/api/horizons.api";
+const isLeapYear = year => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 export const SAMPLE_DATES = [
-  "1940-01-01", "1955-06-15", "1970-12-31", "1984-10-31",
-  "2000-01-01", "2010-06-30", "2026-12-20", "2040-02-29",
-  "2050-06-15", "2075-09-01", "2100-12-31"
-];
+  ...Array.from({ length: 161 }, (_, index) => String(1940 + index).padStart(4, "0") + "-01-01"),
+  ...Array.from({ length: 161 }, (_, index) => 1940 + index)
+    .filter(isLeapYear)
+    .map(year => String(year).padStart(4, "0") + "-02-29"),
+  "2026-12-20", "2100-12-31"
+].sort();
 
 export function gregorianDateToJulianDay(date, hour = 12) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
