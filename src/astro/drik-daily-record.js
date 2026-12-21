@@ -1,6 +1,8 @@
 // Build a normalized experimental daily record from a Drik sunrise-day snapshot.
 // Includes experimental astronomical labels, but excludes festival, Vratham,
 // muhurta and hora fields until their independent rules and sources are validated.
+import { calculateDrikDaylightPeriods } from "./drik-daylight-periods.js";
+
 const WEEKDAYS = Object.freeze([
   { en: "Sunday", sa: "Ravivara" },
   { en: "Monday", sa: "Somavara" },
@@ -54,6 +56,9 @@ export function buildDrikDailyRecord(snapshot) {
   const yoga = mapIntervals(intervals.yoga);
   const karana = mapIntervals(intervals.karana);
   const sunriseTithiIndex = intervals.tithi[0]?.indexZeroBased;
+  const daylightPeriods = calculateDrikDaylightPeriods(
+    snapshot.date, snapshot.sunrise.local, snapshot.sunset.local, snapshot.location.timeZone
+  );
   if (!Number.isInteger(sunriseTithiIndex) || sunriseTithiIndex < 0 || sunriseTithiIndex > 29) {
     throw new RangeError("sunrise Tithi index must be between 0 and 29");
   }
@@ -85,6 +90,9 @@ export function buildDrikDailyRecord(snapshot) {
     tamilSolarMonth: snapshot.tamilSolarMonth?.tamilMonth ?? null,
     previousSankrantiJdUt1: snapshot.tamilSolarMonth?.previousSankrantiJdUt1 ?? null,
     nextSankrantiJdUt1: snapshot.tamilSolarMonth?.nextSankrantiJdUt1 ?? null,
+    rahuKalam: daylightPeriods.rahuKalam,
+    yamagandam: daylightPeriods.yamagandam,
+    kuligai: daylightPeriods.kuligai,
     tithi,
     nakshatra,
     yoga,
@@ -97,7 +105,8 @@ export function buildDrikDailyRecord(snapshot) {
       "Paksha is assigned from the Tithi active at local sunrise.",
       "Lunar month, Ritu and Ayana are experimental and require independent validation.",
       "Lunisolar year and Tamil solar month are experimental and require independent validation; observances and auspicious-time calculations are not included.",
-      "Tamil Yoga and Karana labels are pending terminology review."
+      "Tamil Yoga and Karana labels are pending terminology review.",
+      ...daylightPeriods.warnings
     ]
   };
 }
