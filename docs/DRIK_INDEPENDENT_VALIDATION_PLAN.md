@@ -107,3 +107,10 @@ GitHub Actions run https://github.com/mysgtamilcalendar/tamil-calendar/actions/r
 - RMS estimated boundary offset: **0.1993 seconds**.
 
 This is an encouraging boundary-level diagnostic, but it is not an independently root-solved JPL event time. It depends on the local relative-speed estimate, and the sparse 11-date sample does not certify every transition or the full 1940–2100 interval. No formal acceptance tolerance has been approved. Continue with denser transition sampling, independent frame/time-scale review and separate nakshatra/yoga validation before promoting the engine.
+
+
+### Nakshatra and Yoga internal transition coverage (21 December 2026)
+
+The Drik self-consistency suite now checks Nakshatra and Yoga transition indexing at 11 dates spanning 1940–2100. For each sampled date it evaluates the Swiss Ephemeris sidereal angle immediately before and after the calculated boundary, and verifies that the segment index advances exactly once, including modulo-27 wraparound. This broadens software-level transition coverage beyond the earlier four-date check.
+
+**Scope limitation:** both the boundary solver and this before/after assertion use the same Swiss Ephemeris implementation and Lahiri mode. This is an internal consistency regression test, not an independent astronomical validation of absolute sidereal longitude, ayanamsa, Nakshatra/Yoga event times, or naming conventions. Those independent reference and convention checks remain release blockers.
