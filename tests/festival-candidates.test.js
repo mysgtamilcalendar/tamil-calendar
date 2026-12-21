@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateFestivalCandidates } from "../src/festivals/festival-candidates.js";
 
-function context(month, tithi, nakshatra) {
+function context(month, tithi, nakshatra, amantaMonth = null) {
   return {
     date: "2026-01-01",
     solarMonth: { tamilMonth: month },
+    lunarMonths: { amanta: { name: amantaMonth }, purnimanta: { name: amantaMonth } },
     sunrise: { jdUt1: 10 },
     sunset: { jdUt1: 11 },
     segments: { tithi, nakshatra },
@@ -55,4 +56,56 @@ test("does not return candidates outside the specified solar month", () => {
 
 test("rejects incomplete diagnostic context", () => {
   assert.throws(() => calculateFestivalCandidates(null), TypeError);
+});
+
+
+test("finds Vinayagar Chaturthi candidate at Madhyahna", () => {
+  const result = calculateFestivalCandidates(context("Thai",
+    [{ index: 3, startJdUt1: 10.45, endJdUt1: 10.55 }],
+    [{ index: 4, startJdUt1: 10, endJdUt1: 12 }],
+    "Bhadrapada"
+  ));
+  assert.ok(result.candidates.some(item => item.id === "vinayagar-chaturthi"));
+});
+
+test("finds Janmashtami candidate when Ashtami and Rohini overlap at Nishita", () => {
+  const result = calculateFestivalCandidates(context("Thai",
+    [{ index: 22, startJdUt1: 11.5, endJdUt1: 11.65 }],
+    [{ index: 3, startJdUt1: 11.55, endJdUt1: 11.7 }],
+    "Bhadrapada"
+  ));
+  assert.ok(result.candidates.some(item => item.id === "janmashtami"));
+});
+
+test("finds Maha Shivaratri candidate at Nishita", () => {
+  const result = calculateFestivalCandidates(context("Thai",
+    [{ index: 28, startJdUt1: 11.5, endJdUt1: 11.65 }],
+    [{ index: 5, startJdUt1: 11, endJdUt1: 12 }],
+    "Magha"
+  ));
+  assert.ok(result.candidates.some(item => item.id === "maha-shivaratri"));
+});
+
+test("finds Skanda Sashti candidate at sunrise in Aippasi", () => {
+  const result = calculateFestivalCandidates(context("Aippasi",
+    [{ index: 5, startJdUt1: 10, endJdUt1: 10.2 }, { index: 6, startJdUt1: 10.2, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }]
+  ));
+  assert.ok(result.candidates.some(item => item.id === "skanda-sashti"));
+});
+
+test("finds Navaratri and Vijayadashami candidates in Ashvina", () => {
+  const start = calculateFestivalCandidates(context("Thai",
+    [{ index: 0, startJdUt1: 10, endJdUt1: 10.2 }, { index: 1, startJdUt1: 10.2, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }],
+    "Ashvina"
+  ));
+  assert.ok(start.candidates.some(item => item.id === "navaratri-start"));
+
+  const vijaya = calculateFestivalCandidates(context("Thai",
+    [{ index: 9, startJdUt1: 10.6, endJdUt1: 10.8 }, { index: 10, startJdUt1: 10.8, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }],
+    "Ashvina"
+  ));
+  assert.ok(vijaya.candidates.some(item => item.id === "vijayadashami"));
 });
