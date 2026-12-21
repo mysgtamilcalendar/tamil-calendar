@@ -13,7 +13,7 @@
 - Chaturthi: tithi 3 or 18 at sunrise.
 - Ashtami: tithi 7 or 22 at sunrise.
 - Chaturdashi: tithi 13 or 28 at sunrise.
-- Pradosham: Trayodashi (tithi 12 or 27) active at local sunset.
+- Pradosham candidate: Trayodashi (tithi 12 or 27) overlaps the three-muhurta Pradosha Kala after sunset. The candidate is not a final selected observance date if Trayodashi also overlaps the next evening; the adjacent-day selection rule must compare both windows.
 
 Intervals are half-open `[start, end)`, so a tithi beginning exactly at sunset is treated as active at sunset.
 
