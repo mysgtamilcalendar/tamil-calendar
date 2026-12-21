@@ -74,7 +74,8 @@ test("finds Janmashtami candidate when Ashtami and Rohini overlap at Nishita", (
     [{ index: 3, startJdUt1: 11.55, endJdUt1: 11.7 }],
     "Bhadrapada"
   ));
-  assert.ok(result.candidates.some(item => item.id === "janmashtami"));
+  assert.ok(result.candidates.some(item => item.id === "janmashtami-nishita"));
+  assert.ok(result.candidates.some(item => item.id === "janmashtami-rohini"));
 });
 
 test("finds Maha Shivaratri candidate at Nishita", () => {
@@ -117,4 +118,15 @@ test("does not mark Skanda Sashti when only Sashti overlaps daylight", () => {
     [{ index: 0, startJdUt1: 10, endJdUt1: 12 }]
   ));
   assert.equal(result.candidates.some(item => item.id === "skanda-sashti"), false);
+});
+
+
+test("keeps the Nishita Ashtami Janmashtami candidate when Rohini is absent", () => {
+  const result = calculateFestivalCandidates(context("Thai",
+    [{ index: 22, startJdUt1: 11.5, endJdUt1: 11.65 }],
+    [{ index: 4, startJdUt1: 11, endJdUt1: 12 }],
+    "Bhadrapada"
+  ));
+  assert.ok(result.candidates.some(item => item.id === "janmashtami-nishita"));
+  assert.equal(result.candidates.some(item => item.id === "janmashtami-rohini"), false);
 });
