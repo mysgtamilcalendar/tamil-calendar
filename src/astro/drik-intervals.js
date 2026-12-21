@@ -3,7 +3,7 @@
 // English labels follow the project's current transliteration table; Tamil
 // labels and observance-date rules remain separate review tasks.
 import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
-import { getDrikElementNameEn } from "./drik-names.js";
+import { getDrikElementNameEn, getDrikElementNameTa } from "./drik-names.js";
 
 const SEGMENT_COUNTS = Object.freeze({ tithi: 30, nakshatra: 27, yoga: 27, karana: 60 });
 const SAMPLE_EPSILON_DAYS = 0.05 / 86400;
@@ -39,6 +39,7 @@ function buildElementIntervals(swe, startJdUt1, endJdUt1, key, options) {
       indexZeroBased: currentIndex,
       segmentNumber: currentIndex + 1,
       nameEn: getDrikElementNameEn(key, currentIndex),
+      nameTa: getDrikElementNameTa(key, currentIndex),
       startJdUt1: intervalStart,
       endJdUt1: intervalEnd,
       startUtc: toUtcIso(swe, intervalStart),
