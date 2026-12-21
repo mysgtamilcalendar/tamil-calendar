@@ -2,7 +2,7 @@
 // Introduction, Tables I-III. They are not modern astronomical constants.
 export const VAKYA_MAHAYUGA_DAYS = 1_577_917_500;
 export const VAKYA_SUN_REVOLUTIONS = 4_320_000;
-export const VAKYA_MOON_REVOLUTIONS = 5_775_315;
+export const VAKYA_MOON_REVOLUTIONS = 57_753_315;
 export const VAKYA_MOON_APOGEE_REVOLUTIONS = 488_122.6;
 export const VAKYA_MOON_NODE_REVOLUTIONS = 232_307.7;
 
