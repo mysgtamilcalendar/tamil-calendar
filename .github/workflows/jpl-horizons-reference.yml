@@ -8,6 +8,8 @@ on:
       - 'tests/jpl-horizons-reference.test.js'
       - 'tests/jpl-horizons-elongation.test.js'
       - 'scripts/compare-jpl-horizons-elongation.mjs'
+      - 'scripts/compare-jpl-tithi-karana-boundaries.mjs'
+      - 'tests/jpl-tithi-karana-boundaries.test.js'
       - '.github/workflows/jpl-horizons-reference.yml'
   workflow_dispatch:
 
@@ -32,6 +34,8 @@ jobs:
         run: node scripts/acquire-jpl-horizons-reference.mjs artifacts/jpl-horizons-reference-capture.json
       - name: Compare geocentric Sun-Moon elongation (diagnostic only)
         run: node scripts/compare-jpl-horizons-elongation.mjs artifacts/jpl-horizons-reference-capture.json artifacts/jpl-horizons-elongation-comparison.json
+      - name: Compare tithi and karana boundary instants (diagnostic only)
+        run: node scripts/compare-jpl-tithi-karana-boundaries.mjs artifacts/jpl-tithi-karana-boundary-comparison.json
       - name: Upload raw reference capture and diagnostic comparison
         uses: actions/upload-artifact@v4
         with:
@@ -39,4 +43,5 @@ jobs:
           path: |
             artifacts/jpl-horizons-reference-capture.json
             artifacts/jpl-horizons-elongation-comparison.json
+            artifacts/jpl-tithi-karana-boundary-comparison.json
           retention-days: 14
