@@ -61,7 +61,7 @@ The same edition records the solar and lunar epicycle parameters and describes t
 
 ## Implementation architecture
 
-Create a fully separate module tree. The first neutral traditional-unit module is now implemented at `src/astro/vakya/units.js`; it converts ghati/vinadi and rasi-based sexagesimal values and has dedicated unit tests.
+Create a fully separate module tree. The first neutral traditional-unit module is implemented at `src/astro/vakya/units.js`; it converts ghati/vinadi and rasi-based sexagesimal values. The source-derived Yuga and period constants are recorded in `src/astro/vakya/constants.js`. Both modules have dedicated unit tests.
 
 - `src/astro/vakya/epoch.js`: Kali-day count, Saka-year conversion, and epoch arithmetic.
 - `src/astro/vakya/sun.js`: mean Sun, solar equation and true solar longitude.
