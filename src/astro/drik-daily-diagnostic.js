@@ -183,6 +183,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     location: { ...location },
     sunriseConvention,
     dayStart: sunrise,
+    sunset: todaySolar.sunset,
     nextDayStart: nextSunrise,
     lunarEvents,
     segments
