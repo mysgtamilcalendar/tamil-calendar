@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   gregorianDateToJulianDay,
   parseCsvLine,
-  parseHorizonsObserverResponse
+  parseHorizonsObserverResponse,
+  SAMPLE_DATES
 } from "../scripts/acquire-jpl-horizons-reference.mjs";
 
 test("Gregorian calendar dates convert to known Julian Day numbers", () => {
@@ -47,4 +48,16 @@ test("Horizons parser ignores trailing empty CSV columns from the live observer 
   const rows = parseHorizonsObserverResponse(raw, "10", 1);
   assert.equal(rows[0].longitudeDeg, 279.9281476);
   assert.equal(rows[0].latitudeDeg, -0.0000359);
+});
+
+
+test("JPL reference matrix covers every year from 1940 to 2100 and leap days", () => {
+  assert.equal(SAMPLE_DATES.length, 203);
+  for (let year = 1940; year <= 2100; year++) {
+    assert.ok(SAMPLE_DATES.includes(String(year) + "-01-01"), "missing annual sample for " + year);
+  }
+  assert.ok(SAMPLE_DATES.includes("2000-02-29"));
+  assert.ok(SAMPLE_DATES.includes("2040-02-29"));
+  assert.ok(!SAMPLE_DATES.includes("2100-02-29"));
+  assert.equal(new Set(SAMPLE_DATES).size, SAMPLE_DATES.length);
 });
