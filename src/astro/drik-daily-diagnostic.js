@@ -236,7 +236,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
   });
   const solarObservances = calculateSolarObservances(solarMonth);
   const festivalCandidates = calculateFestivalCandidates({
-    date, solarMonth, segments, sunrise, sunset, dayPeriods
+    date, solarMonth, lunarMonths, segments, sunrise, sunset, dayPeriods
   });
   const lunarMonths = localizeLunarMonths(swe, calculateDrikLunarMonths(
     swe, sunrise.jdUt1, {
