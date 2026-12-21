@@ -34,3 +34,6 @@ MY & SG CALENDAR Development Team
 
 
 11. **Amanta/Purnimanta:** Please confirm the rule used to name Amanta and Purnimanta months, including Adhika masa (no Sankranti in a lunation) and Kshaya masa (more than one Sankranti in a lunation). Please also confirm whether month changes are assigned at local sunrise and whether the rules differ between Vakya and Drik.
+
+
+12. **Observance and festival rules:** Please confirm the Malaysia/Singapore rules for Pournami, Amavasai, Sashti, Ekadashi and Pradosham, including whether each is assigned by sunrise, sunset or another time window. For major festivals, please identify special requirements such as Aparahna, Nishita, moonrise, nakshatra overlap and paksha/month conditions.
