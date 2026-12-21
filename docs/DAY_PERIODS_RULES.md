@@ -50,3 +50,13 @@ The Parabhava PDF index identifies a separate Gowri Panchangam table on printed 
 This is **Gowri Panchangam**, not Choghadiya. Do not relabel the publisher's Gowri slots as Choghadiya or fill the existing Choghadiya field with Gowri values. The sequence table has not been copied into source code because written permission to reproduce publisher table data has not been obtained. The project should either obtain permission and implement Gowri as its own feature, or use a separately verified Choghadiya standard.
 
 The PDF's Good Horai Time Chart (printed page 149) is a list of favorable Hora windows, not sufficient by itself to confirm the exact planetary-Hora calculation sequence. The experimental planetary Hora sequence therefore remains an assumption pending confirmation.
+
+
+## Additional festival time windows
+
+- Madhyahna: third of five equal daytime parts (2/5 to 3/5 of daylight).
+- Aparahna: fourth of five equal daytime parts (3/5 to 4/5 of daylight).
+- Pradosha Kala: first three of the 15 equal nighttime muhurtas after sunset (3/15 of night).
+- Nishita Kala: 8th of 15 equal nighttime muhurtas (7/15 to 8/15 of night).
+
+These are experimental windows for later festival-specific rules; the current Kannan Malaysia/Singapore conventions still need confirmation.
