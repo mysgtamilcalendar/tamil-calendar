@@ -1,0 +1,36 @@
+name: JPL Horizons Drik reference acquisition
+
+on:
+  push:
+    branches: ['fix/**']
+    paths:
+      - 'scripts/acquire-jpl-horizons-reference.mjs'
+      - 'tests/jpl-horizons-reference.test.js'
+      - '.github/workflows/jpl-horizons-reference.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test Horizons parser and date conversion
+        run: node --test tests/jpl-horizons-reference.test.js
+      - name: Acquire independent JPL Horizons Sun/Moon reference positions
+        run: node scripts/acquire-jpl-horizons-reference.mjs artifacts/jpl-horizons-reference-capture.json
+      - name: Upload raw reference capture for review (not committed to the repository)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jpl-horizons-reference-capture
+          path: artifacts/jpl-horizons-reference-capture.json
+          retention-days: 14
