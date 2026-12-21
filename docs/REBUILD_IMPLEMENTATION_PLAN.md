@@ -360,3 +360,10 @@ The implementation now determines the sign at the selected local sunset and appl
 - These use the local Tamil sunset-rule month start and do not yet cover tithi/nakshatra-based festivals.
 - GitHub Actions passed on commit `f615a75c66e185769fcc8cc29b29892740515a5d`: 79 tests passed, 0 failed.
 - Full festival logic for Thaipusam, Visakam, Uthiram, Deepavali, Vinayagar Chaturthi, Skanda Sashti, Navaratri, Janmashtami, Maha Shivaratri and other observances remains pending authoritative rules. See `docs/SOLAR_OBSERVANCES.md`.
+
+
+### Progress update — 21 December 2026 (festival time windows)
+
+- Added Madhyahna (third fifth of daylight), Aparahna (fourth fifth), Nishita (8th night muhurta) and Pradosha Kala (first three night muhurtas) to the experimental day-period output.
+- Pradosham is now a **candidate** when Trayodashi overlaps any part of the Pradosha window. The code explicitly flags that adjacent-day comparison is required if both evenings qualify; it does not falsely finalize the date.
+- GitHub Actions passed on commit `78998c730adbcfe4aed0b6d5bd51a6501cab6622`: 81 tests passed, 0 failed.
