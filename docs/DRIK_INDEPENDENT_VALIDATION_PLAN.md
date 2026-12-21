@@ -85,3 +85,15 @@ For a future full absolute-position comparison, either:
 Reference:
 - Swiss Ephemeris 3 manual, §8.3.5 and §8.3.2: https://www.astro.com/swisseph/swisseph3.pdf
 - JPL Horizons API: https://ssd-api.jpl.nasa.gov/doc/horizons.html
+
+
+### First numerical diagnostic result (21 December 2026)
+
+The automated JPL capture and diagnostic comparison completed successfully in GitHub Actions run https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50722831154.
+
+- 11 matching TT epochs from 1940 through 2100 were compared.
+- Compared quantity: geocentric apparent Sun–Moon ecliptic longitude difference (elongation).
+- Maximum absolute difference: **0.00396 arcseconds** (approximately 3.96 milliarcseconds).
+- RMS difference: **0.00232 arcseconds** (approximately 2.32 milliarcseconds).
+
+This is a promising numerical cross-check for the sampled Sun–Moon elongation values. It is not a formal acceptance result because no tolerance has been approved, the samples are sparse, and it does not validate absolute sidereal longitudes, Lahiri ayanamsa, nakshatra/yoga indexing, karana naming, or any transition instant. Continue to keep the Drik engine experimental and disconnected from production.
