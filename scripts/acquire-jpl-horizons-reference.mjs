@@ -72,7 +72,7 @@ export function parseHorizonsObserverResponse(rawText, target, expectedCount) {
   });
 }
 
-function makeQuery(target, julianDates) {
+export function makeQuery(target, julianDates) {
   const params = new URLSearchParams({
     format: "text",
     COMMAND: `'${target}'`,
