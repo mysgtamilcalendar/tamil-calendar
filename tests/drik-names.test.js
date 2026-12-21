@@ -4,6 +4,9 @@ import {
   DRIK_TITHI_NAMES_EN,
   DRIK_NAKSHATRA_NAMES_EN,
   DRIK_YOGA_NAMES_EN,
+  DRIK_TITHI_NAMES_TA,
+  DRIK_NAKSHATRA_NAMES_TA,
+  getDrikElementNameTa,
   getDrikElementNameEn
 } from "../src/astro/drik-names.js";
 
@@ -42,4 +45,16 @@ test("Drik English name lookup rejects invalid indexes and unknown elements", ()
   assert.throws(() => getDrikElementNameEn("nakshatra", 27), RangeError);
   assert.throws(() => getDrikElementNameEn("yoga", 1.5), TypeError);
   assert.throws(() => getDrikElementNameEn("weekday", 0), RangeError);
+});
+
+test("Tamil Tithi and Nakshatra display tables are complete", () => {
+  assert.equal(DRIK_TITHI_NAMES_TA.length, 30);
+  assert.equal(DRIK_NAKSHATRA_NAMES_TA.length, 27);
+  assert.equal(getDrikElementNameTa("tithi", 0), "பிரதமை");
+  assert.equal(getDrikElementNameTa("tithi", 14), "பௌர்ணமி");
+  assert.equal(getDrikElementNameTa("tithi", 29), "அமாவாசை");
+  assert.equal(getDrikElementNameTa("nakshatra", 2), "கார்த்திகை");
+  assert.equal(getDrikElementNameTa("nakshatra", 26), "ரேவதி");
+  assert.equal(getDrikElementNameTa("yoga", 0), null);
+  assert.equal(getDrikElementNameTa("karana", 0), null);
 });
