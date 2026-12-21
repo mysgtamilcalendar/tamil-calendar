@@ -34,6 +34,8 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.tithiObservances.status, "experimental-tithi-observance-markers-not-festival-rules");
   assert.equal(result.solarObservances.status, "experimental-solar-observances-not-full-festival-calendar");
   assert.deepEqual(result.solarObservances.events, []);
+  assert.equal(result.festivalCandidates.status, "experimental-festival-candidates-not-final-observance-dates");
+  assert.deepEqual(result.festivalCandidates.candidates, []);
   assert.ok(Number.isInteger(result.tithiObservances.sunriseTithiIndex));
   assert.ok(Number.isInteger(result.tithiObservances.sunsetTithiIndex));
   assert.ok(Number.isInteger(result.tithiObservances.pradoshaTithiIndex));
@@ -187,6 +189,7 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
       assert.ok(result.lunarMonths.purnimanta.name.length > 0, context);
       assert.equal(result.tithiObservances.status, "experimental-tithi-observance-markers-not-festival-rules", context);
       assert.equal(result.solarObservances.status, "experimental-solar-observances-not-full-festival-calendar", context);
+      assert.equal(result.festivalCandidates.status, "experimental-festival-candidates-not-final-observance-dates", context);
       assert.ok(result.solarMonth.monthStartDate <= date, context);
       assert.equal(result.solarMonth.monthStartRule, "tamil-sunset-rule", context);
       assert.equal(result.solarMonth.monthStartSunrise.localDate, result.solarMonth.monthStartDate, context);
