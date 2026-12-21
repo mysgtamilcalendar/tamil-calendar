@@ -74,6 +74,11 @@ export function calculateDayPeriods(date, sunriseJdUt1, sunsetJdUt1, nextSunrise
     rahuKalam: daylightSegment(sunriseJdUt1, daylightLength, RAHU_SEGMENT[weekday], "Rahu Kalam"),
     yamaganda: daylightSegment(sunriseJdUt1, daylightLength, YAMAGANDA_SEGMENT[weekday], "Yamaganda"),
     gulikaKalam: daylightSegment(sunriseJdUt1, daylightLength, GULIKA_SEGMENT[weekday], "Gulika Kalam"),
+    arunodaya: makeInterval(
+      sunriseJdUt1 - 96 / 1440,
+      sunriseJdUt1,
+      { muhurtas: 2, name: "Arunodaya" }
+    ),
     madhyahna: makeInterval(
       sunriseJdUt1 + daylightLength * 2 / 5,
       sunriseJdUt1 + daylightLength * 3 / 5,
