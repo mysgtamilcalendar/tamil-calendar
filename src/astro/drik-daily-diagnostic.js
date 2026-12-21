@@ -4,7 +4,7 @@
 // moonrise/moonset, muhurta, hora, choghadiya or festival fields.
 
 import { normalizeDegrees } from "./drik-panchangam.js";
-import { calculateSolarEvents } from "./sunrise.js";
+import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -170,6 +170,9 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     metric,
     buildMetricSegments(swe, metric, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions)
   ]));
+  const lunarEvents = calculateLunarEventsBetween(
+    swe, sunrise.jdUt1, nextSunrise.jdUt1, location, solarOptions
+  );
 
   return {
     standard: "Drik Ganita",
@@ -181,6 +184,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     sunriseConvention,
     dayStart: sunrise,
     nextDayStart: nextSunrise,
+    lunarEvents,
     segments
   };
 }
