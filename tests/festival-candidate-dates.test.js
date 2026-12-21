@@ -10,9 +10,16 @@ const penang = {
   timeZone: "Asia/Kuala_Lumpur"
 };
 
-async function candidatesOn(date) {
+const ipoh = {
+  latitude: 4.5975,
+  longitude: 101.0901,
+  elevationMeters: 0,
+  timeZone: "Asia/Kuala_Lumpur"
+};
+
+async function candidatesOn(date, location = penang) {
   const swe = await initSwe3();
-  const result = calculateDrikDailyDiagnostic(swe, date, penang, {
+  const result = calculateDrikDailyDiagnostic(swe, date, location, {
     sunriseConvention: "hinduMiddleLimb"
   });
   return result.festivalCandidates.candidates;
@@ -31,4 +38,10 @@ test("finds the Butterworth 2027 Panguni Uthiram candidate", async () => {
 test("finds the 2026 Karthigai Deepam candidate", async () => {
   const candidates = await candidatesOn("2026-11-24");
   assert.ok(candidates.some(item => item.id === "karthigai-deepam"));
+});
+
+
+test("finds the 2027 Ipoh Vaikasi Visakam candidate", async () => {
+  const candidates = await candidatesOn("2027-05-20", ipoh);
+  assert.ok(candidates.some(item => item.id === "vaikasi-visakam"));
 });
