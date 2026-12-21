@@ -351,3 +351,12 @@ The implementation now determines the sign at the selected local sunset and appl
 - Pournami/Amavasai/Sashti/Ekadashi and the other listed tithi markers use the tithi at local sunrise; Pradosham uses Trayodashi active at local sunset.
 - Added tests for half-open tithi boundaries and sunset Pradosham. GitHub Actions passed on commit `6a62a34795c0d848fe53a498f3c93ee0c9a24e47`: 75 tests passed, 0 failed.
 - These are generic tithi markers only, not complete festival rules. Festival dates requiring Aparahna, Nishita, moonrise, specific nakshatra or other special criteria remain to be implemented from authoritative rules. See `docs/TITHI_OBSERVANCES.md`.
+
+
+### Progress update — 21 December 2026 (Tamil solar observances)
+
+- Added month-day numbering to the Drik Tamil solar-month diagnostic.
+- Added three experimental solar observances: Tamil New Year (Chithirai 1), Thai Pongal (Thai 1), and Aadi Perukku (Aadi 18).
+- These use the local Tamil sunset-rule month start and do not yet cover tithi/nakshatra-based festivals.
+- GitHub Actions passed on commit `f615a75c66e185769fcc8cc29b29892740515a5d`: 79 tests passed, 0 failed.
+- Full festival logic for Thaipusam, Visakam, Uthiram, Deepavali, Vinayagar Chaturthi, Skanda Sashti, Navaratri, Janmashtami, Maha Shivaratri and other observances remains pending authoritative rules. See `docs/SOLAR_OBSERVANCES.md`.
