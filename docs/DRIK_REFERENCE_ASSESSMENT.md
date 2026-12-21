@@ -140,3 +140,10 @@ The edition is therefore a strong, directly inspected reference candidate, but n
 One temporary Kuala Lumpur sample comparison for the 2026-2027 Parabhava year found that the experimental Swiss Ephemeris 3.02.00/Lahiri Tithi and Nakshatra end times agreed with the printed Drik section to the nearest minute. The printed sunrise table was closer to the experimental Hindu middle-limb result than to the upper-limb result. The temporary output test was removed; no source numeric values were retained as fixtures.
 
 This is encouraging but insufficient for acceptance: only one date/location was checked, the book's sunrise definition and ayanamsa are not explicit in the instructions, and no written permission to store or redistribute numeric reference values has been obtained. Keep both sunrise conventions available until the publisher confirms the intended rule.
+
+
+## Expanded preliminary sample review
+
+A temporary comparison across five dates in December 2026 and January 2027 at Kuala Lumpur found minute-level agreement between the experimental Hindu middle-limb Drik output and the printed Parabhava Drik Tithi/Nakshatra ending times, including events occurring after midnight. The printed Kuala Lumpur sunrise table was within approximately one minute of the experimental middle-limb sunrise results for those samples.
+
+No printed numeric values were retained in the repository, and the temporary output test was removed. This strengthens the candidate convention but is not sufficient to certify the engine. Expand comparisons across the full 2026-2027 edition and obtain the publisher's written confirmation before selecting the production sunrise convention or adding numerical fixtures.
