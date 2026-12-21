@@ -24,12 +24,12 @@ This matches the broad month-reckoning distinction described in:
 ## Ritu and Ayana
 
 The prototype assigns the six Ritus in two-sign groups:
-- Mesha/Vrishabha: Vasanta
-- Mithuna/Karka: Grishma
-- Simha/Kanya: Varsha
-- Tula/Vrischika: Sharad
-- Dhanu/Makara: Hemanta
-- Kumbha/Meena: Shishira
+- Meena/Mesha: Vasanta
+- Vrishabha/Mithuna: Grishma
+- Karka/Simha: Varsha
+- Kanya/Tula: Sharad
+- Vrischika/Dhanu: Hemanta
+- Makara/Kumbha: Shishira
 
 Uttarayana is assigned while the sidereal Sun is in Makara through Mithuna; Dakshinayana for the remaining signs. This is an explicit astronomical sign-based convention, not a claim that all regional almanacs use identical seasonal transition conventions.
 
@@ -44,5 +44,6 @@ The prototype uses Chaitra as the lunisolar year boundary, a 60-year cycle ancho
 - The month naming convention and year rollover need comparison against a named, rights-cleared almanac edition.
 - Samvatsara Tamil spellings, Tamil solar month, festival and Vratham observance rules are not included.
 - This implementation is independent Drik code and is not a Vakya calculation.
+- Ritu and Ayana are derived from the sidereal solar sign at sunrise using the pairs above; this is not a substitute for an almanac-specific regional convention.
 
 Do not publish generated month/year values as authoritative until benchmark and regional convention review passes.
