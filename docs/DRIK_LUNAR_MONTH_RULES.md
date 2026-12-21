@@ -4,7 +4,7 @@ Status: research-backed prototype; not approved for production use.
 
 ## Month reckoning
 
-The experimental module uses astronomical New Moon instants to delimit Amanta months. The month name is associated with the sidereal solar sign at the opening New Moon, using the standard offset where Mesha ingress corresponds to Vaishakha. Purnimanta differs during Krishna Paksha: it carries the following month's name, while Shukla Paksha carries the same name as Amanta.
+The experimental module uses astronomical New Moon instants to delimit Amanta months. The month name is associated with the sidereal solar sign at the opening New Moon, using the standard offset where the Sun in Mesha (Aries) corresponds to Vaishakha. The next Sankranti within the lunation does not rename the month; ingress count is used to flag Adhika or Kshaya cases. Purnimanta differs during Krishna Paksha: it carries the following month's name, while Shukla Paksha carries the same name as Amanta.
 
 This matches the broad month-reckoning distinction described in:
 - Drik Panchang settings: https://www.drikpanchang.com/settings/drikpanchang-settings.html?lang=ta
@@ -16,7 +16,7 @@ This matches the broad month-reckoning distinction described in:
 
 - New Moon is found by solving the geocentric Sun-Moon sidereal elongation crossing 0 degrees.
 - Solar ingress events are found by tracking sidereal solar longitude across 30-degree sign boundaries between consecutive New Moons.
-- Amanta month is selected from the sign at the opening New Moon / solar ingress convention.
+- Amanta month is named from the sidereal solar sign at the opening New Moon; the following Sankranti does not shift the month name.
 - Purnimanta is shifted to the next month name during Krishna Paksha.
 - A lunation with no solar ingress is flagged Adhika.
 - A lunation with more than one solar ingress is flagged Kshaya and must not be treated as a normal month.
