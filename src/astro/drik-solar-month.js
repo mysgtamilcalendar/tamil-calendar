@@ -109,17 +109,20 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
   }
   const ayanamsa = options.ayanamsa ?? swe.SE_SIDM_LAHIRI;
   const solarEvents = calculateSolarEvents(swe, date, inputLocation, options);
-  const sunrise = solarEvents[sunriseConvention].sunrise;
-  if (!sunrise) throw new Error("Sunrise is unavailable for the selected local date and location");
+  const sunset = solarEvents[sunriseConvention].sunset;
+  if (!sunset) throw new Error("Sunset is unavailable for the selected local date and location");
 
-  const signIndex = signIndexAt(swe, sunrise.jdUt1, ayanamsa);
-  const ingressJdUt1 = findPreviousIngress(swe, sunrise.jdUt1, signIndex, ayanamsa, options);
+  // The documented Tamil solar-month rule assigns the month to the civil date
+  // when Sankranti occurs before sunset; otherwise it starts on the next date.
+  const referenceJdUt1 = sunset.jdUt1 - 1 / 86400;
+  const signIndex = signIndexAt(swe, referenceJdUt1, ayanamsa);
+  const ingressJdUt1 = findPreviousIngress(swe, referenceJdUt1, signIndex, ayanamsa, options);
   const ingressLocal = localDateTimeForJd(swe, ingressJdUt1, solarEvents.location.timeZone);
   const ingressDateEvents = calculateSolarEvents(swe, ingressLocal.date, inputLocation, options);
-  const ingressDateSunrise = ingressDateEvents[sunriseConvention].sunrise;
-  if (!ingressDateSunrise) throw new Error("Could not determine sunrise on the solar-ingress local date");
+  const ingressDateSunset = ingressDateEvents[sunriseConvention].sunset;
+  if (!ingressDateSunset) throw new Error("Could not determine sunset on the solar-ingress local date");
 
-  const monthStartDate = ingressJdUt1 <= ingressDateSunrise.jdUt1
+  const monthStartDate = ingressJdUt1 < ingressDateSunset.jdUt1
     ? ingressLocal.date
     : addLocalDays(ingressLocal.date, 1);
   const monthStartEvents = calculateSolarEvents(swe, monthStartDate, inputLocation, options);
@@ -136,6 +139,7 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
   return {
     status: "experimental-drik-solar-month-not-production-data",
     standard: "Drik Ganita Souramana",
+    monthStartRule: "tamil-sunset-rule",
     date,
     location: solarEvents.location,
     sunriseConvention,
@@ -151,6 +155,7 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
     sunSiderealLongitude: readSiderealSunLongitude(swe, sunrise.jdUt1, ayanamsa),
     ingressJdUt1,
     ingressLocal,
+    ingressDateSunset,
     monthStartDate,
     monthStartSunrise
   };
