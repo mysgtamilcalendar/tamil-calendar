@@ -229,6 +229,12 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     maxSearchDays: options.maxSearchDays ?? 3,
     timeZone: location.timeZone
   };
+  const solarMonth = calculateDrikSolarMonth(swe, date, location, {
+    ...solarOptions,
+    sunriseConvention,
+    ayanamsa: calculationOptions.ayanamsa,
+    toleranceSeconds: calculationOptions.toleranceSeconds
+  });
   const segments = Object.fromEntries(METRICS.map(metric => [
     metric,
     buildMetricSegments(swe, metric, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions)
