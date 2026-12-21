@@ -4,6 +4,12 @@ import { readFileSync } from "node:fs";
 import initSwe3 from "swe3wasm";
 import { calculateDrikDailyDiagnostic } from "../src/astro/drik-daily-diagnostic.js";
 
+function addOneDay(date) {
+  const [year, month, day] = date.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+  return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, "0")}-${String(next.getUTCDate()).padStart(2, "0")}`;
+}
+
 const penang = {
   latitude: 5.4141,
   longitude: 100.3288,
@@ -22,6 +28,7 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.ephemeris, "3.02.00");
   assert.equal(result.date, "2026-12-20");
   assert.equal(result.solarMonth.tamilMonth, "Margazhi");
+  assert.equal(result.solarMonth.monthStartRule, "tamil-sunset-rule");
   assert.equal(result.lunarMonths.amanta.name, "Margashirsha");
   assert.equal(result.lunarMonths.purnimanta.name, "Margashirsha");
   assert.ok(result.solarMonth.monthStartDate <= result.date);
@@ -169,6 +176,7 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
       assert.ok(result.lunarMonths.amanta.name.length > 0, context);
       assert.ok(result.lunarMonths.purnimanta.name.length > 0, context);
       assert.ok(result.solarMonth.monthStartDate <= date, context);
+      assert.equal(result.solarMonth.monthStartRule, "tamil-sunset-rule", context);
       assert.equal(result.solarMonth.monthStartSunrise.localDate, result.solarMonth.monthStartDate, context);
       assert.equal(
         result.solarMonth.monthStartDate,
