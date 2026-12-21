@@ -96,3 +96,14 @@ test("uses the Tamil same-day rule when Mesha Sankranti occurs before sunset", a
   assert.ok(result.ingressJdUt1 < result.ingressDateSunset.jdUt1);
   assert.equal(result.monthStartDate, result.ingressLocal.date);
 });
+
+
+test("starts the Tamil solar month on the next date when Sankranti is after sunset", async () => {
+  const swe = await initSwe3();
+  const result = calculateDrikSolarMonth(swe, "2026-10-20", kualaLumpur, {
+    sunriseConvention: "hinduMiddleLimb"
+  });
+  assert.ok(result.ingressJdUt1 > result.ingressDateSunset.jdUt1);
+  assert.equal(result.monthStartDate, addOneDay(result.ingressLocal.date));
+  assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
+});
