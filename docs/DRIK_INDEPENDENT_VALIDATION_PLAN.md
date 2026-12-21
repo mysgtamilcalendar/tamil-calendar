@@ -56,3 +56,17 @@ References:
 ## Release gate
 
 No production switch or accuracy claim until the independent longitude and transition fixtures pass, reference provenance and reuse are reviewed, and the user-facing conventions are documented. The existing production Panchangam data must remain separate from this experimental engine until then.
+
+
+## Automated reference acquisition harness (21 December 2026)
+
+A reproducible acquisition script now exists at `scripts/acquire-jpl-horizons-reference.mjs`, with parser/date-conversion tests at `tests/jpl-horizons-reference.test.js` and a dedicated workflow at `.github/workflows/jpl-horizons-reference.yml`.
+
+The workflow requests 11 noon-TT samples spanning 1940–2100 for the Sun (Horizons target 10) and Moon (target 301), from the Earth geocentre (500@399), using observer-table quantity 31. It retains the complete raw responses and request URLs in a 14-day CI artifact, not as committed public fixture data.
+
+JPL documentation identifies quantity 31 as apparent observer-centred IAU 1976/1980 ecliptic-of-date longitude/latitude, including light-time, gravitational deflection and stellar aberration. It also documents TT as an available observer-table timescale and TLIST as a list of discrete Julian dates:
+- API parameter specification: https://ssd-api.jpl.nasa.gov/doc/horizons.html
+- Quantity 31 convention and manual: https://ssd.jpl.nasa.gov/horizons/manual.html
+- Swiss Ephemeris compatibility discussion: https://www.astro.com/swisseph/swisseph3.pdf
+
+**Important:** the acquisition artifact is an independent reference capture, not a pass/fail accuracy result. Before numerical comparison, the implementation must match the Horizons apparent-position corrections and IAU 1976/1980 ecliptic-of-date frame, then convert the matched tropical positions to the chosen Lahiri sidereal convention and reconcile TT versus UT1. Do not compare raw Horizons quantity 31 directly with the current Swiss sidereal output.
