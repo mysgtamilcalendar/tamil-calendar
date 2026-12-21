@@ -59,12 +59,17 @@ function julianUtToLocal(swe, jdUt1, timeZone) {
   );
   const p = zonedParts(epochMs, timeZone);
   const pad = (n, width = 2) => String(n).padStart(width, "0");
+  const localWallAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  const offsetMinutes = Math.round((localWallAsUtc - Math.floor(epochMs / 1000) * 1000) / 60000);
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const absoluteOffset = Math.abs(offsetMinutes);
+  const offset = sign + pad(Math.floor(absoluteOffset / 60)) + ":" + pad(absoluteOffset % 60);
   return {
     jdUt1,
     utc: new Date(epochMs).toISOString(),
     localDate: `${pad(p.year, 4)}-${pad(p.month)}-${pad(p.day)}`,
     localTime: `${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`,
-    localDateTime: `${pad(p.year, 4)}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`
+    localDateTime: `${pad(p.year, 4)}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}${offset}`
   };
 }
 
