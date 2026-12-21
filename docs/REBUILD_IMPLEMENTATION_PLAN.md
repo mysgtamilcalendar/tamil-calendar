@@ -272,3 +272,11 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - GitHub Actions Calendar core tests passed on commit `3c8567b35f83e8475897d5a78efdbf85691e1883`: 55 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808707598
 - The diagnostic now has passing regression coverage for both explicit sunrise conventions, Penang and Singapore, historical and future dates, and all 17 configured locations.
 - This is calculation-engine self-consistency and execution coverage, not a match-to-almanac certification. The app must continue to show its existing approximate-data warning until edition-matched reference validation is complete.
+
+
+### Progress update — 21 December 2026 (four-season regional diagnostic matrix)
+
+- Expanded the all-location diagnostic regression from one date to four seasonal dates in 2026: March, June, September and December.
+- All 17 configured Malaysia/Singapore locations are now tested across all four seasonal dates (68 location/date combinations) for sunrise ordering, Tithi/Nakshatra/Yoga/Karana interval continuity, and lunar-event containment.
+- GitHub Actions Calendar core tests passed on commit `9169333af56843a46c67807ca222de7cdcf1c506`: 55 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808882485
+- This is broad internal regression coverage, but it still uses the repository's existing coordinates and is not a substitute for checking those coordinates against authoritative location records or comparing transitions against a licensed almanac edition.
