@@ -31,6 +31,10 @@ test("calculates the 8th daytime and 14th nighttime muhurta windows", () => {
   const nextSunrise = 2450001;
   const periods = calculateDayPeriods("2026-12-20", sunrise, sunset, nextSunrise);
 
+  assert.equal(periods.madhyahna.partNumber, 3);
+  assert.equal(periods.aparahna.partNumber, 4);
+  assert.equal(periods.pradosha.muhurtas, 3);
+  assert.equal(periods.nishita.muhurtaNumber, 8);
   assert.equal(periods.abhijitMuhurta.muhurtaNumber, 8);
   assert.equal(periods.abhijitMuhurta.startJdUt1, sunrise + 0.5 * 7 / 15);
   assert.equal(periods.abhijitMuhurta.endJdUt1, sunrise + 0.5 * 8 / 15);
