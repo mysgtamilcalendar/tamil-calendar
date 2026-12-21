@@ -10,7 +10,7 @@ export const SAMPLE_DATES = [
 ];
 
 export function gregorianDateToJulianDay(date, hour = 12) {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(date);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!match) throw new RangeError("Date must be YYYY-MM-DD");
   let [year, month, day] = match.slice(1).map(Number);
   const check = new Date(Date.UTC(year, month - 1, day));
@@ -131,7 +131,7 @@ async function main() {
   const outputPath = resolve(process.argv[2] || "artifacts/jpl-horizons-reference-capture.json");
   const result = await acquireHorizonsReferences();
   await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, JSON.stringify(result, null, 2) + "\\n", "utf8");
+  await writeFile(outputPath, JSON.stringify(result, null, 2) + "\n", "utf8");
   const eventCount = result.captures.reduce((sum, capture) => sum + capture.rows.length, 0);
   console.log(`Captured ${eventCount} independent Sun/Moon position rows across ${SAMPLE_DATES.length} dates.`);
   console.log(`Raw responses written to ${outputPath}`);
