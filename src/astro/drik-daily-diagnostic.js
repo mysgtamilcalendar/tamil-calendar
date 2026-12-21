@@ -6,6 +6,7 @@
 import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateDayPeriods } from "./day-periods.js";
 import { calculateDrikSolarMonth } from "./drik-solar-month.js";
+import { calculateDrikLunarMonths } from "./drik-lunar-months.js";
 import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -169,6 +170,23 @@ function localizeDayPeriods(swe, periods, timeZone) {
   };
 }
 
+function localizeLunarMonth(swe, month, timeZone) {
+  return {
+    ...month,
+    previousNewMoon: jdUtToLocalIso(swe, month.previousNewMoonJdUt1, timeZone),
+    fullMoon: jdUtToLocalIso(swe, month.fullMoonJdUt1, timeZone),
+    nextNewMoon: jdUtToLocalIso(swe, month.nextNewMoonJdUt1, timeZone)
+  };
+}
+
+function localizeLunarMonths(swe, lunarMonths, timeZone) {
+  return {
+    ...lunarMonths,
+    amanta: localizeLunarMonth(swe, lunarMonths.amanta, timeZone),
+    purnimanta: localizeLunarMonth(swe, lunarMonths.purnimanta, timeZone)
+  };
+}
+
 export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) {
   if (!swe || typeof swe.rise_trans !== "function") throw new TypeError("initialized Swiss Ephemeris is required");
   validateLocation(location);
@@ -207,6 +225,12 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     ayanamsa: calculationOptions.ayanamsa,
     toleranceSeconds: calculationOptions.toleranceSeconds
   });
+  const lunarMonths = localizeLunarMonths(swe, calculateDrikLunarMonths(
+    swe, sunrise.jdUt1, {
+      ayanamsa: calculationOptions.ayanamsa,
+      toleranceSeconds: calculationOptions.toleranceSeconds
+    }
+  ), location.timeZone);
 
   return {
     standard: "Drik Ganita",
@@ -222,6 +246,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     lunarEvents,
     dayPeriods,
     solarMonth,
+    lunarMonths,
     segments
   };
 }
