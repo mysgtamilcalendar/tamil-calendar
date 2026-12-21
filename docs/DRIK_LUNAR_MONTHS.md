@@ -28,7 +28,7 @@ The module uses Lahiri sidereal Sun/Moon positions. The selected local sunrise d
 - Selected December 2026 Kuala Lumpur labels are compared with the existing app dataset.
 - Adhika Shravana 2023 is tested against the standard no-Sankranti rule.
 - Historical/future smoke tests cover 1940 and 2100.
-- The current tests are internal consistency/regression checks; they do not establish publisher approval or validate every Adhika/Kshaya case.
+- The current suite passed on commit `51e4d92fe2880f9967c607ee74296b172c746d25`: 70 tests passed, 0 failed. These are internal consistency/regression checks; they do not establish publisher approval or validate every Adhika/Kshaya case.
 
 ## Limitations
 
