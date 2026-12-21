@@ -24,3 +24,6 @@ Thank you for your time and guidance. Your clarification will help us avoid mixi
 Kind regards,
 
 MY & SG CALENDAR Development Team
+
+
+8. **Gowri Panchangam:** The Parabhava book includes a separate Gowri Panchangam table. May we reproduce its weekday-specific day/night sequence and category names in our app, and under what attribution/licence terms? We will keep it separate from Choghadiya.
