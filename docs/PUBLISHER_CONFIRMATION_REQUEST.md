@@ -43,3 +43,6 @@ MY & SG CALENDAR Development Team
 
 
 14. **Pradosham selection:** Please confirm the exact Pradosha Kala duration and the rule when Trayodashi overlaps two consecutive evenings (which evening is selected and what minimum puja-time overlap is required).
+
+
+15. **Festival candidate rules:** Please confirm the exact Malaysia/Singapore rules and observance windows for Thaipusam, Vaikasi Visakam, Panguni Uthiram and Karthigai Deepam. In particular, please confirm whether the relevant Pournami/nakshatra combination must be present at sunrise, sunset, throughout a named period, or merely overlap during the civil day.
