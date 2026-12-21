@@ -70,6 +70,7 @@ test("does not mark a Pradosham candidate when Trayodashi ends before the window
 
 test("marks a Pradosham candidate when Trayodashi overlaps only part of the window", () => {
   const segments = [
+    { index: 11, startJdUt1: 10, endJdUt1: 10.5 },
     { index: 12, startJdUt1: 10.5, endJdUt1: 10.55 },
     { index: 13, startJdUt1: 10.55, endJdUt1: 11 }
   ];
