@@ -29,7 +29,7 @@ jobs:
       - name: Install pinned project dependencies
         run: npm install --no-audit --no-fund
       - name: Test Horizons parser and date conversion
-        run: node --test tests/jpl-horizons-reference.test.js
+        run: node --test tests/jpl-horizons-reference.test.js tests/jpl-horizons-elongation.test.js tests/jpl-tithi-karana-boundaries.test.js
       - name: Acquire independent JPL Horizons Sun/Moon reference positions
         run: node scripts/acquire-jpl-horizons-reference.mjs artifacts/jpl-horizons-reference-capture.json
       - name: Compare geocentric Sun-Moon elongation (diagnostic only)
