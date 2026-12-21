@@ -14,7 +14,9 @@ test("Drik lunar month, Paksha, Ritu and Ayana are derived from sunrise astronom
   assert.equal(result.standard, "Drik Ganita");
   assert.equal(result.ayanamsa, "Lahiri");
   assert.ok(["Shukla", "Krishna"].includes(result.pakshaAtSunrise));
-  assert.ok(result.amanta.name);
+  assert.equal(result.amanta.baseName, "Margashirsha");
+  assert.equal(result.amanta.name, "Margashirsha");
+  assert.equal(result.purnimanta.baseName, "Margashirsha");
   assert.ok(result.purnimanta.name);
   assert.ok(result.amanta.openingNewMoonJdUt1 < snapshot.sunrise.jdUt1);
   assert.ok(result.amanta.closingNewMoonJdUt1 > snapshot.sunrise.jdUt1);
