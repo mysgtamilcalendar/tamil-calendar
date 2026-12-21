@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import initSwe3 from "swe3wasm";
 import { calculateDrikSolarMonth } from "../src/astro/drik-solar-month.js";
 
+function addOneDay(date) {
+  const [year, month, day] = date.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+  return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, "0")}-${String(next.getUTCDate()).padStart(2, "0")}`;
+}
+
 const kualaLumpur = {
   latitude: 3.139,
   longitude: 101.6869,
@@ -28,6 +34,7 @@ test("calculates Drik Souramana month names for reference dates", async () => {
       sunriseConvention: "hinduMiddleLimb"
     });
     assert.equal(result.status, "experimental-drik-solar-month-not-production-data");
+    assert.equal(result.monthStartRule, "tamil-sunset-rule");
     assert.equal(result.tamilMonth, item.month);
     assert.equal(result.signName, item.sign);
     assert.equal(result.signIndex, item.index);
@@ -35,7 +42,13 @@ test("calculates Drik Souramana month names for reference dates", async () => {
     assert.equal(result.ritu, item.ritu);
     assert.equal(result.ayana, item.ayana);
     assert.ok(result.monthStartDate <= item.date);
-    assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
+    assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
+    assert.equal(
+      result.monthStartDate,
+      result.ingressJdUt1 < result.ingressDateSunset.jdUt1
+        ? result.ingressLocal.date
+        : addOneDay(result.ingressLocal.date)
+    );
     assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
   }
 });
@@ -50,7 +63,7 @@ test("supports the full historical and future year range", async () => {
     assert.ok(result.signIndex >= 0 && result.signIndex < 12);
     assert.equal(result.samvatsara, expectedYears[date]);
     assert.ok(result.monthStartDate <= date);
-    assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
+    assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
   }
 });
 
@@ -72,4 +85,14 @@ test("repeats the 60-year Samvatsara cycle at its 1987 Prabhava anchor", async (
     assert.equal(result.samvatsara, "Prabhava");
     assert.equal(result.samvatsaraIndex, 0);
   }
+});
+
+
+test("uses the Tamil same-day rule when Mesha Sankranti occurs before sunset", async () => {
+  const swe = await initSwe3();
+  const result = calculateDrikSolarMonth(swe, "2026-04-20", kualaLumpur, {
+    sunriseConvention: "hinduMiddleLimb"
+  });
+  assert.ok(result.ingressJdUt1 < result.ingressDateSunset.jdUt1);
+  assert.equal(result.monthStartDate, result.ingressLocal.date);
 });
