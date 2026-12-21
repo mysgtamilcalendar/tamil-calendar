@@ -110,7 +110,7 @@ function validateLocation(location) {
   return { latitude, longitude, elevationMeters, timeZone };
 }
 
-function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere, body = swe.SE_SUN) {
+function findRiseSetEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere, body = swe.SE_SUN) {
   const hinduMiddleLimb = convention === "hinduMiddleLimb";
   const flags = eventFlag | (hinduMiddleLimb ? swe.SE_BIT_HINDU_RISING : 0);
   const result = swe.rise_trans(
@@ -125,7 +125,7 @@ function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosp
   );
   if (result.retflag === -2) return null;
   if (result.retflag === swe.ERR) {
-    throw new Error(result.serr || `Swiss Ephemeris ${convention} solar event failed`);
+    throw new Error(result.serr || `Swiss Ephemeris ${convention} rise/set event failed`);
   }
   if (!Number.isFinite(result.tret)) throw new Error("Swiss Ephemeris returned an invalid event time");
   return {
@@ -154,8 +154,8 @@ export function calculateSolarEvents(swe, date, inputLocation, options = {}) {
   const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
   const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
   const calculateConvention = (convention) => ({
-    sunrise: findSolarEvent(swe, jdStartUt1, location, swe.SE_CALC_RISE, convention, atmosphere),
-    sunset: findSolarEvent(swe, jdStartUt1, location, swe.SE_CALC_SET, convention, atmosphere)
+    sunrise: findRiseSetEvent(swe, jdStartUt1, location, swe.SE_CALC_RISE, convention, atmosphere),
+    sunset: findRiseSetEvent(swe, jdStartUt1, location, swe.SE_CALC_SET, convention, atmosphere)
   });
 
   return {
@@ -195,10 +195,10 @@ export function calculateLunarEvents(swe, date, inputLocation, options = {}) {
 
   const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
   const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
-  const moonrise = findSolarEvent(
+  const moonrise = findRiseSetEvent(
     swe, jdStartUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
   );
-  const moonset = findSolarEvent(
+  const moonset = findRiseSetEvent(
     swe, jdStartUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
   );
   return {
