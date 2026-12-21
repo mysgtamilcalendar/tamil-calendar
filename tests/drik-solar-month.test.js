@@ -14,7 +14,7 @@ test("calculates Drik Souramana month names for reference dates", async () => {
   const swe = await initSwe3();
   const cases = [
     { date: "2026-03-20", month: "Panguni", sign: "Meena", index: 11, year: "Vishvavasu", ritu: "Shishira", ayana: "Uttarayana" },
-    { date: "2026-04-10", month: "Panguni", sign: "Meena", index: 11, year: "Parabhava", ritu: "Shishira", ayana: "Uttarayana" },
+    { date: "2027-04-10", month: "Panguni", sign: "Meena", index: 11, year: "Parabhava", ritu: "Shishira", ayana: "Uttarayana" },
     { date: "2026-04-20", month: "Chithirai", sign: "Mesha", index: 0, year: "Plavanga", ritu: "Vasantha", ayana: "Uttarayana" },
     { date: "2026-06-21", month: "Aani", sign: "Mithuna", index: 2, year: "Parabhava", ritu: "Grishma", ayana: "Uttarayana" },
     { date: "2026-09-22", month: "Purattasi", sign: "Kanya", index: 5, year: "Parabhava", ritu: "Varsha", ayana: "Dakshinayana" },
