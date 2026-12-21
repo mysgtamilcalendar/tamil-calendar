@@ -107,3 +107,20 @@ test("starts the Tamil solar month on the next date when Sankranti is after suns
   assert.equal(result.monthStartDate, addOneDay(result.ingressLocal.date));
   assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
 });
+
+
+test("calculates Tamil solar month day numbers for Pongal, Puthandu and Aadi 18", async () => {
+  const swe = await initSwe3();
+  const cases = [
+    { date: "2026-01-14", month: "Thai", day: 1 },
+    { date: "2026-04-14", month: "Chithirai", day: 1 },
+    { date: "2026-08-03", month: "Aadi", day: 18 }
+  ];
+  for (const item of cases) {
+    const result = calculateDrikSolarMonth(swe, item.date, kualaLumpur, {
+      sunriseConvention: "hinduMiddleLimb"
+    });
+    assert.equal(result.tamilMonth, item.month, item.date);
+    assert.equal(result.tamilMonthDay, item.day, item.date);
+  }
+});
