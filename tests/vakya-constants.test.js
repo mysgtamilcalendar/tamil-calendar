@@ -21,7 +21,7 @@ import {
 test("classical Vakya Yuga constants match the critical edition tables", () => {
   assert.equal(VAKYA_MAHAYUGA_DAYS, 1577917500);
   assert.equal(VAKYA_SUN_REVOLUTIONS, 4320000);
-  assert.equal(VAKYA_MOON_REVOLUTIONS, 5775315);
+  assert.equal(VAKYA_MOON_REVOLUTIONS, 57753315);
   assert.equal(VAKYA_MOON_APOGEE_REVOLUTIONS, 488122.6);
   assert.equal(VAKYA_MOON_NODE_REVOLUTIONS, 232307.7);
 });
