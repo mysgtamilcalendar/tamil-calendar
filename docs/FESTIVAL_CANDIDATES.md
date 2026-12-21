@@ -11,9 +11,32 @@ The engine `src/festivals/festival-candidates.js` evaluates simultaneous tithi/n
 | Thaipusam | Thai solar month; Pournami and Pushya overlap during daylight |
 | Vaikasi Visakam | Vaikasi solar month; Pournami and Vishakha overlap during daylight |
 | Panguni Uthiram | Panguni solar month; Pournami and Uttara Phalguni overlap during daylight |
-| Karthigai Deepam | Karthigai solar month; Krittika is active at sunset |
+| Karthigai Deepam | Karthigai solar month; Pournami and Krittika active at sunset |
+| Vinayagar Chaturthi | Amanta Bhadrapada; Shukla Chaturthi during Madhyahna |
+| Janmashtami (Nishita) | Amanta Bhadrapada; Krishna Ashtami during Nishita |
+| Janmashtami (Rohini overlap) | Amanta Bhadrapada; Ashtami and Rohini overlap during Nishita |
+| Maha Shivaratri | Amanta Magha; Krishna Chaturdashi during Nishita |
+| Skanda Sashti | Aippasi; Panchami and Shukla Sashti both occur during daylight; adjacent-day selection remains necessary |
+| Sharad Navaratri begins | Amanta Ashvina; Shukla Pratipada at sunrise |
+| Chaitra Navaratri begins | Amanta Chaitra; Shukla Pratipada at sunrise |
+| Rama Navami | Amanta Chaitra; Shukla Navami during Madhyahna |
+| Aadi Amavasai | Aadi solar month; Amavasya at sunrise |
+| Aadi Pooram | Aadi solar month; Pooram (Purva Phalguni) overlaps daylight |
+| Vijayadashami | Amanta Ashvina; Shukla Dashami during Aparahna |
 
-These conditions are intentionally marked as candidates. The current rules do not resolve cases where a required combination spans two civil dates or where the publisher selects a different observance window. They require confirmation against the Malaysia/Singapore publisher's Vakya and Drik sections.
+These conditions are candidate generators, not final date-selection rules. For example, Janmashtami has Smarta/Vaishnava differences; Vijayadashami can require Shravana tie-breaking; Skanda Sashti and Pradosham need adjacent-day comparisons. The current Kannan Malaysia/Singapore publisher practice must be confirmed.
+
+### Reference checks
+
+- Thaipusam: Sri Siva Vishnu Temple describes Thai month and Poosam around Pournami: https://ssvt.org/wp-content/uploads/2021/07/ThaiPooshyam.pdf
+- Vaikasi Visakam: Drik Panchang's Ipoh, Perak 2027 page describes Visakam coinciding with Pournami: https://www.drikpanchang.com/festivals/vaikasi-visakam/vaikasi-visakam-date-time.html?geoname-id=1734634
+- Panguni Uthiram: Drik Panchang's Butterworth 2027 page: https://www.drikpanchang.com/festivals/panguni-uthiram/panguni-uthiram-date.html?geoname-id=1735076
+- Karthigai Deepam: Drik Panchang describes Karthigai nakshatra during the night and its coincidence with Pournami: https://www.drikpanchang.com/festivals/karthigai-deepam/karthigai-deepam-date-time.html
+- Vinayagar Chaturthi: Ganapati puja during Madhyahna: https://www.drikpanchang.com/festivals/ganesh-chaturthi/ganesh-chaturthi-date-time.html
+- Janmashtami: Kerala Tourism describes Ashtami at midnight and the Rohini distinction: https://www.keralatourism.org/1000festivals//assets/uploads/pdf/1507716309-0.pdf
+- Maha Shivaratri: Nishita Chaturdashi and later-night selection when both nights qualify: https://shastrapanchangam.com/en/masik-shivaratri/
+- Skanda Sashti: Panchami-Sashti conjunction and adjacent-day selection: https://www.drikpanchang.com/vrats/skanda-sashti-dates.html
+- Vijayadashami: Dashami and Aparahna rule: https://www.drikpanchang.com/festivals/vijayadashami/vijayadashami-date-time.html
 
 ## Engine capabilities
 
