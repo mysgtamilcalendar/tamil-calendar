@@ -130,3 +130,34 @@ test("keeps the Nishita Ashtami Janmashtami candidate when Rohini is absent", ()
   assert.ok(result.candidates.some(item => item.id === "janmashtami-nishita"));
   assert.equal(result.candidates.some(item => item.id === "janmashtami-rohini"), false);
 });
+
+
+test("finds Chaitra Navaratri and Rama Navami candidates", () => {
+  const navaratri = calculateFestivalCandidates(context("Thai",
+    [{ index: 0, startJdUt1: 10, endJdUt1: 10.2 }, { index: 1, startJdUt1: 10.2, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }],
+    "Chaitra"
+  ));
+  assert.ok(navaratri.candidates.some(item => item.id === "chaitra-navaratri-start"));
+
+  const rama = calculateFestivalCandidates(context("Thai",
+    [{ index: 8, startJdUt1: 10.45, endJdUt1: 10.55 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }],
+    "Chaitra"
+  ));
+  assert.ok(rama.candidates.some(item => item.id === "rama-navami"));
+});
+
+test("finds Aadi Amavasai and Aadi Pooram candidates", () => {
+  const amavasai = calculateFestivalCandidates(context("Aadi",
+    [{ index: 29, startJdUt1: 10, endJdUt1: 10.2 }, { index: 0, startJdUt1: 10.2, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }]
+  ));
+  assert.ok(amavasai.candidates.some(item => item.id === "aadi-amavasai"));
+
+  const pooram = calculateFestivalCandidates(context("Aadi",
+    [{ index: 14, startJdUt1: 10, endJdUt1: 12 }],
+    [{ index: 10, startJdUt1: 10.3, endJdUt1: 10.7 }, { index: 11, startJdUt1: 10.7, endJdUt1: 12 }]
+  ));
+  assert.ok(pooram.candidates.some(item => item.id === "aadi-pooram"));
+});
