@@ -62,7 +62,7 @@ export function parseHorizonsObserverResponse(rawText, target, expectedCount) {
     const latitude = Number(columns.at(-1));
     if (!Number.isFinite(longitude) || longitude < 0 || longitude >= 360 ||
         !Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
-      throw new Error(`Horizons row ${index + 1} for target ${target} contains invalid ecliptic coordinates`);
+      throw new Error(`Horizons row ${index + 1} for target ${target} contains invalid ecliptic coordinates; parsed columns=${JSON.stringify(columns)}; longitude=${longitude}; latitude=${latitude}`);
     }
     return { outputTime: columns[0], longitudeDeg: longitude, latitudeDeg: latitude, rawCsv: line };
   });
