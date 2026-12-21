@@ -234,3 +234,19 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 2. Add multi-location and multi-season Drik daily diagnostic tests for all 17 configured locations.
 3. Obtain publisher-confirmed calculation conventions and written reference-use permissions; continue to keep Traditional Vakya separate and unimplemented until its rules are verified.
 4. Continue dense JPL/reference comparisons and Swiss Ephemeris licence review before any production engine switch.
+
+
+### Progress update — 21 December 2026 (sunrise-day lunar assignment and regional matrix)
+
+- Added `calculateLunarEventsBetween` to `src/astro/sunrise.js`. Unlike the local-civil-date lunar helper, this version accepts explicit UT1 start/end boundaries and returns only Moonrise/Moonset events that fall strictly inside the selected sunrise-to-next-sunrise interval.
+- Integrated the interval-bounded lunar events into the experimental Drik daily diagnostic. The diagnostic now returns its sunrise-day Moonrise/Moonset values alongside Tithi, Nakshatra, Yoga and Karana segments.
+- Expanded the diagnostic regression matrix to Penang and Singapore, including a historical 1940 date, a 2026 date and a 2100 date. Tests verify interval continuity, ordered boundaries, and that any returned lunar event is inside the same sunrise-day interval.
+- GitHub Actions Calendar core tests passed on commit `d200a7e2f3d5076ff9305cb4739213430f681a30`: 53 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808274231
+- All new lunar and Drik daily diagnostic modules remain isolated and explicitly experimental; production UI, production Panchangam data and Traditional Vakya calculations have not been changed.
+
+### Updated remaining work
+
+1. Expand the daily diagnostic test matrix from Penang/Singapore to all 17 configured locations and more seasonal dates.
+2. Validate the selected Drik sunrise convention and transition times against the publisher's edition-matched printed tables; do not infer the convention from a generic online calculator.
+3. Obtain written permission and exact calculation settings for the paired Vakya/Drik reference editions. Traditional Vakya remains separate and has not been implemented.
+4. Continue dense JPL/reference comparisons and complete the Swiss Ephemeris AGPL and dependency licence review before production integration.
