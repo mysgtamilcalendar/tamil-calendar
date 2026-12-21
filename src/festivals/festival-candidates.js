@@ -82,9 +82,10 @@ export const FESTIVAL_CANDIDATE_RULES = [
     id: "karthigai-deepam",
     name: "Karthigai Deepam",
     solarMonth: "Karthigai",
+    tithiIndices: [14],
     nakshatraIndices: [2],
     window: "sunset",
-    basis: "Krittika nakshatra active at sunset in Karthigai"
+    basis: "Pournami and Krittika active at sunset in Karthigai"
   }
 ];
 
