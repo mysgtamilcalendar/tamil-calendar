@@ -164,6 +164,7 @@ function localizeDayPeriods(swe, periods, timeZone) {
     rahuKalam: localizePeriod(swe, periods.rahuKalam, timeZone),
     yamaganda: localizePeriod(swe, periods.yamaganda, timeZone),
     gulikaKalam: localizePeriod(swe, periods.gulikaKalam, timeZone),
+    arunodaya: localizePeriod(swe, periods.arunodaya, timeZone),
     madhyahna: localizePeriod(swe, periods.madhyahna, timeZone),
     aparahna: localizePeriod(swe, periods.aparahna, timeZone),
     abhijitMuhurta: localizePeriod(swe, periods.abhijitMuhurta, timeZone),
