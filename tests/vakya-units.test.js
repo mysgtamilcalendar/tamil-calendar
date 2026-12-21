@@ -10,7 +10,7 @@ import {
 test("one ghati is 24 minutes and one vinadi is 24 seconds", () => {
   assert.equal(ghatiToSeconds(1), 1440);
   assert.equal(ghatiToSeconds(0, 1), 24);
-  assert.equal(ghatiToSeconds(2, 30), 4320);
+  assert.equal(ghatiToSeconds(2, 30), 3600);
 });
 
 test("converts elapsed seconds to ghati, vinadi and residual seconds", () => {
