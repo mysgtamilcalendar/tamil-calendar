@@ -101,12 +101,19 @@ function describeFullMoon(swe, fullMoonJdUt1, options) {
   const startSign = solarSignAt(swe, previousNewMoonJdUt1 + 1 / 86400, ayanamsa);
   const endSign = solarSignAt(swe, nextNewMoonJdUt1 - 1 / 86400, ayanamsa);
   const fullMoonSign = solarSignAt(swe, fullMoonJdUt1, ayanamsa);
-  const baseName = LUNAR_MONTH_NAMES[fullMoonSign];
-  const adhika = startSign === endSign;
+  const signAdvance = (endSign - startSign + 12) % 12;
+  const adhika = signAdvance === 0;
+  const kshaya = signAdvance > 1;
+  const monthSign = adhika ? (startSign + 1) % 12 : endSign;
+  const baseName = kshaya ? null : LUNAR_MONTH_NAMES[monthSign];
   return {
-    name: adhika ? `Adhika ${baseName}` : baseName,
+    name: kshaya ? null : (adhika ? `Adhika ${baseName}` : baseName),
     baseName,
+    monthType: adhika ? "adhika" : (kshaya ? "kshaya-needs-review" : "regular"),
     adhika,
+    kshaya,
+    solarSignAtNewMoonStart: startSign,
+    solarSignBeforeNextNewMoon: endSign,
     solarSignAtFullMoon: fullMoonSign,
     previousNewMoonJdUt1,
     nextNewMoonJdUt1,
