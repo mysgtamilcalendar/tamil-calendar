@@ -296,3 +296,13 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - On all five sampled dates, experimental Hindu middle-limb Drik Tithi and Nakshatra ending times matched the printed section to the minute, including events occurring after midnight. The printed Kuala Lumpur sunrise table was within approximately one minute of the experimental middle-limb results.
 - Removed the temporary output test. No numeric publisher values were retained as repository fixtures.
 - This materially strengthens the middle-limb/Lahiri Drik candidate, but remains a limited manual sample, not publisher approval or full-year certification. Vakya and festival rules remain unvalidated.
+
+
+### Progress update — 21 December 2026 (solar-day periods)
+
+- Added `src/astro/day-periods.js` and integrated its output into the experimental Drik daily diagnostic.
+- Implemented weekday-based Rahu Kalam, Yamaganda and Gulika segments; 8th daytime Abhijit and 14th nighttime Brahma Muhurta; and 12 daytime plus 12 nighttime planetary Horas.
+- The diagnostic now includes the selected convention's sunrise, sunset and next sunrise, and validates day/night periods against those boundaries.
+- Added seven-weekday unit tests and integrated all-17-location/four-season checks.
+- GitHub Actions passed on commit `96311a18f9e7da9ba78fd4b8bafa132ed707ed39`: 59 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50810486375
+- Publisher-specific Rahu/Yamaganda/Gulika weekday sequences and Hora order remain unconfirmed. Durmuhurta and Choghadiya are intentionally not generated yet. See `docs/DAY_PERIODS_RULES.md`.
