@@ -85,3 +85,10 @@ A temporary, non-persistent comparison run used the experimental Swiss Ephemeris
 The temporary output test was removed after inspection. No printed numeric values were copied into the repository. This is only one date and one location; it does not prove the publisher's ayanamsa, sunrise convention, elevation policy or all-year agreement. Do not change the production engine or mark the source approved on this basis.
 
 Next comparison set: several dates across the Parabhava year, including Tithi/Nakshatra transitions near sunrise, month changes, and cases where a transition falls near local midnight. Obtain publisher confirmation before accepting numerical fixtures.
+
+
+## Expanded preliminary Drik comparison (five dates; KL only)
+
+A second temporary CI comparison checked five dates across December 2026 and January 2027 at Kuala Lumpur using the experimental Hindu middle-limb sunrise convention. The calculated Tithi and Nakshatra end times matched the printed Drik section to the minute on all five sampled dates, including transitions displayed after midnight. The printed Kuala Lumpur sunrise table was also within approximately one minute of the experimental middle-limb results for the sampled dates.
+
+The temporary test was removed after inspection. No numeric source values were retained as repository fixtures. This remains a limited manual comparison, not formal publisher approval: it covers only five dates, one city and the Drik section. It does not validate every Yoga/Karana rule, festival determination, Vakya calculation, or the full 1940-2100 range.
