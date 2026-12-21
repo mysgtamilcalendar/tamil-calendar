@@ -93,7 +93,7 @@ function findPhaseBoundary(swe, startJdUt1, kind, direction, options) {
 function describeFullMoon(swe, fullMoonJdUt1, options) {
   const ayanamsa = options.ayanamsa;
   const previousNewMoonJdUt1 = findPhaseBoundary(
-    swe, fullMoonJdUt1 - 15, "newMoon", "previous", options
+    swe, fullMoonJdUt1, "newMoon", "previous", options
   );
   const nextNewMoonJdUt1 = findPhaseBoundary(
     swe, fullMoonJdUt1 + 1 / 86400, "newMoon", "next", options
