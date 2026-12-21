@@ -163,7 +163,11 @@ function localizeDayPeriods(swe, periods, timeZone) {
     rahuKalam: localizePeriod(swe, periods.rahuKalam, timeZone),
     yamaganda: localizePeriod(swe, periods.yamaganda, timeZone),
     gulikaKalam: localizePeriod(swe, periods.gulikaKalam, timeZone),
+    madhyahna: localizePeriod(swe, periods.madhyahna, timeZone),
+    aparahna: localizePeriod(swe, periods.aparahna, timeZone),
     abhijitMuhurta: localizePeriod(swe, periods.abhijitMuhurta, timeZone),
+    pradosha: localizePeriod(swe, periods.pradosha, timeZone),
+    nishita: localizePeriod(swe, periods.nishita, timeZone),
     brahmaMuhurta: localizePeriod(swe, periods.brahmaMuhurta, timeZone),
     hora: {
       day: periods.hora.day.map(period => localizePeriod(swe, period, timeZone)),
