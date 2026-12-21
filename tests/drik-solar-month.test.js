@@ -13,10 +13,13 @@ const kualaLumpur = {
 test("calculates Drik Souramana month names for reference dates", async () => {
   const swe = await initSwe3();
   const cases = [
-    { date: "2026-04-20", month: "Chithirai", sign: "Mesha", index: 0 },
-    { date: "2026-06-21", month: "Aani", sign: "Mithuna", index: 2 },
-    { date: "2026-12-20", month: "Margazhi", sign: "Dhanus", index: 8 },
-    { date: "2027-01-15", month: "Thai", sign: "Makara", index: 9 }
+    { date: "2026-03-20", month: "Panguni", sign: "Meena", index: 11, year: "Vishvavasu", ritu: "Shishira", ayana: "Uttarayana" },
+    { date: "2026-04-10", month: "Panguni", sign: "Meena", index: 11, year: "Parabhava", ritu: "Shishira", ayana: "Uttarayana" },
+    { date: "2026-04-20", month: "Chithirai", sign: "Mesha", index: 0, year: "Plavanga", ritu: "Vasantha", ayana: "Uttarayana" },
+    { date: "2026-06-21", month: "Aani", sign: "Mithuna", index: 2, year: "Parabhava", ritu: "Grishma", ayana: "Uttarayana" },
+    { date: "2026-09-22", month: "Purattasi", sign: "Kanya", index: 5, year: "Parabhava", ritu: "Varsha", ayana: "Dakshinayana" },
+    { date: "2026-12-20", month: "Margazhi", sign: "Dhanus", index: 8, year: "Parabhava", ritu: "Hemanta", ayana: "Dakshinayana" },
+    { date: "2027-01-15", month: "Thai", sign: "Makara", index: 9, year: "Parabhava", ritu: "Hemanta", ayana: "Uttarayana" }
   ];
 
   for (const item of cases) {
@@ -27,6 +30,9 @@ test("calculates Drik Souramana month names for reference dates", async () => {
     assert.equal(result.tamilMonth, item.month);
     assert.equal(result.signName, item.sign);
     assert.equal(result.signIndex, item.index);
+    assert.equal(result.samvatsara, item.year);
+    assert.equal(result.ritu, item.ritu);
+    assert.equal(result.ayana, item.ayana);
     assert.ok(result.monthStartDate <= item.date);
     assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
     assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
