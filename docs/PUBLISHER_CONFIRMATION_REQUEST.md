@@ -27,3 +27,7 @@ MY & SG CALENDAR Development Team
 
 
 8. **Gowri Panchangam:** The Parabhava book includes a separate Gowri Panchangam table. May we reproduce its weekday-specific day/night sequence and category names in our app, and under what attribution/licence terms? We will keep it separate from Choghadiya.
+
+
+9. **Tamil solar month boundary:** Which solar-month start rule is used in the current Malaysia/Singapore edition? Does it follow the historical Tamil sunset rule (same civil date when Sankranti is before sunset, following date when after sunset), or another rule? Please confirm the exact handling of an ingress before sunrise, after sunrise but before sunset, and after sunset.
+10. **Samvatsara and era years:** Which 60-year cycle and anchor are used for the southern Samvatsara names, and are there any regional exceptions or expunged years? What are the exact start-date rules for Shaka and Vikrama Samvat in this edition?
