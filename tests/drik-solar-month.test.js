@@ -42,11 +42,13 @@ test("calculates Drik Souramana month names for reference dates", async () => {
 
 test("supports the full historical and future year range", async () => {
   const swe = await initSwe3();
+  const expectedYears = { "1940-06-15": "Vikrama", "2100-12-31": "Raudri" };
   for (const date of ["1940-06-15", "2100-12-31"]) {
     const result = calculateDrikSolarMonth(swe, date, kualaLumpur, {
       sunriseConvention: "astronomicalUpperLimb"
     });
     assert.ok(result.signIndex >= 0 && result.signIndex < 12);
+    assert.equal(result.samvatsara, expectedYears[date]);
     assert.ok(result.monthStartDate <= date);
     assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
   }
@@ -58,4 +60,16 @@ test("requires an explicit sunrise convention", async () => {
     () => calculateDrikSolarMonth(swe, "2026-12-20", kualaLumpur),
     /sunriseConvention must explicitly/
   );
+});
+
+
+test("repeats the 60-year Samvatsara cycle at its 1987 Prabhava anchor", async () => {
+  const swe = await initSwe3();
+  for (const date of ["1987-04-20", "2047-04-20"]) {
+    const result = calculateDrikSolarMonth(swe, date, kualaLumpur, {
+      sunriseConvention: "hinduMiddleLimb"
+    });
+    assert.equal(result.samvatsara, "Prabhava");
+    assert.equal(result.samvatsaraIndex, 0);
+  }
 });
