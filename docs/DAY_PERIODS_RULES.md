@@ -41,3 +41,12 @@ The weekday segment tables and Hora planetary order are standard assumptions pen
 - GitHub Actions passed on commit `96311a18f9e7da9ba78fd4b8bafa132ed707ed39`: 59 tests passed, 0 failed.
 
 Passing tests show internal arithmetic and interval consistency only. They do not certify the weekday sequence, Hora conventions, or publisher-specific output. Do not copy these results into production calendar data until the source rules are confirmed and cross-checked.
+
+
+## Gowri Panchangam and Choghadiya distinction
+
+The Parabhava PDF index identifies a separate Gowri Panchangam table on printed page 152. It contains eight daytime and eight nighttime slots, with named categories and a weekday-specific sequence. The same page classifies several categories as favorable and others as unfavorable.
+
+This is **Gowri Panchangam**, not Choghadiya. Do not relabel the publisher's Gowri slots as Choghadiya or fill the existing Choghadiya field with Gowri values. The sequence table has not been copied into source code because written permission to reproduce publisher table data has not been obtained. The project should either obtain permission and implement Gowri as its own feature, or use a separately verified Choghadiya standard.
+
+The PDF's Good Horai Time Chart (printed page 149) is a list of favorable Hora windows, not sufficient by itself to confirm the exact planetary-Hora calculation sequence. The experimental planetary Hora sequence therefore remains an assumption pending confirmation.
