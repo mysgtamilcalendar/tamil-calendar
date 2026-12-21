@@ -63,3 +63,18 @@ test("matches the existing Kuala Lumpur dataset's lunar-month labels on selected
     assert.equal(result.purnimanta.name, dataset[date].masa_purnimanta, date);
   }
 });
+
+
+test("detects an Adhika month when no Sankranti occurs between new moons", async () => {
+  const swe = await initSwe3();
+  const adhika = await monthsAt(swe, "2023-08-01");
+  assert.equal(adhika.amanta.name, "Adhika Shravana");
+  assert.equal(adhika.purnimanta.name, "Adhika Shravana");
+  assert.equal(adhika.amanta.monthType, "adhika");
+  assert.equal(adhika.purnimanta.monthType, "adhika");
+
+  const regular = await monthsAt(swe, "2023-08-20");
+  assert.equal(regular.amanta.name, "Shravana");
+  assert.equal(regular.purnimanta.name, "Shravana");
+  assert.equal(regular.amanta.monthType, "regular");
+});
