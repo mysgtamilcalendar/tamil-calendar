@@ -56,3 +56,26 @@ export function extractSolarEvents(body, localDate, offsetHours) {
     }
   };
 }
+
+
+export function extractLunarEvents(body, localDate, offsetHours) {
+  parseLocalDate(localDate);
+  validateOffset(offsetHours);
+  const moondata = body?.properties?.data?.moondata;
+  if (!Array.isArray(moondata)) {
+    throw new Error("USNO response is missing properties.data.moondata");
+  }
+  const findEvent = (names, label) => {
+    const item = moondata.find(entry => entry && names.includes(entry.phen));
+    if (!item || item.time === "null" || item.time == null) return null;
+    return {
+      localDate,
+      localTime: item.time,
+      ut1: localTimeToUt1(localDate, item.time, offsetHours)
+    };
+  };
+  return {
+    moonrise: findEvent(["Rise", "R"], "moonrise"),
+    moonset: findEvent(["Set", "S"], "moonset")
+  };
+}
