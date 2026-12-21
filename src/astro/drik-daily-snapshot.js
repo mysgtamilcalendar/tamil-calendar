@@ -142,7 +142,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     ayanamsa: drik.ayanamsa,
     date,
     nextLocalDate: nextDate,
-    dateAssignment: "local civil date; angular intervals span selected local astronomical sunrise to next local astronomical sunrise",
+    dateAssignment: "local civil date; angular intervals span apparent upper-limb astronomical sunrise to the next local apparent upper-limb sunrise",
     location: {
       id: location.id ?? null,
       name: location.nameEn ?? location.name ?? null,
@@ -174,7 +174,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
       "Experimental diagnostic only; not a complete Panchangam record.",
       "Segment indices are zero-based and no display names are assigned.",
       "No festival, vratham, Muhurtham or observance date is inferred.",
-      "Sunrise convention and location coordinates remain subject to release review.",
+      "This snapshot uses apparent upper-limb astronomical sunrise; Hindu-calendar sunrise may instead use geocentric disc centre without refraction. Select the production convention only after edition-specific validation.",
+      "Location coordinates and elevation remain subject to release review.",
       "Moonrise and moonset use apparent upper-limb/refraction settings and require independent validation.",
       ...lunarMonth.warnings,
       ...lunisolarYear.warnings,
