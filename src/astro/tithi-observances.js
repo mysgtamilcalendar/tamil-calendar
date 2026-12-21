@@ -34,12 +34,22 @@ export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdU
   const sunsetTithiIndex = tithiIndexAt(tithiSegments, sunsetJdUt1);
   const pradoshaMidpointJdUt1 = (pradoshaWindow.startJdUt1 + pradoshaWindow.endJdUt1) / 2;
   const pradoshaTithiIndex = tithiIndexAt(tithiSegments, pradoshaMidpointJdUt1);
+  const pradoshaOverlaps = tithiSegments.filter(item =>
+    [12, 27].includes(item.index) &&
+    item.startJdUt1 < pradoshaWindow.endJdUt1 &&
+    item.endJdUt1 > pradoshaWindow.startJdUt1
+  );
+  const pradoshaOverlapDays = pradoshaOverlaps.reduce((total, item) =>
+    total + Math.max(0, Math.min(item.endJdUt1, pradoshaWindow.endJdUt1) -
+      Math.max(item.startJdUt1, pradoshaWindow.startJdUt1)), 0
+  );
 
   return {
     status: "experimental-tithi-observance-markers-not-festival-rules",
     sunriseTithiIndex,
     sunsetTithiIndex,
     pradoshaTithiIndex,
+    pradoshaOverlapDays,
     markers: {
       pournami: marker(sunriseTithiIndex, [14], "sunrise"),
       amavasai: marker(sunriseTithiIndex, [29], "sunrise"),
@@ -48,7 +58,13 @@ export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdU
       chaturthi: marker(sunriseTithiIndex, [3, 18], "sunrise"),
       ashtami: marker(sunriseTithiIndex, [7, 22], "sunrise"),
       chaturdashi: marker(sunriseTithiIndex, [13, 28], "sunrise"),
-      pradosham: marker(pradoshaTithiIndex, [12, 27], "pradosha-window-midpoint")
+      pradosham: {
+        candidate: pradoshaOverlaps.length > 0,
+        tithiIndices: [...new Set(pradoshaOverlaps.map(item => item.index))],
+        overlapDays: pradoshaOverlapDays,
+        basis: "pradosha-window-overlap",
+        requiresAdjacentDayComparison: true
+      }
     }
   };
 }
