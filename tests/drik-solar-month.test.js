@@ -13,6 +13,8 @@ test("Drik Tamil solar month boundaries enclose Kuala Lumpur sunrise", async () 
 
   assert.equal(result.standard, "Drik Ganita");
   assert.equal(result.ayanamsa, "Lahiri");
+  assert.ok(Number.isFinite(result.solarLongitudeDegrees));
+  assert.ok(result.solarLongitudeDegrees >= 0 && result.solarLongitudeDegrees < 360);
   assert.equal(result.tamilMonth, TAMIL_SOLAR_MONTHS[result.tamilMonthIndexZeroBased]);
   assert.ok(result.previousSankrantiJdUt1 < snapshot.sunrise.jdUt1);
   assert.ok(result.nextSankrantiJdUt1 > snapshot.sunrise.jdUt1);
