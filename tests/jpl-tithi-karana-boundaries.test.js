@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { signedAngularDifference, compareBoundaryPositions } from "../scripts/compare-jpl-tithi-karana-boundaries.mjs";
+import { signedAngularDifference, sortBoundarySamples, compareBoundaryPositions } from "../scripts/compare-jpl-tithi-karana-boundaries.mjs";
 
 test("signed angular difference wraps correctly across 360 degrees", () => {
   assert.ok(Math.abs(signedAngularDifference(0.01, 359.99) - 0.02) < 1e-9);
@@ -22,4 +22,14 @@ test("JPL boundary comparison estimates zero offset when the reference matches t
   assert.equal(result.length, 1);
   assert.ok(Math.abs(result[0].signedResidualArcsec) < 1e-9);
   assert.ok(Math.abs(result[0].estimatedBoundaryOffsetSeconds) < 1e-9);
+});
+
+
+test("boundary sample ordering matches Horizons chronological output", () => {
+  const input = [
+    { id: "late", boundaryJdTT: 20 },
+    { id: "early", boundaryJdTT: 10 },
+    { id: "middle", boundaryJdTT: 15 }
+  ];
+  assert.deepEqual(sortBoundarySamples(input).map(item => item.id), ["early", "middle", "late"]);
 });
