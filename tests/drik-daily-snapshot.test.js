@@ -47,6 +47,10 @@ test("Drik daily snapshot samples all four angular segments at local sunrise and
     }
   }
 
+  assert.ok(result.lunarMonth.amanta.name);
+  assert.ok(result.lunarMonth.purnimanta.name);
+  assert.ok(result.lunarMonth.ritu);
+  assert.ok(result.lunarMonth.ayana);
   assert.ok(result.warnings.some(warning => warning.includes("not a complete Panchangam")));
 });
 
