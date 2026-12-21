@@ -22,6 +22,8 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.ephemeris, "3.02.00");
   assert.equal(result.date, "2026-12-20");
   assert.equal(result.solarMonth.tamilMonth, "Margazhi");
+  assert.equal(result.lunarMonths.amanta.name, "Margashirsha");
+  assert.equal(result.lunarMonths.purnimanta.name, "Margashirsha");
   assert.ok(result.solarMonth.monthStartDate <= result.date);
   assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
   assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
@@ -164,6 +166,8 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
       assert.equal(result.solarMonth.samvatsara, expectedSolarMetadata[date].samvatsara, context);
       assert.equal(result.solarMonth.ritu, expectedSolarMetadata[date].ritu, context);
       assert.equal(result.solarMonth.ayana, expectedSolarMetadata[date].ayana, context);
+      assert.ok(result.lunarMonths.amanta.name.length > 0, context);
+      assert.ok(result.lunarMonths.purnimanta.name.length > 0, context);
       assert.ok(result.solarMonth.monthStartDate <= date, context);
       assert.ok(result.solarMonth.monthStartSunrise.jdUt1 >= result.solarMonth.ingressJdUt1, context);
       assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1, context);
