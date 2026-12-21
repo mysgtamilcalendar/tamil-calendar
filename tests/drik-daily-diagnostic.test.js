@@ -21,6 +21,15 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.ephemeris, "3.02.00");
   assert.equal(result.date, "2026-12-20");
   assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1);
+  assert.equal(result.lunarEvents.startJdUt1, result.dayStart.jdUt1);
+  assert.equal(result.lunarEvents.endJdUt1, result.nextDayStart.jdUt1);
+  for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
+    if (event !== null) {
+      assert.ok(event.jdUt1 >= result.dayStart.jdUt1);
+      assert.ok(event.jdUt1 < result.nextDayStart.jdUt1);
+      assert.match(event.localTime, /^\\d{2}:\\d{2}:\\d{2}$/);
+    }
+  }
 
   for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
     const items = result.segments[metric];
@@ -54,4 +63,40 @@ test("requires an explicit sunrise convention and valid location", async () => {
     }),
     RangeError
   );
+});
+
+
+test("keeps sunrise-day Panchangam intervals valid across Malaysia, Singapore and historical/future dates", async () => {
+  const swe = await initSwe3();
+  const cases = [
+    { date: "1940-06-15", location: penang },
+    { date: "2026-12-20", location: penang },
+    { date: "2100-12-31", location: penang },
+    {
+      date: "2026-06-15",
+      location: {
+        latitude: 1.3521,
+        longitude: 103.8198,
+        elevationMeters: 15,
+        timeZone: "Asia/Singapore"
+      }
+    }
+  ];
+
+  for (const item of cases) {
+    const result = calculateDrikDailyDiagnostic(swe, item.date, item.location, {
+      sunriseConvention: "astronomicalUpperLimb"
+    });
+    assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1);
+    for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
+      const intervals = result.segments[metric];
+      assert.ok(intervals.length >= 1 && intervals.length <= 5);
+      assert.equal(intervals[0].startJdUt1, result.dayStart.jdUt1);
+      assert.equal(intervals.at(-1).endJdUt1, result.nextDayStart.jdUt1);
+      for (let i = 0; i < intervals.length; i++) {
+        assert.ok(intervals[i].endJdUt1 > intervals[i].startJdUt1);
+        if (i > 0) assert.equal(intervals[i - 1].endJdUt1, intervals[i].startJdUt1);
+      }
+    }
+  }
 });
