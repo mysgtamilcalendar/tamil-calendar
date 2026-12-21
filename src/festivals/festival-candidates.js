@@ -30,6 +30,55 @@ export const FESTIVAL_CANDIDATE_RULES = [
     basis: "Pournami and Uttara Phalguni overlap during daylight"
   },
   {
+    id: "vinayagar-chaturthi",
+    name: "Vinayagar Chaturthi",
+    amantaMonth: "Bhadrapada",
+    tithiIndices: [3],
+    window: "madhyahna",
+    basis: "Shukla Chaturthi active during Madhyahna"
+  },
+  {
+    id: "janmashtami",
+    name: "Janmashtami",
+    amantaMonth: "Bhadrapada",
+    tithiIndices: [22],
+    nakshatraIndices: [3],
+    window: "nishita",
+    basis: "Krishna Ashtami and Rohini overlap during Nishita"
+  },
+  {
+    id: "maha-shivaratri",
+    name: "Maha Shivaratri",
+    amantaMonth: "Magha",
+    tithiIndices: [28],
+    window: "nishita",
+    basis: "Krishna Chaturdashi active during Nishita"
+  },
+  {
+    id: "skanda-sashti",
+    name: "Skanda Sashti",
+    solarMonth: "Aippasi",
+    tithiIndices: [5],
+    window: "sunrise",
+    basis: "Shukla Sashti active at sunrise in Aippasi"
+  },
+  {
+    id: "navaratri-start",
+    name: "Navaratri Begins",
+    amantaMonth: "Ashvina",
+    tithiIndices: [0],
+    window: "sunrise",
+    basis: "Shukla Pratipada active at sunrise"
+  },
+  {
+    id: "vijayadashami",
+    name: "Vijayadashami",
+    amantaMonth: "Ashvina",
+    tithiIndices: [9],
+    window: "aparahna",
+    basis: "Shukla Dashami active during Aparahna"
+  },
+  {
     id: "karthigai-deepam",
     name: "Karthigai Deepam",
     solarMonth: "Karthigai",
@@ -79,7 +128,9 @@ export function calculateFestivalCandidates(context, rules = FESTIVAL_CANDIDATE_
   };
 
   const candidates = rules
-    .filter(rule => rule.solarMonth === context.solarMonth.tamilMonth)
+    .filter(rule => !rule.solarMonth || rule.solarMonth === context.solarMonth.tamilMonth)
+    .filter(rule => !rule.amantaMonth || rule.amantaMonth === context.lunarMonths?.amanta?.name)
+    .filter(rule => !rule.purnimantaMonth || rule.purnimantaMonth === context.lunarMonths?.purnimanta?.name)
     .filter(rule => windows[rule.window])
     .filter(rule => overlapsWindow(
       context.segments.tithi, context.segments.nakshatra, windows[rule.window], rule
