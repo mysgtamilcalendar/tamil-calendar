@@ -152,7 +152,7 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
     tamilYearStartGregorianYear,
     ritu: RITU_BY_SIGN[signIndex],
     ayana,
-    sunSiderealLongitude: readSiderealSunLongitude(swe, sunrise.jdUt1, ayanamsa),
+    sunSiderealLongitude: readSiderealSunLongitude(swe, referenceJdUt1, ayanamsa),
     ingressJdUt1,
     ingressLocal,
     ingressDateSunset,
