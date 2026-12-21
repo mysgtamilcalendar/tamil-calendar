@@ -107,7 +107,7 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
   const swe = await initSwe3();
   const states = [
     "johor", "kedah", "kelantan", "kl", "labuan", "melaka",
-    "negeri_sembilan", "pahang", "penang", "perak", "perlis",
+    "negeri", "pahang", "penang", "perak", "perlis",
     "putrajaya", "sabah", "sarawak", "selangor", "singapore", "terengganu"
   ];
 
