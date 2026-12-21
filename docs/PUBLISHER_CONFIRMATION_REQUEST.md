@@ -37,3 +37,6 @@ MY & SG CALENDAR Development Team
 
 
 12. **Observance and festival rules:** Please confirm the Malaysia/Singapore rules for Pournami, Amavasai, Sashti, Ekadashi and Pradosham, including whether each is assigned by sunrise, sunset or another time window. For major festivals, please identify special requirements such as Aparahna, Nishita, moonrise, nakshatra overlap and paksha/month conditions.
+
+
+13. **Solar observances:** Please confirm whether Tamil New Year is assigned to Chithirai 1, Thai Pongal to Thai 1 and Aadi Perukku to Aadi 18 in the current Malaysia/Singapore edition, including any local-date or regional exceptions.
