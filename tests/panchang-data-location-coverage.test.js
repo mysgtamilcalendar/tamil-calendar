@@ -26,6 +26,7 @@ test("all 17 location Panchangam files cover every day of December 2026 and matc
     for (const date of expectedDates) {
       const record = data[date];
       assert.equal(record.date, date, `${location.id} record date ${date}`);
+      assert.equal(record.location.name, location.nameEn, `${location.id} location name`);
       assert.equal(record.location.lat, location.latitude, `${location.id} latitude`);
       assert.equal(record.location.lon, location.longitude, `${location.id} longitude`);
       assert.equal(record.location.tz, location.timeZone, `${location.id} timezone`);
