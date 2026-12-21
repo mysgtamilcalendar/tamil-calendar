@@ -15,7 +15,7 @@ function marker(tithiIndex, acceptedIndices, basis) {
   };
 }
 
-export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdUt1) {
+export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdUt1, pradoshaWindow) {
   if (!Array.isArray(tithiSegments) || tithiSegments.length === 0) {
     throw new TypeError("non-empty tithi segments are required");
   }
@@ -23,13 +23,23 @@ export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdU
     throw new RangeError("expected finite sunrise before sunset");
   }
 
+  if (!pradoshaWindow || !Number.isFinite(pradoshaWindow.startJdUt1) ||
+      !Number.isFinite(pradoshaWindow.endJdUt1) ||
+      pradoshaWindow.startJdUt1 < sunsetJdUt1 ||
+      pradoshaWindow.endJdUt1 <= pradoshaWindow.startJdUt1) {
+    throw new RangeError("a valid Pradosha window after sunset is required");
+  }
+
   const sunriseTithiIndex = tithiIndexAt(tithiSegments, sunriseJdUt1);
   const sunsetTithiIndex = tithiIndexAt(tithiSegments, sunsetJdUt1);
+  const pradoshaMidpointJdUt1 = (pradoshaWindow.startJdUt1 + pradoshaWindow.endJdUt1) / 2;
+  const pradoshaTithiIndex = tithiIndexAt(tithiSegments, pradoshaMidpointJdUt1);
 
   return {
     status: "experimental-tithi-observance-markers-not-festival-rules",
     sunriseTithiIndex,
     sunsetTithiIndex,
+    pradoshaTithiIndex,
     markers: {
       pournami: marker(sunriseTithiIndex, [14], "sunrise"),
       amavasai: marker(sunriseTithiIndex, [29], "sunrise"),
@@ -38,7 +48,7 @@ export function calculateTithiObservances(tithiSegments, sunriseJdUt1, sunsetJdU
       chaturthi: marker(sunriseTithiIndex, [3, 18], "sunrise"),
       ashtami: marker(sunriseTithiIndex, [7, 22], "sunrise"),
       chaturdashi: marker(sunriseTithiIndex, [13, 28], "sunrise"),
-      pradosham: marker(sunsetTithiIndex, [12, 27], "sunset")
+      pradosham: marker(pradoshaTithiIndex, [12, 27], "pradosha-window-midpoint")
     }
   };
 }
