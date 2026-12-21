@@ -1,7 +1,7 @@
 // Experimental Drik daily diagnostic generator.
-// Produces sunrise-to-next-sunrise segments for the four angular Panchangam
-// elements. It deliberately does not emit production JSON, Tamil month/year,
-// moonrise/moonset, muhurta, hora, choghadiya or festival fields.
+// Produces experimental sunrise-to-next-sunrise Panchangam segments and
+// provisional festival candidates. It does not emit production JSON or a
+// validated full festival calendar.
 
 import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateDayPeriods } from "./day-periods.js";
@@ -24,6 +24,17 @@ function nextLocalDate(date) {
     throw new RangeError("date is not a valid Gregorian calendar date");
   }
   d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+function previousLocalDate(date) {
+  const match = DATE_RE.exec(date);
+  if (!match) throw new TypeError("date must use YYYY-MM-DD");
+  const [year, month, day] = match.slice(1).map(Number);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) {
+    throw new RangeError("date is not a valid Gregorian calendar date");
+  }
+  d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
 
@@ -222,6 +233,16 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     metric,
     buildMetricSegments(swe, metric, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions)
   ]));
+  let preSunriseSegments = null;
+  if (solarMonth.tamilMonth === "Aippasi") {
+    const previousSolar = calculateSolarEvents(swe, previousLocalDate(date), location, solarOptions);
+    const previousSunrise = previousSolar[sunriseConvention].sunrise;
+    if (!previousSunrise) throw new Error("Previous sunrise unavailable for Arunodaya calculation");
+    preSunriseSegments = Object.fromEntries(["tithi", "nakshatra"].map(metric => [
+      metric,
+      buildMetricSegments(swe, metric, previousSunrise.jdUt1, sunrise.jdUt1, calculationOptions)
+    ]));
+  }
   const lunarEvents = calculateLunarEventsBetween(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, location, solarOptions
   );
@@ -229,12 +250,6 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     date, sunrise.jdUt1, sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
   const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1, dayPeriods.pradosha);
-  const solarMonth = calculateDrikSolarMonth(swe, date, location, {
-    ...solarOptions,
-    sunriseConvention,
-    ayanamsa: calculationOptions.ayanamsa,
-    toleranceSeconds: calculationOptions.toleranceSeconds
-  });
   const solarObservances = calculateSolarObservances(solarMonth);
   const lunarMonths = localizeLunarMonths(swe, calculateDrikLunarMonths(
     swe, sunrise.jdUt1, {
@@ -243,7 +258,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     }
   ), location.timeZone);
   const festivalCandidates = calculateFestivalCandidates({
-    date, solarMonth, lunarMonths, segments, sunrise, sunset, dayPeriods
+    date, solarMonth, lunarMonths, segments, preSunriseSegments, sunrise, sunset, dayPeriods
   });
 
   return {
@@ -264,6 +279,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     solarObservances,
     festivalCandidates,
     lunarMonths,
+    preSunriseSegments,
     segments
   };
 }
