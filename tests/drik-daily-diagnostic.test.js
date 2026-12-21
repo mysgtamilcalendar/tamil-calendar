@@ -21,7 +21,8 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.status, "experimental-diagnostic-not-production-calendar-data");
   assert.equal(result.ephemeris, "3.02.00");
   assert.equal(result.date, "2026-12-20");
-  assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1);
+  assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
+      assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
   assert.equal(result.lunarEvents.startJdUt1, result.dayStart.jdUt1);
   assert.equal(result.lunarEvents.endJdUt1, result.nextDayStart.jdUt1);
   for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
@@ -88,7 +89,8 @@ test("keeps sunrise-day Panchangam intervals valid across Malaysia, Singapore an
     const result = calculateDrikDailyDiagnostic(swe, item.date, item.location, {
       sunriseConvention: "astronomicalUpperLimb"
     });
-    assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1);
+    assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
+      assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
     for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
       const intervals = result.segments[metric];
       assert.ok(intervals.length >= 1 && intervals.length <= 5);
@@ -162,7 +164,8 @@ test("supports the explicitly selected Hindu middle-limb sunrise convention", as
 
   assert.equal(middle.sunriseConvention, "hinduMiddleLimb");
   assert.ok(upper.dayStart.jdUt1 < middle.dayStart.jdUt1);
-  assert.ok(middle.dayStart.jdUt1 < middle.nextDayStart.jdUt1);
+  assert.ok(middle.dayStart.jdUt1 < middle.sunset.jdUt1);
+  assert.ok(middle.sunset.jdUt1 < middle.nextDayStart.jdUt1);
   for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
     assert.equal(middle.segments[metric][0].startJdUt1, middle.dayStart.jdUt1);
     assert.equal(middle.segments[metric].at(-1).endJdUt1, middle.nextDayStart.jdUt1);
