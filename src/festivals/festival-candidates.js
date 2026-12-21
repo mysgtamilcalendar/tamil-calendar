@@ -38,12 +38,22 @@ export const FESTIVAL_CANDIDATE_RULES = [
     basis: "Shukla Chaturthi active during Madhyahna"
   },
   {
-    id: "janmashtami",
-    name: "Janmashtami",
+    id: "janmashtami-nishita",
+    name: "Janmashtami (Nishita Ashtami)",
+    amantaMonth: "Bhadrapada",
+    tithiIndices: [22],
+    window: "nishita",
+    tradition: "Smarta/Nishita candidate",
+    basis: "Krishna Ashtami active during Nishita"
+  },
+  {
+    id: "janmashtami-rohini",
+    name: "Janmashtami (Ashtami and Rohini)",
     amantaMonth: "Bhadrapada",
     tithiIndices: [22],
     nakshatraIndices: [3],
     window: "nishita",
+    tradition: "Rohini-overlap candidate",
     basis: "Krishna Ashtami and Rohini overlap during Nishita"
   },
   {
@@ -148,6 +158,7 @@ export function calculateFestivalCandidates(context, rules = FESTIVAL_CANDIDATE_
     .map(rule => ({
       id: rule.id,
       name: rule.name,
+      tradition: rule.tradition ?? null,
       basis: rule.basis,
       window: rule.window,
       status: "candidate-needs-publisher-rule-validation",
