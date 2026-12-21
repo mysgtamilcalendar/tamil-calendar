@@ -35,3 +35,16 @@ test("Horizons response parser validates Sun/Moon longitude and latitude rows", 
   assert.throws(() => parseHorizonsObserverResponse(raw, "10", 1), /expected 1/);
   assert.throws(() => parseHorizonsObserverResponse("error: no ephemeris", "10", 1), /no ephemeris/i);
 });
+
+
+test("Horizons parser ignores trailing empty CSV columns from the live observer table format", () => {
+  const raw = [
+    "Horizons header",
+    "$$SOE",
+    'A.D. 1940-Jan-01 12:00:00.0000, , , 279.9281476, -0.0000359,',
+    "$$EOE"
+  ].join("\n");
+  const rows = parseHorizonsObserverResponse(raw, "10", 1);
+  assert.equal(rows[0].longitudeDeg, 279.9281476);
+  assert.equal(rows[0].latitudeDeg, -0.0000359);
+});
