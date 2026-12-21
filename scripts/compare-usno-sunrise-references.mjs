@@ -13,12 +13,12 @@ const input = process.argv[2] ?? "artifacts/usno-sunrise-reference-responses.jso
 const payload = JSON.parse(await readFile(input, "utf8"));
 const records = payload.records ?? [];
 if (records.length !== 68) {
-  throw new Error(\`Expected 68 USNO location/date records; received \${records.length}\`);
+  throw new Error("Expected 68 USNO location/date records; received " + records.length);
 }
 
 function minuteOfDay(value) {
-  const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value ?? "");
-  if (!match) throw new Error(\`Unexpected clock value: \${value}\`);
+  const match = /^(\\d{2}):(\\d{2})(?::\\d{2})?$/.exec(value ?? "");
+  if (!match) throw new Error("Unexpected clock value: " + value);
   return Number(match[1]) * 60 + Number(match[2]);
 }
 function circularMinuteDifference(a, b) {
@@ -33,15 +33,14 @@ let lunarCompared = 0;
 let lunarPresenceChecked = 0;
 let maximumSolarDifference = 0;
 let maximumLunarDifference = 0;
-const perLocation = new Map();
 
 for (const record of records) {
   const { location, localDate, solarEvents, lunarEvents } = record;
   const configured = LOCATIONS.find(({ id }) => id === location.id);
-  if (!configured) throw new Error(\`Unknown app location: \${location.id}\`);
+  if (!configured) throw new Error("Unknown app location: " + location.id);
   for (const key of ["latitude", "longitude", "timeZone"]) {
     if (configured[key] !== location[key]) {
-      throw new Error(\`Registry mismatch for \${location.id} \${key}\`);
+      throw new Error("Registry mismatch for " + location.id + " " + key);
     }
   }
   const calculationLocation = {
@@ -58,14 +57,14 @@ for (const record of records) {
     const actual = solar.astronomicalUpperLimb?.[event]?.localTime;
     const actualDate = solar.astronomicalUpperLimb?.[event]?.localDate;
     if (!actual || actualDate !== localDate || !expected) {
-      failures.push(\`\${location.id} \${localDate} \${event}: missing/mismatched local event date or time\`);
+      failures.push(location.id + " " + localDate + " " + event + ": missing/mismatched local event date or time");
       continue;
     }
     const difference = circularMinuteDifference(minuteOfDay(actual), minuteOfDay(expected));
     solarCompared += 1;
     maximumSolarDifference = Math.max(maximumSolarDifference, difference);
     if (difference > 2) {
-      failures.push(\`\${location.id} \${localDate} \${event}: Swiss \${actual}, USNO \${expected}, difference \${difference} min (limit 2)\`);
+      failures.push(location.id + " " + localDate + " " + event + ": Swiss " + actual + ", USNO " + expected + ", difference " + difference + " min (limit 2)");
     }
   }
 
@@ -75,7 +74,7 @@ for (const record of records) {
     lunarPresenceChecked += 1;
     if (expected === null || actual === null) {
       if (expected !== actual) {
-        failures.push(\`\${location.id} \${localDate} \${event}: event-presence mismatch; Swiss \${actual}, USNO \${expected}\`);
+        failures.push(location.id + " " + localDate + " " + event + ": event-presence mismatch; Swiss " + actual + ", USNO " + expected);
       }
       continue;
     }
@@ -83,19 +82,19 @@ for (const record of records) {
     lunarCompared += 1;
     maximumLunarDifference = Math.max(maximumLunarDifference, difference);
     if (difference > 5) {
-      failures.push(\`\${location.id} \${localDate} \${event}: Swiss \${actual}, USNO \${expected}, difference \${difference} min (provisional limit 5)\`);
+      failures.push(location.id + " " + localDate + " " + event + ": Swiss " + actual + ", USNO " + expected + ", difference " + difference + " min (provisional limit 5)");
     }
   }
 }
 
-console.log(\`Compared \${solarCompared} solar events across \${records.length} location/date records.\`);
-console.log(\`Maximum rounded-minute solar difference: \${maximumSolarDifference} min.\`);
-console.log(\`Checked \${lunarPresenceChecked} lunar event-presence cases; compared \${lunarCompared} non-null events.\`);
-console.log(\`Maximum rounded-minute lunar difference: \${maximumLunarDifference} min.\`);
-if (solarCompared !== 136) failures.push(\`Expected 136 sunrise/sunset comparisons; completed \${solarCompared}\`);
-if (lunarPresenceChecked !== 136) failures.push(\`Expected 136 lunar event-presence checks; completed \${lunarPresenceChecked}\`);
+console.log("Compared " + solarCompared + " solar events across " + records.length + " location/date records.");
+console.log("Maximum rounded-minute solar difference: " + maximumSolarDifference + " min.");
+console.log("Checked " + lunarPresenceChecked + " lunar event-presence cases; compared " + lunarCompared + " non-null events.");
+console.log("Maximum rounded-minute lunar difference: " + maximumLunarDifference + " min.");
+if (solarCompared !== 136) failures.push("Expected 136 sunrise/sunset comparisons; completed " + solarCompared);
+if (lunarPresenceChecked !== 136) failures.push("Expected 136 lunar event-presence checks; completed " + lunarPresenceChecked);
 if (failures.length) {
-  console.error(failures.join("\n"));
+  console.error(failures.join("\\n"));
   process.exitCode = 1;
 } else {
   console.log("All provisional Sun/Moon event comparisons are within the configured tolerances.");
