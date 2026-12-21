@@ -133,3 +133,10 @@ Still unresolved for both Vakya and Drik sections:
 - written permission to store, test against and redistribute reference values.
 
 The edition is therefore a strong, directly inspected reference candidate, but not yet an approved production specification or a licence to reproduce its contents.
+
+
+## Preliminary direct Parabhava sample comparison
+
+One temporary Kuala Lumpur sample comparison for the 2026-2027 Parabhava year found that the experimental Swiss Ephemeris 3.02.00/Lahiri Tithi and Nakshatra end times agreed with the printed Drik section to the nearest minute. The printed sunrise table was closer to the experimental Hindu middle-limb result than to the upper-limb result. The temporary output test was removed; no source numeric values were retained as fixtures.
+
+This is encouraging but insufficient for acceptance: only one date/location was checked, the book's sunrise definition and ayanamsa are not explicit in the instructions, and no written permission to store or redistribute numeric reference values has been obtained. Keep both sunrise conventions available until the publisher confirms the intended rule.
