@@ -134,7 +134,7 @@ export async function acquireHorizonsReferences(options = {}) {
         ...row
       })));
       rawResponses.push(rawText);
-      await new Promise(resolveDelay => setTimeout(resolveDelay, 250));
+      await new Promise(resolveDelay => setTimeout(resolveDelay, options.requestDelayMs ?? 250));
     }
     captures.push({ target, requestUrls, rows, rawResponses });
   }
