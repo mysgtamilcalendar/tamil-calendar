@@ -280,3 +280,11 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - All 17 configured Malaysia/Singapore locations are now tested across all four seasonal dates (68 location/date combinations) for sunrise ordering, Tithi/Nakshatra/Yoga/Karana interval continuity, and lunar-event containment.
 - GitHub Actions Calendar core tests passed on commit `9169333af56843a46c67807ca222de7cdcf1c506`: 55 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808882485
 - This is broad internal regression coverage, but it still uses the repository's existing coordinates and is not a substitute for checking those coordinates against authoritative location records or comparing transitions against a licensed almanac edition.
+
+
+### Progress update — 21 December 2026 (first Parabhava Drik cross-check)
+
+- Inspected the publisher-hosted 2026-2027 Parabhava PDF directly. Its index separates Vakya and Drik sections and its instructions specify the KL-baseline sunrise-day convention and city adjustment rules.
+- Ran a temporary, non-persistent Kuala Lumpur comparison against one date in the printed Drik section. Experimental Swiss Ephemeris 3.02.00/Lahiri Tithi and Nakshatra ending times agreed with the printed times to the nearest minute. The printed sunrise table was closer to the experimental Hindu middle-limb result than the astronomical upper-limb result.
+- Removed the temporary output test after reading its CI logs. No numerical almanac values were stored in the repository.
+- This is preliminary single-sample evidence only. Do not declare the Drik engine validated or change production settings until multiple dates are checked and the publisher confirms sunrise definition, ayanamsa and data-use permission.
