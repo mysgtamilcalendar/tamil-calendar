@@ -75,11 +75,43 @@ export const FESTIVAL_CANDIDATE_RULES = [
   },
   {
     id: "navaratri-start",
-    name: "Navaratri Begins",
+    name: "Sharad Navaratri Begins",
     amantaMonth: "Ashvina",
     tithiIndices: [0],
     window: "sunrise",
     basis: "Shukla Pratipada active at sunrise"
+  },
+  {
+    id: "chaitra-navaratri-start",
+    name: "Chaitra Navaratri Begins",
+    amantaMonth: "Chaitra",
+    tithiIndices: [0],
+    window: "sunrise",
+    basis: "Shukla Pratipada active at sunrise"
+  },
+  {
+    id: "rama-navami",
+    name: "Rama Navami",
+    amantaMonth: "Chaitra",
+    tithiIndices: [8],
+    window: "madhyahna",
+    basis: "Shukla Navami active during Madhyahna"
+  },
+  {
+    id: "aadi-amavasai",
+    name: "Aadi Amavasai",
+    solarMonth: "Aadi",
+    tithiIndices: [29],
+    window: "sunrise",
+    basis: "Amavasya active at sunrise in Aadi"
+  },
+  {
+    id: "aadi-pooram",
+    name: "Aadi Pooram",
+    solarMonth: "Aadi",
+    nakshatraIndices: [10],
+    window: "daylight",
+    basis: "Pooram (Purva Phalguni) overlaps daylight in Aadi"
   },
   {
     id: "vijayadashami",
