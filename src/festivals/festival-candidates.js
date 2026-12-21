@@ -1,0 +1,101 @@
+// Provisional festival candidate rules.
+// These do not finalize observance dates; publisher-specific selection rules are pending.
+
+export const FESTIVAL_CANDIDATE_RULES = [
+  {
+    id: "thaipusam",
+    name: "Thaipusam",
+    solarMonth: "Thai",
+    tithiIndices: [14],
+    nakshatraIndices: [7],
+    window: "daylight",
+    basis: "Pournami and Pushya overlap during daylight"
+  },
+  {
+    id: "vaikasi-visakam",
+    name: "Vaikasi Visakam",
+    solarMonth: "Vaikasi",
+    tithiIndices: [14],
+    nakshatraIndices: [15],
+    window: "daylight",
+    basis: "Pournami and Vishakha overlap during daylight"
+  },
+  {
+    id: "panguni-uthiram",
+    name: "Panguni Uthiram",
+    solarMonth: "Panguni",
+    tithiIndices: [14],
+    nakshatraIndices: [11],
+    window: "daylight",
+    basis: "Pournami and Uttara Phalguni overlap during daylight"
+  },
+  {
+    id: "karthigai-deepam",
+    name: "Karthigai Deepam",
+    solarMonth: "Karthigai",
+    nakshatraIndices: [2],
+    window: "sunset",
+    basis: "Krittika nakshatra active at sunset in Karthigai"
+  }
+];
+
+function indexAt(segments, jdUt1) {
+  const segment = segments.find(item => item.startJdUt1 <= jdUt1 && jdUt1 < item.endJdUt1);
+  return segment?.index ?? null;
+}
+
+function overlapsWindow(tithiSegments, nakshatraSegments, window, rule) {
+  if (window.pointJdUt1 !== undefined) {
+    const tithiIndex = indexAt(tithiSegments, window.pointJdUt1);
+    const nakshatraIndex = indexAt(nakshatraSegments, window.pointJdUt1);
+    return (rule.tithiIndices === undefined || rule.tithiIndices.includes(tithiIndex)) &&
+      (rule.nakshatraIndices === undefined || rule.nakshatraIndices.includes(nakshatraIndex));
+  }
+
+  return tithiSegments.some(tithi =>
+    (rule.tithiIndices === undefined || rule.tithiIndices.includes(tithi.index)) &&
+    nakshatraSegments.some(nakshatra =>
+      (rule.nakshatraIndices === undefined || rule.nakshatraIndices.includes(nakshatra.index)) &&
+      Math.max(tithi.startJdUt1, nakshatra.startJdUt1, window.startJdUt1) <
+        Math.min(tithi.endJdUt1, nakshatra.endJdUt1, window.endJdUt1)
+    )
+  );
+}
+
+export function calculateFestivalCandidates(context, rules = FESTIVAL_CANDIDATE_RULES) {
+  if (!context?.solarMonth || !Array.isArray(context.segments?.tithi) ||
+      !Array.isArray(context.segments?.nakshatra) || !context.dayPeriods ||
+      !Number.isFinite(context.sunrise?.jdUt1) || !Number.isFinite(context.sunset?.jdUt1)) {
+    throw new TypeError("complete daily diagnostic context is required");
+  }
+  const windows = {
+    daylight: { startJdUt1: context.sunrise.jdUt1, endJdUt1: context.sunset.jdUt1 },
+    sunrise: { pointJdUt1: context.sunrise.jdUt1 },
+    sunset: { pointJdUt1: context.sunset.jdUt1 },
+    madhyahna: context.dayPeriods.madhyahna,
+    aparahna: context.dayPeriods.aparahna,
+    nishita: context.dayPeriods.nishita,
+    pradosha: context.dayPeriods.pradosha
+  };
+
+  const candidates = rules
+    .filter(rule => rule.solarMonth === context.solarMonth.tamilMonth)
+    .filter(rule => windows[rule.window])
+    .filter(rule => overlapsWindow(
+      context.segments.tithi, context.segments.nakshatra, windows[rule.window], rule
+    ))
+    .map(rule => ({
+      id: rule.id,
+      name: rule.name,
+      basis: rule.basis,
+      window: rule.window,
+      status: "candidate-needs-publisher-rule-validation",
+      requiresAdjacentDayComparison: true
+    }));
+
+  return {
+    status: "experimental-festival-candidates-not-final-observance-dates",
+    date: context.date,
+    candidates
+  };
+}
