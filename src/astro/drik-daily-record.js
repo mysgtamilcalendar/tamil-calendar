@@ -79,18 +79,21 @@ export function buildDrikDailyRecord(snapshot) {
     masaPurnimanta: snapshot.lunarMonth?.purnimanta?.name ?? null,
     ritu: snapshot.lunarMonth?.ritu ?? null,
     ayana: snapshot.lunarMonth?.ayana ?? null,
+    samvatsara: snapshot.lunisolarYear?.samvatsara ?? null,
+    samvat: snapshot.lunisolarYear?.vikramSamvat ?? null,
+    shaka: snapshot.lunisolarYear?.shakaSamvat ?? null,
     tithi,
     nakshatra,
     yoga,
     karana,
     omittedFields: [
-      "samvat", "shaka", "samvatsara", "festivals", "vratham", "muhurta", "choghadiya", "hora"
+      "festivals", "vratham", "muhurta", "choghadiya", "hora"
     ],
     warnings: [
       "Experimental partial record; not a production Panchangam record.",
       "Paksha is assigned from the Tithi active at local sunrise.",
       "Lunar month, Ritu and Ayana are experimental and require independent validation.",
-      "Year names, observances and auspicious-time calculations are not included.",
+      "Year names are experimental and require independent validation; observances and auspicious-time calculations are not included.",
       "Tamil Yoga and Karana labels are pending terminology review."
     ]
   };
