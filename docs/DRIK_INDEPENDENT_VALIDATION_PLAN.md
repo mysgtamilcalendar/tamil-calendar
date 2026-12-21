@@ -70,3 +70,18 @@ JPL documentation identifies quantity 31 as apparent observer-centred IAU 1976/1
 - Swiss Ephemeris compatibility discussion: https://www.astro.com/swisseph/swisseph3.pdf
 
 **Important:** the acquisition artifact is an independent reference capture, not a pass/fail accuracy result. Before numerical comparison, the implementation must match the Horizons apparent-position corrections and IAU 1976/1980 ecliptic-of-date frame, then convert the matched tropical positions to the chosen Lahiri sidereal convention and reconcile TT versus UT1. Do not compare raw Horizons quantity 31 directly with the current Swiss sidereal output.
+
+
+## Critical frame/data-source constraint discovered (21 December 2026)
+
+The Swiss Ephemeris 3 manual's Horizons comparison section states that Horizons apparent positions of date (quantity 31) use IAU 1976/1980 precession/nutation, and Swiss's `-jplhora` compatibility mode reproduces that frame. The manual also states that `-jplhora` / `-jplhor` require the raw JPL DE441 ephemeris file; with compressed Swiss `.se3` files the Horizons mode is ignored with a warning. It documents a frame-related difference of roughly 46–49 milliarcseconds in ecliptic longitude for an example date in the modern period, with larger differences farther from that period.
+
+This means a direct absolute-longitude comparison between the current `swe3wasm` built-in compressed data and Horizons quantity 31 would conflate ephemeris differences with reference-frame differences. The new diagnostic comparison therefore compares the geocentric apparent Sun–Moon longitude difference (elongation) at matching TT epochs, where a common frame rotation largely cancels. It deliberately does not assign an acceptance tolerance and does not validate absolute sidereal longitude, nakshatra, yoga, or transition instants.
+
+For a future full absolute-position comparison, either:
+- provide and load a compatible raw JPL DE441 data file and enable the documented Horizons compatibility mode, after confirming the WASM wrapper exposes the required flags and data-file path; or
+- obtain/derive a rigorously transformed reference in the same modern frame as the selected Swiss Ephemeris calculation, with the transformation independently tested.
+
+Reference:
+- Swiss Ephemeris 3 manual, §8.3.5 and §8.3.2: https://www.astro.com/swisseph/swisseph3.pdf
+- JPL Horizons API: https://ssd-api.jpl.nasa.gov/doc/horizons.html
