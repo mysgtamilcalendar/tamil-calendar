@@ -250,3 +250,17 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 2. Validate the selected Drik sunrise convention and transition times against the publisher's edition-matched printed tables; do not infer the convention from a generic online calculator.
 3. Obtain written permission and exact calculation settings for the paired Vakya/Drik reference editions. Traditional Vakya remains separate and has not been implemented.
 4. Continue dense JPL/reference comparisons and complete the Swiss Ephemeris AGPL and dependency licence review before production integration.
+
+
+### Progress update — 21 December 2026 (all configured locations)
+
+- Added a regression test that reads the actual configured location coordinates/time zones from all 17 existing Panchangam JSON files and runs the experimental Drik sunrise-day diagnostic for each location.
+- The test verifies sunrise ordering, complete Tithi/Nakshatra/Yoga/Karana coverage, contiguous non-overlapping intervals, and Moonrise/Moonset containment within the sunrise-day window.
+- GitHub Actions Calendar core tests passed on commit `a3e5221f8f87c960068ef9dcff94932ac62c376f`: 54 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808578268
+- The configured 17-location matrix now executes successfully as an internal regression test. This does not independently certify that the underlying coordinates are correct or that the output matches an authoritative printed Panchangam.
+
+### Next implementation increment
+
+- Add an explicit Hindu middle-limb daily diagnostic test, alongside the existing astronomical upper-limb coverage.
+- Add transition-level reference comparisons once the publisher confirms the applicable edition, calculation settings and written test-data permissions.
+- Continue to hold production integration and store-release approval until all calculation, licensing, privacy, offline and device gates are closed.
