@@ -169,7 +169,14 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
       assert.ok(result.lunarMonths.amanta.name.length > 0, context);
       assert.ok(result.lunarMonths.purnimanta.name.length > 0, context);
       assert.ok(result.solarMonth.monthStartDate <= date, context);
-      assert.ok(result.solarMonth.monthStartSunrise.jdUt1 >= result.solarMonth.ingressJdUt1, context);
+      assert.equal(result.solarMonth.monthStartSunrise.localDate, result.solarMonth.monthStartDate, context);
+      assert.equal(
+        result.solarMonth.monthStartDate,
+        result.solarMonth.ingressJdUt1 < result.solarMonth.ingressDateSunset.jdUt1
+          ? result.solarMonth.ingressLocal.date
+          : addOneDay(result.solarMonth.ingressLocal.date),
+        context
+      );
       assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1, context);
       assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1, context);
       assert.equal(result.dayPeriods.hora.day.length, 12, context);
