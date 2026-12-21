@@ -16,7 +16,7 @@ test("Moon rise/set calculations return correctly zoned events for Kuala Lumpur 
       const event = result[key];
       if (event) {
         assert.equal(event.localDate, "2026-12-20");
-        assert.match(event.localDateTime, /^2026-12-20T\\d{2}:\\d{2}:\\d{2}\\+08:00$/);
+        assert.match(event.localDateTime, /^2026-12-20T\d{2}:\d{2}:\d{2}\+08:00$/);
         assert.match(event.utc, /^2026-12-\d{2}T/);
         assert.ok(Number.isFinite(event.jdUt1));
       }
