@@ -235,15 +235,15 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     toleranceSeconds: calculationOptions.toleranceSeconds
   });
   const solarObservances = calculateSolarObservances(solarMonth);
-  const festivalCandidates = calculateFestivalCandidates({
-    date, solarMonth, lunarMonths, segments, sunrise, sunset, dayPeriods
-  });
   const lunarMonths = localizeLunarMonths(swe, calculateDrikLunarMonths(
     swe, sunrise.jdUt1, {
       ayanamsa: calculationOptions.ayanamsa,
       toleranceSeconds: calculationOptions.toleranceSeconds
     }
   ), location.timeZone);
+  const festivalCandidates = calculateFestivalCandidates({
+    date, solarMonth, lunarMonths, segments, sunrise, sunset, dayPeriods
+  });
 
   return {
     standard: "Drik Ganita",
