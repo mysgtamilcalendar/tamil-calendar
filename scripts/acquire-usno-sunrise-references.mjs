@@ -10,7 +10,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { LOCATIONS } from "../src/data/locations.js";
-import { extractSolarEvents } from "./usno-time-normalization.mjs";
+import { extractLunarEvents, extractSolarEvents } from "./usno-time-normalization.mjs";
 
 const MATRIX_PATH = new URL("../tests/fixtures/usno-sunrise-reference-request-matrix.json", import.meta.url);
 const MATRIX = JSON.parse(await readFile(MATRIX_PATH, "utf8"));
@@ -54,6 +54,7 @@ for (const location of locations) {
     }
 
     const solarEvents = extractSolarEvents(body, date, TIME_ZONE_HOURS);
+    const lunarEvents = extractLunarEvents(body, date, TIME_ZONE_HOURS);
 
     records.push({
       location: {
@@ -69,6 +70,7 @@ for (const location of locations) {
       localDate: date,
       request: { url: url.toString(), timeZoneHours: TIME_ZONE_HOURS },
       solarEvents,
+      lunarEvents,
       response: {
         httpStatus: response.status,
         retrievedAt: new Date().toISOString(),
@@ -86,14 +88,14 @@ for (const location of locations) {
 
 await mkdir(dirname(OUTPUT), { recursive: true });
 await writeFile(OUTPUT, JSON.stringify({
-  title: "USNO one-day sunrise/sunset raw reference responses",
+  title: "USNO one-day Sun/Moon rise/set raw reference responses",
   generatedAt: new Date().toISOString(),
   provider: "U.S. Naval Observatory Astronomical Applications Department",
   providerDocumentation: "https://aa.usno.navy.mil/data/api.html",
-  convention: "USNO documented upper-limb sunrise/sunset; not Hindu middle-limb",
+  convention: "USNO documented standard rise/set convention for Sun and Moon; not Hindu middle-limb sunrise",
   timeScaleNote: "API output clock times use the requested local offset from UT1. Normalized UT1 date/time values are stored separately; they are not labelled UTC.",
   note: "Coordinates are provisional app reference points; elevation 0 m is only a test baseline. Raw provider output is not approved for redistribution.",
   records
 }, null, 2) + "\n", "utf8");
 
-process.stdout.write(`Saved ${records.length} raw USNO responses to ${OUTPUT}\n`);
+process.stdout.write(`Saved ${records.length} raw USNO Sun/Moon rise/set responses to ${OUTPUT}\n`);
