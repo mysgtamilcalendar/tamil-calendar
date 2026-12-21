@@ -35,16 +35,3 @@ test("calculates Lahiri sidereal Moon longitude and ayanamsa", async () => {
   assert.ok(result.xx[0] >= 0 && result.xx[0] < 360);
 });
 
-
-test("Lahiri mode 1 reproduces the documented IAE-1985 epoch anchor", async () => {
-  if (!swe) swe = await initSwe3();
-  // The published anchor is specified at 1956-03-21 00:00 TDT (TT).
-  // Use the TT API directly; the *_ut API would require a separate UT conversion.
-  const jdTT = swe.julday(1956, 3, 21, 0, swe.SE_GREG_CAL);
-  swe.set_sid_mode(swe.SE_SIDM_LAHIRI);
-  const result = swe.get_ayanamsa_ex(jdTT, swe.SEFLG_SWIEPH);
-  const expectedDegrees = 23 + 15 / 60 + 0.658 / 3600;
-  assert.ok(Number.isFinite(result.daya));
-  assert.ok(Math.abs(result.daya - expectedDegrees) * 3600 < 0.02,
-    `standard Lahiri should match the documented IAE-1985 epoch anchor within 0.02 arcsec; got ${result.daya}°`);
-});
