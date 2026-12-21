@@ -3,7 +3,7 @@
 // elements. It deliberately does not emit production JSON, Tamil month/year,
 // moonrise/moonset, muhurta, hora, choghadiya or festival fields.
 
-import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
+import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -62,30 +62,85 @@ function validateLocation(location) {
   new Intl.DateTimeFormat("en", { timeZone: location.timeZone }).format(new Date(0));
 }
 
+function readMetricIndices(swe, jdUt1, ayanamsa) {
+  swe.set_sid_mode(ayanamsa);
+  const flags = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL;
+  const sun = swe.calc_ut(jdUt1, swe.SE_SUN, flags);
+  const moon = swe.calc_ut(jdUt1, swe.SE_MOON, flags);
+  if (sun.retflag === swe.ERR) throw new Error(\`Sun calculation failed: \${sun.serr}\`);
+  if (moon.retflag === swe.ERR) throw new Error(\`Moon calculation failed: \${moon.serr}\`);
+  const sunLongitude = normalizeDegrees(sun.xx[0]);
+  const moonLongitude = normalizeDegrees(moon.xx[0]);
+  const tithiAngle = normalizeDegrees(moonLongitude - sunLongitude);
+  const yogaAngle = normalizeDegrees(moonLongitude + sunLongitude);
+  return {
+    tithi: Math.floor(tithiAngle / 12),
+    nakshatra: Math.floor(moonLongitude / (360 / 27)),
+    yoga: Math.floor(yogaAngle / (360 / 27)),
+    karana: Math.floor(tithiAngle / 6)
+  };
+}
+
 function buildMetricSegments(swe, metric, startJd, endJd, options) {
   const segments = [];
+  const toleranceDays = options.toleranceSeconds / 86400;
+  const probeDays = 1 / 86400;
+  const scanStepDays = 30 / 1440;
   let cursor = startJd;
-  const epsilonDays = 60 / 86400;
+  let currentIndex = readMetricIndices(swe, cursor + probeDays, options.ayanamsa)[metric];
   let guard = 0;
+
   while (cursor < endJd && guard++ < 10) {
-    const probe = Math.min(cursor + epsilonDays, endJd - 0.1 / 86400);
-    const snapshot = calculateDrikPanchangamBoundaries(swe, probe, options);
-    const boundary = snapshot.boundaries[metric].boundaryJdUt1;
-    const segmentEnd = Math.min(boundary, endJd);
-    if ((segmentEnd - cursor) * 86400 < 30) {
-      throw new Error(`Unstable ${metric} boundary progression: less than 30 seconds between transitions`);
+    let previousSample = cursor + probeDays;
+    let foundTransition = false;
+
+    for (let sample = Math.min(cursor + scanStepDays, endJd);
+      sample <= endJd;
+      sample = Math.min(sample + scanStepDays, endJd)) {
+      const sampleIndex = readMetricIndices(swe, sample, options.ayanamsa)[metric];
+      if (sampleIndex !== currentIndex) {
+        let lo = previousSample;
+        let hi = sample;
+        while (hi - lo > toleranceDays) {
+          const mid = (lo + hi) / 2;
+          const midIndex = readMetricIndices(swe, mid, options.ayanamsa)[metric];
+          if (midIndex === currentIndex) lo = mid;
+          else hi = mid;
+        }
+
+        const boundary = hi;
+        if (!(boundary > cursor)) {
+          throw new Error(\`Non-increasing \${metric} transition boundary\`);
+        }
+        segments.push({
+          index: currentIndex,
+          startJdUt1: cursor,
+          endJdUt1: boundary,
+          start: jdUtToLocalIso(swe, cursor, options.timeZone),
+          end: jdUtToLocalIso(swe, boundary, options.timeZone)
+        });
+        cursor = boundary;
+        currentIndex = readMetricIndices(swe, cursor + probeDays, options.ayanamsa)[metric];
+        foundTransition = true;
+        break;
+      }
+      if (sample === endJd) break;
+      previousSample = sample;
     }
-    segments.push({
-      index: snapshot.indices[metric],
-      startJdUt1: cursor,
-      endJdUt1: segmentEnd,
-      start: jdUtToLocalIso(swe, cursor, options.timeZone),
-      end: jdUtToLocalIso(swe, segmentEnd, options.timeZone)
-    });
-    if (segmentEnd >= endJd) break;
-    cursor = boundary;
+
+    if (!foundTransition) {
+      segments.push({
+        index: currentIndex,
+        startJdUt1: cursor,
+        endJdUt1: endJd,
+        start: jdUtToLocalIso(swe, cursor, options.timeZone),
+        end: jdUtToLocalIso(swe, endJd, options.timeZone)
+      });
+      cursor = endJd;
+    }
   }
-  if (cursor < endJd) throw new Error(`Too many ${metric} transitions in one Panchangam day`);
+
+  if (cursor < endJd) throw new Error(\`Too many \${metric} transitions in one Panchangam day\`);
   return segments;
 }
 
