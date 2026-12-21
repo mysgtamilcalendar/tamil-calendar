@@ -5,6 +5,7 @@
 
 import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateDayPeriods } from "./day-periods.js";
+import { calculateDrikSolarMonth } from "./drik-solar-month.js";
 import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -200,6 +201,12 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
   const dayPeriods = localizeDayPeriods(swe, calculateDayPeriods(
     date, sunrise.jdUt1, todaySolar[options.sunriseConvention].sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
+  const solarMonth = calculateDrikSolarMonth(swe, date, location, {
+    ...solarOptions,
+    sunriseConvention,
+    ayanamsa: calculationOptions.ayanamsa,
+    toleranceSeconds: calculationOptions.toleranceSeconds
+  });
 
   return {
     standard: "Drik Ganita",
@@ -214,6 +221,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     nextDayStart: nextSunrise,
     lunarEvents,
     dayPeriods,
+    solarMonth,
     segments
   };
 }
