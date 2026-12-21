@@ -306,3 +306,12 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Added seven-weekday unit tests and integrated all-17-location/four-season checks.
 - GitHub Actions passed on commit `96311a18f9e7da9ba78fd4b8bafa132ed707ed39`: 59 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50810486375
 - Publisher-specific Rahu/Yamaganda/Gulika weekday sequences and Hora order remain unconfirmed. Durmuhurta and Choghadiya are intentionally not generated yet. See `docs/DAY_PERIODS_RULES.md`.
+
+
+### Source discovery — Gowri Panchangam and remaining daily periods
+
+- The Parabhava PDF includes a separate Gowri Panchangam table on printed page 152, with eight daytime and eight nighttime slots and weekday-specific sequences.
+- Gowri Panchangam is not Choghadiya. The project will not mislabel Gowri values as Choghadiya. The table has not been transcribed into code pending publisher permission.
+- The publisher's Good Horai Time Chart on printed page 149 is not enough by itself to confirm the exact planetary Hora calculation sequence.
+- Durmuhurta rules were not found in the inspected Parabhava instructions/index. Durmuhurta and Choghadiya therefore remain unimplemented until an authoritative rule set is approved.
+- A publisher confirmation email draft is now in `docs/PUBLISHER_CONFIRMATION_REQUEST.md`; no message has been sent.
