@@ -134,6 +134,9 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
     gregorianMonth < 4 || (gregorianMonth === 4 && signIndex === 11) ? 1 : 0
   );
   const samvatsaraIndex = ((tamilYearStartGregorianYear - 1987) % 60 + 60) % 60;
+  const [startYear, startMonth, startDay] = monthStartDate.split("-").map(Number);
+  const [currentYear, currentMonth, currentDay] = date.split("-").map(Number);
+  const tamilMonthDay = Math.round((Date.UTC(currentYear, currentMonth - 1, currentDay) - Date.UTC(startYear, startMonth - 1, startDay)) / 86400000) + 1;
   const ayana = [9, 10, 11, 0, 1, 2].includes(signIndex) ? "Uttarayana" : "Dakshinayana";
 
   return {
@@ -157,6 +160,7 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
     ingressLocal,
     ingressDateSunset,
     monthStartDate,
+    tamilMonthDay,
     monthStartSunrise
   };
 }
