@@ -23,8 +23,22 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.date, "2026-12-20");
   assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
       assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
+      assert.equal(result.dayPeriods.hora.day.length, 12, context);
+      assert.equal(result.dayPeriods.hora.night.length, 12, context);
+      assert.ok(result.dayPeriods.rahuKalam.startJdUt1 >= result.dayStart.jdUt1, context);
+      assert.ok(result.dayPeriods.rahuKalam.endJdUt1 <= result.sunset.jdUt1, context);
+      assert.ok(result.dayPeriods.brahmaMuhurta.endJdUt1 < result.nextDayStart.jdUt1, context);
   assert.equal(result.lunarEvents.startJdUt1, result.dayStart.jdUt1);
   assert.equal(result.lunarEvents.endJdUt1, result.nextDayStart.jdUt1);
+  assert.equal(result.dayPeriods.status, "experimental-standard-periods-not-publisher-validated");
+  assert.equal(result.dayPeriods.hora.day.length, 12);
+  assert.equal(result.dayPeriods.hora.night.length, 12);
+  for (const period of [result.dayPeriods.rahuKalam, result.dayPeriods.yamaganda, result.dayPeriods.gulikaKalam, result.dayPeriods.abhijitMuhurta]) {
+    assert.ok(period.startJdUt1 >= result.dayStart.jdUt1);
+    assert.ok(period.endJdUt1 <= result.sunset.jdUt1);
+  }
+  assert.ok(result.dayPeriods.brahmaMuhurta.startJdUt1 >= result.sunset.jdUt1);
+  assert.ok(result.dayPeriods.brahmaMuhurta.endJdUt1 < result.nextDayStart.jdUt1);
   for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
     if (event !== null) {
       assert.ok(event.jdUt1 >= result.dayStart.jdUt1);
