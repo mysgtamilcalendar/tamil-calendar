@@ -19,7 +19,7 @@ test("Drik daily snapshot samples all four angular segments at local sunrise and
   for (const event of [result.moonrise, result.moonset]) {
     if (event) {
       assert.equal(event.localDate, "2026-12-20");
-      assert.match(event.localDateTime, /^2026-12-20T\\d{2}:\\d{2}:\\d{2}\\+08:00$/);
+      assert.match(event.localDateTime, /^2026-12-20T\d{2}:\d{2}:\d{2}\+08:00$/);
     }
   }
 
