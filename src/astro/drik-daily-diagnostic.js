@@ -67,8 +67,8 @@ function readMetricIndices(swe, jdUt1, ayanamsa) {
   const flags = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL;
   const sun = swe.calc_ut(jdUt1, swe.SE_SUN, flags);
   const moon = swe.calc_ut(jdUt1, swe.SE_MOON, flags);
-  if (sun.retflag === swe.ERR) throw new Error(`Sun calculation failed: \${sun.serr}`);
-  if (moon.retflag === swe.ERR) throw new Error(`Moon calculation failed: \${moon.serr}`);
+  if (sun.retflag === swe.ERR) throw new Error(`Sun calculation failed: ${sun.serr}`);
+  if (moon.retflag === swe.ERR) throw new Error(`Moon calculation failed: ${moon.serr}`);
   const sunLongitude = normalizeDegrees(sun.xx[0]);
   const moonLongitude = normalizeDegrees(moon.xx[0]);
   const tithiAngle = normalizeDegrees(moonLongitude - sunLongitude);
@@ -110,7 +110,7 @@ function buildMetricSegments(swe, metric, startJd, endJd, options) {
 
         const boundary = hi;
         if (!(boundary > cursor)) {
-          throw new Error(`Non-increasing \${metric} transition boundary`);
+          throw new Error(`Non-increasing ${metric} transition boundary`);
         }
         segments.push({
           index: currentIndex,
@@ -140,7 +140,7 @@ function buildMetricSegments(swe, metric, startJd, endJd, options) {
     }
   }
 
-  if (cursor < endJd) throw new Error(`Too many \${metric} transitions in one Panchangam day`);
+  if (cursor < endJd) throw new Error(`Too many ${metric} transitions in one Panchangam day`);
   return segments;
 }
 
