@@ -6,6 +6,7 @@ import { calculateDrikAngularIntervals } from "./drik-intervals.js";
 import { getDrikElementNameEn, getDrikElementNameTa } from "./drik-names.js";
 import { calculateSolarEvents } from "./sunrise.js";
 import { calculateMoonEvents } from "./moon-events.js";
+import { calculateDrikLunarMonth } from "./drik-lunar-month.js";
 
 function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
   const utc = swe.jdut1_to_utc(jdUt1, swe.SE_GREG_CAL);
@@ -121,6 +122,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     ayanamsa: options.ayanamsa
   };
   const drik = calculateDrikPanchangamBoundaries(swe, sunrise.jdUt1, calculationOptions);
+  const lunarMonth = calculateDrikLunarMonth(swe, sunrise.jdUt1, calculationOptions);
   const intervalResult = calculateDrikAngularIntervals(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions
   );
@@ -150,6 +152,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     moonrise: moon.moonrise,
     moonset: moon.moonset,
     nextSunrise: { jdUt1: nextSunrise.jdUt1, utc: nextSunriseLocal.utc, local: nextSunriseLocal.localDateTime },
+    lunarMonth,
     angularSegmentsAtSunrise: {
       tithi: summarizeBoundary(swe, "tithi", drik.boundaries.tithi, location.timeZone),
       nakshatra: summarizeBoundary(swe, "nakshatra", drik.boundaries.nakshatra, location.timeZone),
@@ -166,7 +169,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
       "Segment indices are zero-based and no display names are assigned.",
       "No festival, vratham, Muhurtham or observance date is inferred.",
       "Sunrise convention and location coordinates remain subject to release review.",
-      "Moonrise and moonset use apparent upper-limb/refraction settings and require independent validation."
+      "Moonrise and moonset use apparent upper-limb/refraction settings and require independent validation.",
+      ...lunarMonth.warnings
     ]
   };
 }
