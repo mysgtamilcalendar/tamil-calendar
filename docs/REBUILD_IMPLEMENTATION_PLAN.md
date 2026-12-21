@@ -367,3 +367,12 @@ The implementation now determines the sign at the selected local sunset and appl
 - Added Madhyahna (third fifth of daylight), Aparahna (fourth fifth), Nishita (8th night muhurta) and Pradosha Kala (first three night muhurtas) to the experimental day-period output.
 - Pradosham is now a **candidate** when Trayodashi overlaps any part of the Pradosha window. The code explicitly flags that adjacent-day comparison is required if both evenings qualify; it does not falsely finalize the date.
 - GitHub Actions passed on commit `78998c730adbcfe4aed0b6d5bd51a6501cab6622`: 81 tests passed, 0 failed.
+
+
+### Progress update — 21 December 2026 (festival candidate engine)
+
+- Added a reusable tithi/nakshatra overlap evaluator in `src/festivals/festival-candidates.js`.
+- Added provisional candidates for Thaipusam, Vaikasi Visakam, Panguni Uthiram and Karthigai Deepam using solar-month and local time-window conditions.
+- Candidate output is explicitly not a final festival date; it flags the need for publisher validation and adjacent-day selection.
+- GitHub Actions passed on commit `9a73d3752dd182d942810ebb851ab893c64c6a4b`: 86 tests passed, 0 failed.
+- Deepavali, Vinayagar Chaturthi, Skanda Sashti, Navaratri, Janmashtami and Maha Shivaratri remain pending verified time-window rules. See `docs/FESTIVAL_CANDIDATES.md`.
