@@ -145,3 +145,22 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
     }
   }
 });
+
+
+test("supports the explicitly selected Hindu middle-limb sunrise convention", async () => {
+  const swe = await initSwe3();
+  const upper = calculateDrikDailyDiagnostic(swe, "2026-12-20", penang, {
+    sunriseConvention: "astronomicalUpperLimb"
+  });
+  const middle = calculateDrikDailyDiagnostic(swe, "2026-12-20", penang, {
+    sunriseConvention: "hinduMiddleLimb"
+  });
+
+  assert.equal(middle.sunriseConvention, "hinduMiddleLimb");
+  assert.ok(upper.dayStart.jdUt1 < middle.dayStart.jdUt1);
+  assert.ok(middle.dayStart.jdUt1 < middle.nextDayStart.jdUt1);
+  for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
+    assert.equal(middle.segments[metric][0].startJdUt1, middle.dayStart.jdUt1);
+    assert.equal(middle.segments[metric].at(-1).endJdUt1, middle.nextDayStart.jdUt1);
+  }
+});
