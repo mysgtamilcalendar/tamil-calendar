@@ -1,6 +1,6 @@
 // Build a normalized experimental daily record from a Drik sunrise-day snapshot.
-// Deliberately excludes lunar-month, samvatsara, festival and muhurta fields
-// until their independent rules and sources are implemented and validated.
+// Includes experimental astronomical labels, but excludes festival, Vratham,
+// muhurta and hora fields until their independent rules and sources are validated.
 const WEEKDAYS = Object.freeze([
   { en: "Sunday", sa: "Ravivara" },
   { en: "Monday", sa: "Somavara" },
