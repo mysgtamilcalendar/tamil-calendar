@@ -1,7 +1,7 @@
 # MY & SG CALENDAR — Store Release Gates
 
 **Status:** Not ready for public store submission.  
-**Last reviewed:** 20 December 2026  
+**Last reviewed:** 21 December 2026  
 **Product name:** MY & SG CALENDAR
 
 This document is the release checklist for the existing web app and future Android/iOS packages. A passing website build is not evidence that the product is store-ready.
@@ -10,15 +10,17 @@ This document is the release checklist for the existing web app and future Andro
 
 - [ ] Replace the current approximate live Panchangam calculations with validated production calculations.
 - [ ] Keep Drik Ganita and Traditional Vakya as separate, explicitly selectable standards.
-- [ ] Confirm the chosen almanac edition, ayanamsa, sunrise limb convention, time-scale handling, local sunrise rules and city adjustments.
-- [ ] Obtain written permission or a clear licence for any almanac-derived reference values, data tables or reproduced content.
+- [ ] Confirm the chosen ayanamsa, sunrise limb convention, time-scale handling, local sunrise rules and city adjustments.
+- [ ] Generate calculations independently; use only reference fixtures whose terms permit the intended storage, testing and redistribution.
 - [ ] Build independent reference fixtures for tithi, nakshatra, yoga, karana, sunrise, local-day assignment and traditional time periods.
 - [ ] Validate all 17 supported locations, leap years, month/year transitions, boundary times, 1940–2100 coverage and time-zone edge cases.
 - [ ] Fix the approximate Lagna and planetary-position calculations before presenting D1/D9 charts as accurate.
-- [ ] Expand festival, observance, Karinaal and Muhurtham data only from documented, permission-cleared sources.
+- [ ] Expand festival, observance, Karinaal and Muhurtham data only from documented sources with rights suitable for app distribution.
 - [ ] Add visible calculation-standard and source/version labels to results.
 
-**Current state:** Swiss Ephemeris WASM is an isolated proof of concept, not the live calendar engine. Browser execution passed Chromium and WebKit in a Vite test page. Independent accuracy fixtures and tradition settings remain incomplete.
+**Independent calculation policy:** The project no longer depends on permission to reproduce Kannan Panchangam tables. It will build independent Drik and Vakya calculation paths. Published almanacs may be optional comparison leads, but their tables or text must not be copied or redistributed without appropriate rights. See `docs/INDEPENDENT_CALENDAR_DATA_POLICY.md`.
+
+**Current state:** Swiss Ephemeris WASM remains an isolated proof of concept, not the live calendar engine. The provisional USNO upper-limb comparison checked 136 events across all 17 registered locations and four dates; the maximum rounded-minute difference was 1 minute. Coordinate/elevation provenance, Hindu middle-limb validation and independent Drik/Vakya accuracy fixtures remain incomplete. Browser execution passed Chromium and WebKit in a Vite test page.
 
 ## Gate 2 — User experience and regional behaviour
 
@@ -45,7 +47,7 @@ This document is the release checklist for the existing web app and future Andro
 - [ ] Complete Google Play Data safety and Apple App Privacy disclosures from observed app behaviour.
 - [ ] Decide the target age group and complete age/content-rating and child-safety declarations.
 - [ ] Review AGPL-3.0 obligations and confirm rights to license all existing project code.
-- [ ] Review Swiss Ephemeris, almanac data, fonts, icons, artwork, translations, festival descriptions and other content rights.
+- [ ] Review Swiss Ephemeris, astronomical reference data, fonts, icons, artwork, translations, festival descriptions and other content rights.
 - [ ] Publish required third-party notices, corresponding source and build instructions.
 - [ ] Review security headers, dependency vulnerabilities, signing-key handling and release access controls.
 
@@ -92,4 +94,4 @@ This document is the release checklist for the existing web app and future Andro
 
 ## Publication decision
 
-**Do not submit to Google Play or the Apple App Store yet.** The current work improves test coverage and release preparation, but calculation accuracy, source permissions, full offline verification, final privacy disclosures and platform packages remain release blockers.
+**Do not submit to Google Play or the Apple App Store yet.** The current work improves test coverage and release preparation, but calculation accuracy, full-year data, full offline verification, final privacy disclosures and platform packages remain release blockers.

@@ -1,0 +1,160 @@
+{
+  "title": "USNO independent sunrise/sunset request matrix for all registered calendar locations",
+  "status": "requests-defined; responses require acquisition and independent review",
+  "provider": "U.S. Naval Observatory Astronomical Applications Department",
+  "endpoint": "https://aa.usno.navy.mil/api/rstt/oneday",
+  "documentation": "https://aa.usno.navy.mil/data/api.html",
+  "timeZoneHours": 8,
+  "convention": "USNO standard upper-limb sunrise/sunset; not a Hindu middle-limb reference",
+  "dates": [
+    "2026-03-20",
+    "2026-06-21",
+    "2026-12-20",
+    "2024-02-29"
+  ],
+  "locations": [
+    {
+      "id": "perlis",
+      "name": "Perlis",
+      "latitude": 6.4414,
+      "longitude": 100.1986,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "kedah",
+      "name": "Kedah",
+      "latitude": 6.1188,
+      "longitude": 100.3685,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "penang",
+      "name": "Penang",
+      "latitude": 5.4141,
+      "longitude": 100.3288,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "perak",
+      "name": "Perak",
+      "latitude": 4.5975,
+      "longitude": 101.0901,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "selangor",
+      "name": "Selangor",
+      "latitude": 3.0738,
+      "longitude": 101.5183,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "kl",
+      "name": "Kuala Lumpur",
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "putrajaya",
+      "name": "Putrajaya",
+      "latitude": 2.9264,
+      "longitude": 101.6964,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "negeri",
+      "name": "Negeri Sembilan",
+      "latitude": 2.7297,
+      "longitude": 101.9381,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "melaka",
+      "name": "Melaka",
+      "latitude": 2.1896,
+      "longitude": 102.2501,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "johor",
+      "name": "Johor",
+      "latitude": 1.4927,
+      "longitude": 103.7414,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "pahang",
+      "name": "Pahang",
+      "latitude": 3.8077,
+      "longitude": 103.326,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "terengganu",
+      "name": "Terengganu",
+      "latitude": 5.329,
+      "longitude": 103.1375,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "kelantan",
+      "name": "Kelantan",
+      "latitude": 6.1254,
+      "longitude": 102.2386,
+      "timeZone": "Asia/Kuala_Lumpur",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "labuan",
+      "name": "Labuan",
+      "latitude": 5.2831,
+      "longitude": 115.2308,
+      "timeZone": "Asia/Kuching",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "sabah",
+      "name": "Sabah",
+      "latitude": 5.9804,
+      "longitude": 116.0735,
+      "timeZone": "Asia/Kuching",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "sarawak",
+      "name": "Sarawak",
+      "latitude": 1.5533,
+      "longitude": 110.359,
+      "timeZone": "Asia/Kuching",
+      "coordinateStatus": "provisional"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "timeZone": "Asia/Singapore",
+      "coordinateStatus": "provisional"
+    }
+  ],
+  "safeguards": [
+    "All 17 locations mirror the current app registry; coordinates remain provisional representative points, not precision user-location coordinates.",
+    "elevationMeters=0 is a test baseline, not a measured elevation.",
+    "Store exact raw JSON, request URL, API version and retrieval timestamp.",
+    "Do not publish raw provider data until redistribution terms have been checked.",
+    "Do not compare upper-limb output to Hindu middle-limb output as if conventions were identical."
+  ]
+}

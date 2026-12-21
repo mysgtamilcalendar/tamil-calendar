@@ -83,3 +83,75 @@ test("Drik boundary solver remains finite across the supported 1940-2100 date sp
     }
   }
 });
+
+
+test("Drik boundaries cross the expected angular segment in the Swiss Ephemeris self-check", async () => {
+  const swe = await initSwe3();
+  const step = { tithi: 12, nakshatra: 360 / 27, yoga: 360 / 27, karana: 6 };
+  const count = { tithi: 30, nakshatra: 27, yoga: 27, karana: 60 };
+  const angleAt = (jd, key) => {
+    swe.set_sid_mode(swe.SE_SIDM_LAHIRI);
+    const flags = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL;
+    const sun = swe.calc_ut(jd, swe.SE_SUN, flags);
+    const moon = swe.calc_ut(jd, swe.SE_MOON, flags);
+    assert.notEqual(sun.retflag, swe.ERR);
+    assert.notEqual(moon.retflag, swe.ERR);
+    const norm = value => ((value % 360) + 360) % 360;
+    if (key === "nakshatra") return norm(moon.xx[0]);
+    if (key === "yoga") return norm(sun.xx[0] + moon.xx[0]);
+    return norm(moon.xx[0] - sun.xx[0]);
+  };
+  const dates = [[1940, 1, 1], [1984, 10, 31], [2026, 12, 20], [2100, 12, 31]];
+
+  for (const [year, month, day] of dates) {
+    const jd = swe.julday(year, month, day, 12, swe.SE_GREG_CAL);
+    const result = calculateDrikPanchangamBoundaries(swe, jd);
+    for (const key of Object.keys(step)) {
+      const boundary = result.boundaries[key];
+      const before = angleAt(boundary.boundaryJdUt1 - 10 / 86400, key);
+      const after = angleAt(boundary.boundaryJdUt1 + 10 / 86400, key);
+      const beforeIndex = Math.floor(before / step[key]);
+      const afterIndex = Math.floor(after / step[key]);
+      assert.equal(beforeIndex, boundary.currentIndex, `${key} before-boundary index at ${year}-${month}-${day}`);
+      assert.equal(afterIndex, boundary.nextIndex, `${key} after-boundary index at ${year}-${month}-${day}`);
+      assert.equal(afterIndex, (beforeIndex + 1) % count[key]);
+    }
+  }
+});
+
+
+test("Drik nakshatra and yoga transitions remain correctly indexed across 1940-2100 samples", async () => {
+  const swe = await initSwe3();
+  const samples = [
+    [1940, 1, 1], [1955, 6, 15], [1970, 12, 31], [1984, 10, 31],
+    [2000, 1, 1], [2010, 6, 30], [2026, 12, 20], [2040, 2, 29],
+    [2050, 6, 15], [2075, 9, 1], [2100, 12, 31]
+  ];
+  const step = 360 / 27;
+  const norm = value => ((value % 360) + 360) % 360;
+  const angleAt = (jd, key) => {
+    swe.set_sid_mode(swe.SE_SIDM_LAHIRI);
+    const flags = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL;
+    const sun = swe.calc_ut(jd, swe.SE_SUN, flags);
+    const moon = swe.calc_ut(jd, swe.SE_MOON, flags);
+    assert.notEqual(sun.retflag, swe.ERR);
+    assert.notEqual(moon.retflag, swe.ERR);
+    return key === "nakshatra" ? norm(moon.xx[0]) : norm(sun.xx[0] + moon.xx[0]);
+  };
+
+  for (const [year, month, day] of samples) {
+    const jd = swe.julday(year, month, day, 12, swe.SE_GREG_CAL);
+    const result = calculateDrikPanchangamBoundaries(swe, jd);
+    for (const key of ["nakshatra", "yoga"]) {
+      const boundary = result.boundaries[key];
+      const before = angleAt(boundary.boundaryJdUt1 - 2 / 86400, key);
+      const after = angleAt(boundary.boundaryJdUt1 + 2 / 86400, key);
+      const beforeIndex = Math.floor(before / step);
+      const afterIndex = Math.floor(after / step);
+      assert.equal(beforeIndex, boundary.currentIndex, key + " pre-transition index at " + year + "-" + month + "-" + day);
+      assert.equal(afterIndex, boundary.nextIndex, key + " post-transition index at " + year + "-" + month + "-" + day);
+      assert.equal(afterIndex, (beforeIndex + 1) % 27);
+      assert.ok(boundary.secondsUntilBoundary > 0 && boundary.secondsUntilBoundary <= 3 * 86400);
+    }
+  }
+});

@@ -33,3 +33,11 @@ test("calendar year visibility rolls forward correctly in the next year", () => 
   assert.equal(maxYearAt("2027-10-31"), 2027);
   assert.equal(maxYearAt("2027-11-01"), 2028);
 });
+
+
+test("calendar never exposes years beyond the supported 2100 limit", () => {
+  assert.equal(maxYearAt("2100-10-31"), 2100);
+  assert.equal(maxYearAt("2100-11-01"), 2100);
+  assert.equal(maxYearAt("2101-01-01"), 2100);
+  assert.equal(maxYearAt("2101-11-01"), 2100);
+});

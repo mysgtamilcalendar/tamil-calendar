@@ -34,3 +34,4 @@ test("calculates Lahiri sidereal Moon longitude and ayanamsa", async () => {
   assert.ok(Number.isFinite(result.xx[0]));
   assert.ok(result.xx[0] >= 0 && result.xx[0] < 360);
 });
+

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "staging-empty",
+  "description": "Staging envelope for independently sourced Malaysia and Singapore public holidays, Hindu festivals, vrathams and astronomical observances. Empty until records pass source and validation gates.",
+  "sourceRegister": "docs/OBSERVANCE_SOURCE_REGISTER.md",
+  "schema": "docs/OBSERVANCE_EVENT_SCHEMA.md",
+  "events": []
+}

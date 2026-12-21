@@ -100,3 +100,17 @@ The same instructions describe local Rahu Kalam and other timing adjustments by 
 The PDF text search did not identify an explicit ayanamsa name or a precise upper-limb/middle-limb sunrise definition. These remain unresolved. Its statements about the method are the publisher's own description, not an independent proof of astronomical accuracy.
 
 Source: https://kannanpanchangam.com/download/1617/ (English instructions, printed pages 3-5; index identifies Vakya pages 12-35 and Drik pages 48-71).
+
+
+## Preliminary December 2026 Kuala Lumpur timing comparison (21 December 2026)
+
+A public, publisher-hosted Kannan Calendar 2026 PDF search/index result exposes its Kuala Lumpur table for 1 December 2026: sunrise 07:03, sunset 19:00, Rahu Kalam 16:00–17:30 (minute precision). The experimental app's `data/panchang_kl.json` for the same date records sunrise 07:03:29.6, sunset 19:00:48.8 and Rahu Kalam 16:01:29–17:31:08.9. Rounded to the nearest minute, sunrise and sunset match the published table; Rahu Kalam is one minute later at both ends. This is a useful spot-check only, not independent proof of the underlying calculation: the publisher's table is rounded to whole minutes, the exact calculation method and source provenance of the app record have not been independently established, and the 2026 edition is not automatically interchangeable with the 2026–2027 Parabhava edition.
+
+The publisher's 2026 calendar description states that its world-city calendars use each city's local sunrise, sunset and time zone. The separate 2025–2026 and 2026–2027 paired almanac instructions also describe a Kuala Lumpur baseline with local sunrise-difference adjustments. These are edition-specific workflows and should not be conflated. For the app, retain the actual location-specific calculation path unless the product convention is explicitly changed after review; compare each location against the matching Kannan edition and city table where available.
+
+Sources:
+- Kannan Calendar 2026, Kuala Lumpur December table (PDF, indexed page 19): https://kannanpanchangam.com/download/2048/#page=19
+- Kannan Calendar 2026 city-specific methodology: https://kannanpanchangam.com/calendar-2026/
+- Kannan Panchangam 2026–2027 edition archive: https://kannanpanchangam.com/panchangam/
+
+No Panchangam Tithi/Nakshatra/Yoga/Karana event comparison is accepted by this spot-check. Do not use the sunrise/Rahu match to certify the Drik engine or festival dates.

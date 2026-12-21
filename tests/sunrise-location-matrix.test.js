@@ -1,48 +1,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import initSwe3 from "swe3wasm";
+import { LOCATIONS } from "../src/data/locations.js";
 import { calculateSolarEvents } from "../src/astro/sunrise.js";
 
-// Coordinates are copied from the app's current STATE_COORDS table.
-// This verifies calculation behavior at configured points, not coordinate accuracy.
-const locations = [
-  ["Perlis", 6.44, 100.20],
-  ["Kedah", 5.99, 100.47],
-  ["Penang", 5.3655, 100.4602],
-  ["Perak", 4.60, 101.09],
-  ["Selangor", 3.0738, 101.5183],
-  ["Kuala Lumpur", 3.1390, 101.6869],
-  ["Putrajaya", 2.9264, 101.6964],
-  ["Negeri Sembilan", 2.7258, 101.9424],
-  ["Melaka", 2.1896, 102.2501],
-  ["Johor", 1.4927, 103.7414],
-  ["Pahang", 3.8126, 103.3256],
-  ["Terengganu", 5.3117, 103.1324],
-  ["Kelantan", 6.1254, 102.2381],
-  ["Labuan", 5.2831, 115.2308],
-  ["Sabah", 5.9804, 116.0735],
-  ["Sarawak", 1.5533, 110.3592],
-  ["Singapore", 1.3521, 103.8198]
-];
+// Use the same registry as the application so test coordinates and timezones
+// cannot silently drift from the location selector.
+// Elevation is held at 0 m as a test baseline until sourced per-site elevations
+// are available; this is not a claim about actual city elevation.
 const dates = ["2026-03-20", "2026-06-21", "2026-12-20"];
 
-test("all 17 configured calendar locations return ordered solar events in both explicit conventions", async () => {
+test("all configured calendar locations return ordered solar events using application coordinates and IANA timezones", async () => {
   const swe = await initSwe3();
   const failures = [];
 
-  for (const [name, latitude, longitude] of locations) {
+  assert.equal(LOCATIONS.length, 17);
+  assert.ok(LOCATIONS.every(({ latitude, longitude, timeZone }) =>
+    Number.isFinite(latitude) && Number.isFinite(longitude) && typeof timeZone === "string" && timeZone.length > 0
+  ));
+  assert.equal(LOCATIONS.find(({ id }) => id === "singapore")?.timeZone, "Asia/Singapore");
+  for (const id of ["labuan", "sabah", "sarawak"]) {
+    assert.equal(LOCATIONS.find((location) => location.id === id)?.timeZone, "Asia/Kuching");
+  }
+
+  for (const { nameEn, latitude, longitude, timeZone } of LOCATIONS) {
     for (const date of dates) {
       const result = calculateSolarEvents(swe, date, {
         latitude,
         longitude,
         elevationMeters: 0,
-        timeZone: "Asia/Kuala_Lumpur"
+        timeZone
       });
 
       const upper = result.astronomicalUpperLimb;
       const middle = result.hinduMiddleLimb;
       if (!upper.sunrise || !upper.sunset || !middle.sunrise || !middle.sunset) {
-        failures.push(`${name} ${date}: missing event`);
+        failures.push(`${nameEn} ${date}: missing event`);
         continue;
       }
 
@@ -50,9 +43,9 @@ test("all 17 configured calendar locations return ordered solar events in both e
         ["astronomicalUpperLimb", upper],
         ["hinduMiddleLimb", middle]
       ]) {
-        assert.equal(events.sunrise.localDate, date, `${name} ${date} ${convention} sunrise local date`);
-        assert.equal(events.sunset.localDate, date, `${name} ${date} ${convention} sunset local date`);
-        assert.ok(events.sunrise.jdUt1 < events.sunset.jdUt1, `${name} ${date} ${convention} event order`);
+        assert.equal(events.sunrise.localDate, date, `${nameEn} ${date} ${convention} sunrise local date (${timeZone})`);
+        assert.equal(events.sunset.localDate, date, `${nameEn} ${date} ${convention} sunset local date (${timeZone})`);
+        assert.ok(events.sunrise.jdUt1 < events.sunset.jdUt1, `${nameEn} ${date} ${convention} event order`);
       }
 
       assert.ok(upper.sunrise.jdUt1 < middle.sunrise.jdUt1);
