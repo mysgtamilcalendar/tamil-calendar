@@ -4,7 +4,8 @@ import {
   gregorianDateToJulianDay,
   parseCsvLine,
   parseHorizonsObserverResponse,
-  SAMPLE_DATES
+  SAMPLE_DATES,
+  acquireHorizonsReferences
 } from "../scripts/acquire-jpl-horizons-reference.mjs";
 
 test("Gregorian calendar dates convert to known Julian Day numbers", () => {
@@ -60,4 +61,29 @@ test("JPL reference matrix covers every year from 1940 to 2100 and leap days", (
   assert.ok(SAMPLE_DATES.includes("2040-02-29"));
   assert.ok(!SAMPLE_DATES.includes("2100-02-29"));
   assert.equal(new Set(SAMPLE_DATES).size, SAMPLE_DATES.length);
+});
+
+
+test("JPL acquisition batches discrete dates and preserves all rows", async () => {
+  const calls = [];
+  const result = await acquireHorizonsReferences({
+    dates: ["2000-01-01", "2001-01-01", "2002-01-01"],
+    targets: [{ id: "10", name: "Sun" }],
+    chunkSize: 2,
+    requestDelayMs: 0,
+    fetchImpl: async url => {
+      calls.push(url);
+      const params = new URL(url).searchParams;
+      const requested = [...params.get("TLIST").matchAll(/'([^']+)'/g)].map(match => Number(match[1]));
+      const lines = requested.map((jd, index) =>
+        jd.toFixed(9) + ", , , " + (280 + index) + ", 0.0001,"
+      );
+      return { ok: true, text: async () => ["header", "$$SOE", ...lines, "$$EOE"].join("\n") };
+    }
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(result.captures[0].rows.length, 3);
+  assert.deepEqual(result.captures[0].rows.map(row => row.date), [
+    "2000-01-01", "2001-01-01", "2002-01-01"
+  ]);
 });
