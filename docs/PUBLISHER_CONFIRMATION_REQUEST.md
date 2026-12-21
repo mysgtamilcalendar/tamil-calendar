@@ -31,3 +31,6 @@ MY & SG CALENDAR Development Team
 
 9. **Tamil solar month boundary:** Which solar-month start rule is used in the current Malaysia/Singapore edition? Does it follow the historical Tamil sunset rule (same civil date when Sankranti is before sunset, following date when after sunset), or another rule? Please confirm the exact handling of an ingress before sunrise, after sunrise but before sunset, and after sunset.
 10. **Samvatsara and era years:** Which 60-year cycle and anchor are used for the southern Samvatsara names, and are there any regional exceptions or expunged years? What are the exact start-date rules for Shaka and Vikrama Samvat in this edition?
+
+
+11. **Amanta/Purnimanta:** Please confirm the rule used to name Amanta and Purnimanta months, including Adhika masa (no Sankranti in a lunation) and Kshaya masa (more than one Sankranti in a lunation). Please also confirm whether month changes are assigned at local sunrise and whether the rules differ between Vakya and Drik.
