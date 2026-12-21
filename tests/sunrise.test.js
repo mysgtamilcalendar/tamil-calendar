@@ -78,7 +78,7 @@ test("calculates local Moon rise and set events without substituting solar event
     if (event !== null) {
       assert.ok(Number.isFinite(event.jdUt1));
       assert.match(event.localDate, /^2026-12-2[01]$/);
-      assert.match(event.localTime, /^\\d{2}:\\d{2}:\\d{2}$/);
+      assert.match(event.localTime, /^\d{2}:\d{2}:\d{2}$/);
     }
   }
   assert.ok(result.moonrise !== undefined);
