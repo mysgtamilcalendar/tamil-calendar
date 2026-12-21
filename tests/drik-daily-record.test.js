@@ -33,6 +33,8 @@ test("partial Drik daily record maps sunrise-day intervals and local weekday", a
   assert.ok(record.samvatsara);
   assert.ok(record.samvat);
   assert.ok(record.shaka);
+  assert.ok(record.tamilSolarMonth);
+  assert.ok(record.previousSankrantiJdUt1 < record.nextSankrantiJdUt1);
   assert.ok(record.omittedFields.includes("samvatsara"));
 });
 
