@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import initSwe3 from "swe3wasm";
 import { calculateDrikAngularIntervals } from "../src/astro/drik-intervals.js";
 
-test("Drik interval expansion returns contiguous sunrise-to-sunrise elements", async () => {
+test("Drik interval expansion returns contiguous sunrise-to-sunrise elements with English names", async () => {
   const swe = await initSwe3();
   const start = swe.julday(2026, 12, 20, 23.0, swe.SE_GREG_CAL);
   const end = swe.julday(2026, 12, 21, 23.0, swe.SE_GREG_CAL);
@@ -23,6 +23,7 @@ test("Drik interval expansion returns contiguous sunrise-to-sunrise elements", a
       const item = intervals[i];
       assert.ok(item.indexZeroBased >= 0 && item.indexZeroBased < maxIndex);
       assert.equal(item.segmentNumber, item.indexZeroBased + 1);
+      assert.ok(typeof item.nameEn === "string" && item.nameEn.length > 0);
       assert.ok(item.endJdUt1 > item.startJdUt1);
       assert.ok(Number.isFinite(Date.parse(item.startUtc)));
       assert.ok(Number.isFinite(Date.parse(item.endUtc)));
