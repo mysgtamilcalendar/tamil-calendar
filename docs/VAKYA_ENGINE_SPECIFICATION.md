@@ -49,7 +49,7 @@ The introduction's comparison tables report the Vākyakaraṇa values:
 - Lunar apogee cycles: 488,122.6.
 - Lunar node cycles: 232,307.7.
 
-The same edition records the solar and lunar epicycle parameters and describes the mean-to-true correction approach. These values are research notes only: the implementation must transcribe the actual verses, units, epochs, signs and interpolation rules rather than relying on this summary table alone.
+The same edition records the solar and lunar epicycle parameters and describes the mean-to-true correction approach. Table I's sidereal periods and Table II's Mahāyuga cycle ratios are preserved as separate source values in code because their displayed rounded values are not perfectly self-consistent. For example, the Table I lunar sidereal month is 27.321679 days, while dividing the Table II Mahāyuga days by its 57,753,315 lunar revolutions yields about 27.321756 days. The implementation must not silently reconcile or overwrite this difference; the selected source rule must be established from the verses and worked examples. These values are research notes only: the implementation must transcribe the actual verses, units, epochs, signs and interpolation rules rather than relying on this summary table alone.
 
 ## Important source cautions
 
