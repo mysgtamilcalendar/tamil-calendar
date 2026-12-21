@@ -220,13 +220,13 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     metric,
     buildMetricSegments(swe, metric, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions)
   ]));
-  const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1);
   const lunarEvents = calculateLunarEventsBetween(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, location, solarOptions
   );
   const dayPeriods = localizeDayPeriods(swe, calculateDayPeriods(
     date, sunrise.jdUt1, sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
+  const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1, dayPeriods.pradosha);
   const solarMonth = calculateDrikSolarMonth(swe, date, location, {
     ...solarOptions,
     sunriseConvention,
