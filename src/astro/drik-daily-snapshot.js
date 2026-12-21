@@ -3,6 +3,7 @@
 // Panchangam record and not a production data-file generator.
 import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
 import { calculateDrikAngularIntervals } from "./drik-intervals.js";
+import { getDrikElementNameEn, getDrikElementNameTa } from "./drik-names.js";
 import { calculateSolarEvents } from "./sunrise.js";
 
 function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
@@ -37,11 +38,13 @@ function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
   };
 }
 
-function summarizeBoundary(swe, boundary, timeZone) {
+function summarizeBoundary(swe, key, boundary, timeZone) {
   const local = formatLocalDateTimeFromJdUt1(swe, boundary.boundaryJdUt1, timeZone);
   return {
     currentIndexZeroBased: boundary.currentIndex,
     currentSegmentNumber: boundary.currentIndex + 1,
+    nameEn: getDrikElementNameEn(key, boundary.currentIndex),
+    nameTa: getDrikElementNameTa(key, boundary.currentIndex),
     nextIndexZeroBased: boundary.nextIndex,
     nextSegmentNumber: boundary.nextIndex + 1,
     angleAtSnapshotDegrees: boundary.startAngle,
@@ -144,10 +147,10 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     sunset: { jdUt1: sunset.jdUt1, utc: sunsetLocal.utc, local: sunsetLocal.localDateTime },
     nextSunrise: { jdUt1: nextSunrise.jdUt1, utc: nextSunriseLocal.utc, local: nextSunriseLocal.localDateTime },
     angularSegmentsAtSunrise: {
-      tithi: summarizeBoundary(swe, drik.boundaries.tithi, location.timeZone),
-      nakshatra: summarizeBoundary(swe, drik.boundaries.nakshatra, location.timeZone),
-      yoga: summarizeBoundary(swe, drik.boundaries.yoga, location.timeZone),
-      karana: summarizeBoundary(swe, drik.boundaries.karana, location.timeZone)
+      tithi: summarizeBoundary(swe, "tithi", drik.boundaries.tithi, location.timeZone),
+      nakshatra: summarizeBoundary(swe, "nakshatra", drik.boundaries.nakshatra, location.timeZone),
+      yoga: summarizeBoundary(swe, "yoga", drik.boundaries.yoga, location.timeZone),
+      karana: summarizeBoundary(swe, "karana", drik.boundaries.karana, location.timeZone)
     },
     angularIntervals: Object.fromEntries(
       Object.entries(intervalResult.intervals)
