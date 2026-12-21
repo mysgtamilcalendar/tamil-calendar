@@ -5,6 +5,7 @@ import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
 import { calculateDrikAngularIntervals } from "./drik-intervals.js";
 import { getDrikElementNameEn, getDrikElementNameTa } from "./drik-names.js";
 import { calculateSolarEvents } from "./sunrise.js";
+import { calculateMoonEvents } from "./moon-events.js";
 
 function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
   const utc = swe.jdut1_to_utc(jdUt1, swe.SE_GREG_CAL);
@@ -102,6 +103,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
   const solar = calculateSolarEvents(swe, date, solarLocation, solarOptions);
   const nextDate = nextGregorianDate(date);
   const nextSolar = calculateSolarEvents(swe, nextDate, solarLocation, solarOptions);
+  const moon = calculateMoonEvents(swe, date, solarLocation, options.moonOptions ?? solarOptions);
   const sunrise = solar.astronomicalUpperLimb.sunrise;
   const sunset = solar.astronomicalUpperLimb.sunset;
   const nextSunrise = nextSolar.astronomicalUpperLimb.sunrise;
@@ -145,6 +147,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     },
     sunrise: { jdUt1: sunrise.jdUt1, utc: sunriseLocal.utc, local: sunriseLocal.localDateTime },
     sunset: { jdUt1: sunset.jdUt1, utc: sunsetLocal.utc, local: sunsetLocal.localDateTime },
+    moonrise: moon.moonrise,
+    moonset: moon.moonset,
     nextSunrise: { jdUt1: nextSunrise.jdUt1, utc: nextSunriseLocal.utc, local: nextSunriseLocal.localDateTime },
     angularSegmentsAtSunrise: {
       tithi: summarizeBoundary(swe, "tithi", drik.boundaries.tithi, location.timeZone),
@@ -161,7 +165,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
       "Experimental diagnostic only; not a complete Panchangam record.",
       "Segment indices are zero-based and no display names are assigned.",
       "No festival, vratham, Muhurtham or observance date is inferred.",
-      "Sunrise convention and location coordinates remain subject to release review."
+      "Sunrise convention and location coordinates remain subject to release review.",
+      "Moonrise and moonset use apparent upper-limb/refraction settings and require independent validation."
     ]
   };
 }
