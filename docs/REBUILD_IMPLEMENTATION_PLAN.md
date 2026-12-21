@@ -216,3 +216,21 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Core tests passed on the same repository head: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50576939980.
 - The latest GitHub Pages deployment for this exact head is still queued at the time of this update: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50576938917. Confirm its final result before calling the current head deployed.
 - Horoscope content audit confirms the current daily Rasi feature is deterministic bilingual template-based content, not live AI. A secure server-side AI endpoint remains a separate future integration requiring a publisher-approved provider/account and secret management.
+
+### Progress update — 21 December 2026 (lunar events and Drik sunrise-day diagnostic)
+
+- Added an isolated Moonrise/Moonset calculator to `src/astro/sunrise.js`. It calls Swiss Ephemeris rise/set with the Moon body and reports apparent upper-limb events with atmospheric refraction. A missing event is represented as null; solar events are never substituted.
+- Added validation tests for local lunar event output and invalid date/atmospheric inputs.
+- Added `src/astro/drik-daily-diagnostic.js`, which segments a local sunrise-to-next-sunrise day into Tithi, Nakshatra, Yoga and Karana intervals. It requires an explicit sunrise convention and records local ISO timestamps with offsets.
+- The diagnostic uses a 30-minute scan to detect index changes and bisects each detected transition to the configured tolerance. It is explicitly labelled experimental and is not connected to production UI or JSON data.
+- Added Penang daily diagnostic tests for complete contiguous intervals, valid indices, explicit sunrise convention and invalid input handling.
+- GitHub Actions Calendar core tests passed on commit `f94a0970ea608c59992eedba759b482ec980e60f`: 52 tests passed, 0 failed. Run: https://github.com/mysgcalendar/tamil-calendar/actions/runs/50808001588
+- Draft PR #4 was closed as superseded because these changes were ported directly to `main`, consistent with the requested workflow.
+- These tests establish internal execution and interval consistency only. They do not validate the chosen sunrise convention against the publisher's edition, certify Panchangam accuracy against licensed almanac tables, or authorize production integration.
+
+### Remaining next steps after this increment
+
+1. Extend the daily diagnostic to include lunar rise/set events and validate sunrise-day assignment at dates where moonrise or moonset crosses local midnight.
+2. Add multi-location and multi-season Drik daily diagnostic tests for all 17 configured locations.
+3. Obtain publisher-confirmed calculation conventions and written reference-use permissions; continue to keep Traditional Vakya separate and unimplemented until its rules are verified.
+4. Continue dense JPL/reference comparisons and Swiss Ephemeris licence review before any production engine switch.
