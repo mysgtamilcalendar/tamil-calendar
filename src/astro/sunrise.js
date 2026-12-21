@@ -110,12 +110,12 @@ function validateLocation(location) {
   return { latitude, longitude, elevationMeters, timeZone };
 }
 
-function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere) {
+function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere, body = swe.SE_SUN) {
   const hinduMiddleLimb = convention === "hinduMiddleLimb";
   const flags = eventFlag | (hinduMiddleLimb ? swe.SE_BIT_HINDU_RISING : 0);
   const result = swe.rise_trans(
     jdStartUt1,
-    swe.SE_SUN,
+    body,
     "",
     swe.SEFLG_SWIEPH,
     flags,
@@ -196,10 +196,10 @@ export function calculateLunarEvents(swe, date, inputLocation, options = {}) {
   const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
   const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
   const moonrise = findSolarEvent(
-    swe, jdStartUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere
+    swe, jdStartUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
   );
   const moonset = findSolarEvent(
-    swe, jdStartUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere
+    swe, jdStartUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
   );
   return {
     date,
