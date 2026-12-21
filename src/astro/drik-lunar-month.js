@@ -9,10 +9,24 @@ const MONTHS = Object.freeze([
   "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"
 ]);
 // Solar-month pairs: Meena/Mesha, Vrishabha/Mithuna, ...
-const RITUS_BY_SOLAR_SIGN = Object.freeze([
+export const RITUS_BY_SOLAR_SIGN = Object.freeze([
   "Vasanta", "Grishma", "Grishma", "Varsha", "Varsha", "Sharad",
   "Sharad", "Hemanta", "Hemanta", "Shishira", "Shishira", "Vasanta"
 ]);
+
+export function rituForSolarSign(signIndex) {
+  if (!Number.isInteger(signIndex) || signIndex < 0 || signIndex > 11) {
+    throw new RangeError("solar sign index must be between 0 and 11");
+  }
+  return RITUS_BY_SOLAR_SIGN[signIndex];
+}
+
+export function ayanaForSolarSign(signIndex) {
+  if (!Number.isInteger(signIndex) || signIndex < 0 || signIndex > 11) {
+    throw new RangeError("solar sign index must be between 0 and 11");
+  }
+  return signIndex >= 9 || signIndex <= 2 ? "Uttarayana" : "Dakshinayana";
+}
 
 function siderealPositions(swe, jdUt1, ayanamsa) {
   swe.set_sid_mode(ayanamsa);
@@ -112,9 +126,8 @@ export function calculateDrikLunarMonth(swe, jdUt1, options = {}) {
   const paksha = tithiIndex < 15 ? "Shukla" : "Krishna";
   const purnimantaIndex = paksha === "Krishna" ? (amantaIndex + 1) % 12 : amantaIndex;
   const solarSignAtSunrise = Math.floor(current.sun / 30);
-  const ritu = RITUS_BY_SOLAR_SIGN[solarSignAtSunrise];
-  const ayana = solarSignAtSunrise >= 9 || solarSignAtSunrise <= 2
-    ? "Uttarayana" : "Dakshinayana";
+  const ritu = rituForSolarSign(solarSignAtSunrise);
+  const ayana = ayanaForSolarSign(solarSignAtSunrise);
 
   return {
     standard: "Drik Ganita",
