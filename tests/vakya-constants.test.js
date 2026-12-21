@@ -40,5 +40,5 @@ test("Vakya correction constants and source metadata are explicit", () => {
   assert.equal(VAKYA_SUN_MAX_EQUATION_ARCMINUTES, 129);
   assert.equal(VAKYA_MOON_MAX_EQUATION_ARCMINUTES, 301);
   assert.equal(VAKYA_CONSTANTS_SOURCE.year, 1962);
-  assert.ok(VAKYA_CONSTANTS_SOURCE.sourceUrl.includes("Vakyakarana"));
+  assert.ok(VAKYA_CONSTANTS_SOURCE.sourceUrl.includes("VakyaKarana"));
 });
