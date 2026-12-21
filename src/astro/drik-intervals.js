@@ -1,7 +1,9 @@
 // Experimental interval expansion for Drik angular Panchangam elements.
 // The result is a sequence of angular segments between two supplied instants.
-// It does not assign traditional observance dates or display-language names.
+// English labels follow the project's current transliteration table; Tamil
+// labels and observance-date rules remain separate review tasks.
 import { calculateDrikPanchangamBoundaries } from "./drik-panchangam.js";
+import { getDrikElementNameEn } from "./drik-names.js";
 
 const SEGMENT_COUNTS = Object.freeze({ tithi: 30, nakshatra: 27, yoga: 27, karana: 60 });
 const SAMPLE_EPSILON_DAYS = 0.05 / 86400;
@@ -16,7 +18,6 @@ function toUtcIso(swe, jdUt1) {
 }
 
 function buildElementIntervals(swe, startJdUt1, endJdUt1, key, options) {
-  const count = SEGMENT_COUNTS[key];
   const intervals = [];
   let intervalStart = startJdUt1;
   let probe = startJdUt1;
@@ -37,6 +38,7 @@ function buildElementIntervals(swe, startJdUt1, endJdUt1, key, options) {
     intervals.push({
       indexZeroBased: currentIndex,
       segmentNumber: currentIndex + 1,
+      nameEn: getDrikElementNameEn(key, currentIndex),
       startJdUt1: intervalStart,
       endJdUt1: intervalEnd,
       startUtc: toUtcIso(swe, intervalStart),
