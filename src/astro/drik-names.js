@@ -23,6 +23,25 @@ export const DRIK_NAKSHATRA_NAMES_EN = Object.freeze([
   "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
 ]);
 
+// Tamil spellings are aligned to the app's Tamil calendar terminology review.
+// These are labels only, not Panchangam calculation or observance rules.
+export const DRIK_TITHI_NAMES_TA = Object.freeze([
+  "பிரதமை", "த்விதியை", "திரிதியை", "சதுர்த்தி", "பஞ்சமி",
+  "சஷ்டி", "சப்தமி", "அஷ்டமி", "நவமி", "தசமி",
+  "ஏகாதசி", "த்வாதசி", "திரயோதசி", "சதுர்தசி", "பௌர்ணமி",
+  "பிரதமை", "த்விதியை", "திரிதியை", "சதுர்த்தி", "பஞ்சமி",
+  "சஷ்டி", "சப்தமி", "அஷ்டமி", "நவமி", "தசமி",
+  "ஏகாதசி", "த்வாதசி", "திரயோதசி", "சதுர்தசி", "அமாவாசை"
+]);
+
+export const DRIK_NAKSHATRA_NAMES_TA = Object.freeze([
+  "அசுவினி", "பரணி", "கார்த்திகை", "ரோகிணி", "மிருகசீரிடம்", "திருவாதிரை",
+  "புனர்பூசம்", "பூசம்", "ஆயில்யம்", "மகம்", "பூரம்", "உத்திரம்",
+  "அத்தம்", "சித்திரை", "சுவாதி", "விசாகம்", "அனுஷம்", "கேட்டை",
+  "மூலம்", "பூராடம்", "உத்திராடம்", "திருவோணம்", "அவிட்டம்", "சதயம்",
+  "பூரட்டாதி", "உத்திரட்டாதி", "ரேவதி"
+]);
+
 export const DRIK_YOGA_NAMES_EN = Object.freeze([
   "Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda",
   "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata",
@@ -35,6 +54,16 @@ const NAME_TABLES = Object.freeze({
   nakshatra: DRIK_NAKSHATRA_NAMES_EN,
   yoga: DRIK_YOGA_NAMES_EN
 });
+
+export function getDrikElementNameTa(key, indexZeroBased) {
+  if (!Number.isInteger(indexZeroBased)) throw new TypeError("segment index must be an integer");
+  const names = { tithi: DRIK_TITHI_NAMES_TA, nakshatra: DRIK_NAKSHATRA_NAMES_TA }[key];
+  if (!names) return null;
+  if (indexZeroBased < 0 || indexZeroBased >= names.length) {
+    throw new RangeError(`${key} index is out of range`);
+  }
+  return names[indexZeroBased];
+}
 
 export function getDrikElementNameEn(key, indexZeroBased) {
   if (!Number.isInteger(indexZeroBased)) throw new TypeError("segment index must be an integer");
