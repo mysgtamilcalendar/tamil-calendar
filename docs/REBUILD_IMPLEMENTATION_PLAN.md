@@ -332,3 +332,14 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 The solar-month implementation was corrected after inspecting Article 28 of Sewell and Dikshit's *The Indian Calendar* (1896), held in the Government of India's Archaeological Survey of India library. It documents the Tamil rule: if Sankranti occurs after sunrise but before sunset, the month is assigned to that same civil date; if it occurs after sunset, the month begins the following date. This differs from the earlier experimental "first sunrise after ingress" assumption.
 
 The implementation now determines the sign at the selected local sunset and applies this Tamil sunset cutoff. The publisher must still confirm that this historical Tamil rule is the exact rule used in the current Malaysian/Singapore Kannan edition. Source: https://ignca.gov.in/Asi_data/34958.pdf (Article 28, printed pages 12-13).
+
+
+### Progress update — 21 December 2026 (Tamil sunset rule and lunar months)
+
+- Corrected the experimental solar-month boundary to the documented Tamil sunset rule from *The Indian Calendar* (1896): same civil date if Sankranti is before sunset; following civil date if after sunset.
+- Added tests for both branches. The after-sunset case is covered by a 2026 Libra ingress that occurs after local sunset; the month starts on the next civil date.
+- Added `src/astro/drik-lunar-months.js` for experimental Amanta/Purnimanta names using Sankranti within new-moon-to-new-moon lunations.
+- Added Adhika detection when no Sankranti occurs in a lunation; Kshaya cases are flagged with no guessed month name.
+- Compared selected December 2026 Kuala Lumpur month labels with the current app dataset and added an Adhika Shravana 2023 test.
+- GitHub Actions passed on commit `51e4d92fe2880f9967c607ee74296b172c746d25`: 70 tests passed, 0 failed. Temporary ingress-scan test was removed.
+- Both month engines remain experimental. Current Kannan publisher rules and data-use permission still require written confirmation; no production JSON was modified.
