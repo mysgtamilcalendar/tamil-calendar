@@ -21,6 +21,8 @@ test("Drik daily snapshot samples all four angular segments at local sunrise and
     const segment = result.angularSegmentsAtSunrise[key];
     assert.ok(segment.currentIndexZeroBased >= 0 && segment.currentIndexZeroBased < count);
     assert.equal(segment.currentSegmentNumber, segment.currentIndexZeroBased + 1);
+    assert.ok(segment.nameEn);
+    if (key === "tithi" || key === "nakshatra") assert.ok(segment.nameTa);
     assert.equal(segment.nextIndexZeroBased, (segment.currentIndexZeroBased + 1) % count);
     assert.ok(segment.secondsUntilNextBoundary > 0);
     assert.ok(segment.secondsUntilNextBoundary < 3 * 86400);
