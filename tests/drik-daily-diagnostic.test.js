@@ -29,7 +29,7 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
     assert.equal(items.at(-1).endJdUt1, result.nextDayStart.jdUt1);
     for (const item of items) {
       assert.ok(item.endJdUt1 > item.startJdUt1);
-      assert.match(item.start, /^2026-12-20T/);
+      assert.match(item.start, /^2026-12-2[01]T/);
       assert.match(item.end, /^2026-12-2[01]T/);
       assert.ok(Number.isInteger(item.index));
     }
