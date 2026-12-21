@@ -95,21 +95,48 @@ export async function acquireHorizonsReferences(options = {}) {
   const dates = options.dates ?? SAMPLE_DATES;
   const fetchImpl = options.fetchImpl ?? fetch;
   const targets = options.targets ?? [{ id: "10", name: "Sun" }, { id: "301", name: "Moon" }];
-  const julianDates = dates.map(date => gregorianDateToJulianDay(date, 12));
   const captures = [];
+  const chunkSize = options.chunkSize ?? 40;
+  const batches = [];
+  for (let index = 0; index < dates.length; index += chunkSize) {
+    batches.push(dates.slice(index, index + chunkSize));
+  }
 
   for (const target of targets) {
-    const url = makeQuery(target.id, julianDates);
-    const response = await fetchImpl(url, { headers: { "User-Agent": "MY-SG-CALENDAR-reference-validation/1.0" } });
-    if (!response.ok) throw new Error(`Horizons HTTP ${response.status} for ${target.name}`);
-    const rawText = await response.text();
-    const rows = parseHorizonsObserverResponse(rawText, target.id, dates.length);
-    captures.push({
-      target,
-      requestUrl: url,
-      rows: rows.map((row, index) => ({ date: dates[index], inputTimeTT: "12:00:00", inputJulianDayTT: julianDates[index], ...row })),
-      rawResponse: rawText
-    });
+    const requestUrls = [];
+    const rawResponses = [];
+    const rows = [];
+    for (const batchDates of batches) {
+      const julianDates = batchDates.map(date => gregorianDateToJulianDay(date, 12));
+      const url = makeQuery(target.id, julianDates);
+      requestUrls.push(url);
+      let response;
+      let lastError;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          response = await fetchImpl(url, { headers: { "User-Agent": "MY-SG-CALENDAR-reference-validation/1.0" } });
+          if (response.ok) break;
+          lastError = new Error("Horizons HTTP " + response.status + " for " + target.name);
+          if (![429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+        } catch (error) {
+          lastError = error;
+          if (attempt === 3) throw lastError;
+        }
+        if (attempt < 3) await new Promise(resolveDelay => setTimeout(resolveDelay, 1000 * (attempt + 1)));
+      }
+      if (!response || !response.ok) throw lastError || new Error("Horizons request failed for " + target.name);
+      const rawText = await response.text();
+      const batchRows = parseHorizonsObserverResponse(rawText, target.id, batchDates.length);
+      rows.push(...batchRows.map((row, index) => ({
+        date: batchDates[index],
+        inputTimeTT: "12:00:00",
+        inputJulianDayTT: julianDates[index],
+        ...row
+      })));
+      rawResponses.push(rawText);
+      await new Promise(resolveDelay => setTimeout(resolveDelay, 250));
+    }
+    captures.push({ target, requestUrls, rows, rawResponses });
   }
 
   return {
