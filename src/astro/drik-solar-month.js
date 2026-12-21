@@ -13,6 +13,28 @@ const SIDEREAL_SIGNS = [
   "Mesha", "Rishabha", "Mithuna", "Karka", "Simha", "Kanya",
   "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"
 ];
+const SAMVATSARA_NAMES = [
+  "Prabhava", "Vibhava", "Shukla", "Pramodoota", "Prajothpatti",
+  "Aangirasa", "Srimukha", "Bhava", "Yuva", "Dhata",
+  "Eshwara", "Bahudhanya", "Pramathi", "Vikrama", "Vrisha",
+  "Chitrabhanu", "Svabhanu", "Tarana", "Parthiva", "Vyaya",
+  "Sarvajit", "Sarvadhari", "Virodhi", "Vikriti", "Khara",
+  "Nandana", "Vijaya", "Jaya", "Manmatha", "Durmukhi",
+  "Hevilambi", "Vilambi", "Vikari", "Sharvari", "Plava",
+  "Shubhakrit", "Shobhakrit", "Krodhi", "Vishvavasu", "Parabhava",
+  "Plavanga", "Kilaka", "Saumya", "Sadharana", "Virodhikrit",
+  "Paridhavi", "Pramadi", "Ananda", "Rakshasa", "Anala",
+  "Pingala", "Kalayukti", "Siddharthi", "Raudri", "Durmati",
+  "Dundubhi", "Rudhirodgari", "Raktakshi", "Krodhana", "Akshaya"
+];
+const RITU_BY_SIGN = [
+  "Vasantha", "Vasantha",
+  "Grishma", "Grishma",
+  "Varsha", "Varsha",
+  "Sharad", "Sharad",
+  "Hemanta", "Hemanta",
+  "Shishira", "Shishira"
+];
 
 function readSiderealSunLongitude(swe, jdUt1, ayanamsa) {
   swe.set_sid_mode(ayanamsa);
@@ -104,6 +126,13 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
   const monthStartSunrise = monthStartEvents[sunriseConvention].sunrise;
   if (!monthStartSunrise) throw new Error("Could not determine sunrise on the Tamil month start date");
 
+  const [gregorianYear, gregorianMonth] = date.split("-").slice(0, 2).map(Number);
+  const tamilYearStartGregorianYear = gregorianYear - (
+    gregorianMonth < 4 || (gregorianMonth === 4 && signIndex === 11) ? 1 : 0
+  );
+  const samvatsaraIndex = ((tamilYearStartGregorianYear - 1987) % 60 + 60) % 60;
+  const ayana = [9, 10, 11, 0, 1, 2].includes(signIndex) ? "Uttarayana" : "Dakshinayana";
+
   return {
     status: "experimental-drik-solar-month-not-production-data",
     standard: "Drik Ganita Souramana",
@@ -114,6 +143,11 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
     signIndex,
     signName: SIDEREAL_SIGNS[signIndex],
     tamilMonth: TAMIL_MONTHS[signIndex],
+    samvatsara: SAMVATSARA_NAMES[samvatsaraIndex],
+    samvatsaraIndex,
+    tamilYearStartGregorianYear,
+    ritu: RITU_BY_SIGN[signIndex],
+    ayana,
     sunSiderealLongitude: readSiderealSunLongitude(swe, sunrise.jdUt1, ayanamsa),
     ingressJdUt1,
     ingressLocal,
