@@ -82,6 +82,9 @@ export function buildDrikDailyRecord(snapshot) {
     samvatsara: snapshot.lunisolarYear?.samvatsara ?? null,
     samvat: snapshot.lunisolarYear?.vikramSamvat ?? null,
     shaka: snapshot.lunisolarYear?.shakaSamvat ?? null,
+    tamilSolarMonth: snapshot.tamilSolarMonth?.tamilMonth ?? null,
+    previousSankrantiJdUt1: snapshot.tamilSolarMonth?.previousSankrantiJdUt1 ?? null,
+    nextSankrantiJdUt1: snapshot.tamilSolarMonth?.nextSankrantiJdUt1 ?? null,
     tithi,
     nakshatra,
     yoga,
@@ -93,7 +96,7 @@ export function buildDrikDailyRecord(snapshot) {
       "Experimental partial record; not a production Panchangam record.",
       "Paksha is assigned from the Tithi active at local sunrise.",
       "Lunar month, Ritu and Ayana are experimental and require independent validation.",
-      "Year names are experimental and require independent validation; observances and auspicious-time calculations are not included.",
+      "Lunisolar year and Tamil solar month are experimental and require independent validation; observances and auspicious-time calculations are not included.",
       "Tamil Yoga and Karana labels are pending terminology review."
     ]
   };
