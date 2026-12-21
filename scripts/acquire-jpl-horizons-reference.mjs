@@ -57,6 +57,7 @@ export function parseHorizonsObserverResponse(rawText, target, expectedCount) {
   }
   return rows.map((line, index) => {
     const columns = parseCsvLine(line);
+    while (columns.length && columns.at(-1) === "") columns.pop();
     if (columns.length < 3) throw new Error(`Horizons row ${index + 1} for target ${target} has too few columns`);
     const longitude = Number(columns.at(-2));
     const latitude = Number(columns.at(-1));
