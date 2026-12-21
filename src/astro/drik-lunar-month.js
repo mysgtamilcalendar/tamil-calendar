@@ -8,8 +8,10 @@ const MONTHS = Object.freeze([
   "Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada",
   "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"
 ]);
-const RITUS = Object.freeze([
-  "Vasanta", "Grishma", "Varsha", "Sharad", "Hemanta", "Shishira"
+// Solar-month pairs: Meena/Mesha, Vrishabha/Mithuna, ...
+const RITUS_BY_SOLAR_SIGN = Object.freeze([
+  "Vasanta", "Grishma", "Grishma", "Varsha", "Varsha", "Sharad",
+  "Sharad", "Hemanta", "Hemanta", "Shishira", "Shishira", "Vasanta"
 ]);
 
 function siderealPositions(swe, jdUt1, ayanamsa) {
@@ -110,7 +112,7 @@ export function calculateDrikLunarMonth(swe, jdUt1, options = {}) {
   const paksha = tithiIndex < 15 ? "Shukla" : "Krishna";
   const purnimantaIndex = paksha === "Krishna" ? (amantaIndex + 1) % 12 : amantaIndex;
   const solarSignAtSunrise = Math.floor(current.sun / 30);
-  const rituIndex = Math.floor(solarSignAtSunrise / 2);
+  const ritu = RITUS_BY_SOLAR_SIGN[solarSignAtSunrise];
   const ayana = solarSignAtSunrise >= 9 || solarSignAtSunrise <= 2
     ? "Uttarayana" : "Dakshinayana";
 
@@ -133,7 +135,7 @@ export function calculateDrikLunarMonth(swe, jdUt1, options = {}) {
       monthIndexZeroBased: purnimantaIndex
     },
     solarSignAtSunriseIndexZeroBased: solarSignAtSunrise,
-    ritu: RITUS[rituIndex],
+    ritu,
     ayana,
     solarIngressCountInLunation: ingresses.length,
     adhikaMasa: adhika,
