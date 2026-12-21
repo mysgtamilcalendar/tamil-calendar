@@ -8,7 +8,7 @@ import {
 
 test("Gregorian calendar dates convert to known Julian Day numbers", () => {
   assert.equal(gregorianDateToJulianDay("2000-01-01", 12), 2451545);
-  assert.equal(gregorianDateToJulianDay("1940-01-01", 12), 2432556);
+  assert.equal(gregorianDateToJulianDay("1940-01-01", 12), 2429630);
   assert.throws(() => gregorianDateToJulianDay("2026-02-29"), RangeError);
 });
 
