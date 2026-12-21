@@ -212,3 +212,42 @@ export function calculateLunarEvents(swe, date, inputLocation, options = {}) {
     atmosphere
   };
 }
+
+
+// Calculate lunar rise/set events strictly inside a supplied sunrise-day interval.
+export function calculateLunarEventsBetween(swe, startJdUt1, endJdUt1, inputLocation, options = {}) {
+  if (!swe || typeof swe.rise_trans !== "function") {
+    throw new TypeError("an initialized Swiss Ephemeris instance is required");
+  }
+  if (!Number.isFinite(startJdUt1) || !Number.isFinite(endJdUt1) || endJdUt1 <= startJdUt1) {
+    throw new RangeError("a valid increasing UT1 interval is required");
+  }
+  const location = validateLocation(inputLocation);
+  const atmosphere = {
+    pressureHpa: options.pressureHpa ?? 0,
+    temperatureC: options.temperatureC ?? 10
+  };
+  if (!Number.isFinite(atmosphere.pressureHpa) || atmosphere.pressureHpa < 0 || atmosphere.pressureHpa > 2000) {
+    throw new RangeError("pressureHpa must be between 0 and 2000");
+  }
+  if (!Number.isFinite(atmosphere.temperatureC) || atmosphere.temperatureC < -100 || atmosphere.temperatureC > 100) {
+    throw new RangeError("temperatureC must be between -100 and 100");
+  }
+
+  const withinInterval = (event) => event && event.jdUt1 < endJdUt1 ? event : null;
+  return {
+    startJdUt1,
+    endJdUt1,
+    location,
+    timeScale: "UT1",
+    ephemeris: swe.version(),
+    convention: "apparent upper limb with atmospheric refraction",
+    moonrise: withinInterval(findRiseSetEvent(
+      swe, startJdUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
+    )),
+    moonset: withinInterval(findRiseSetEvent(
+      swe, startJdUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
+    )),
+    atmosphere
+  };
+}
