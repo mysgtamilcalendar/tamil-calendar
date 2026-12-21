@@ -315,3 +315,13 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - The publisher's Good Horai Time Chart on printed page 149 is not enough by itself to confirm the exact planetary Hora calculation sequence.
 - Durmuhurta rules were not found in the inspected Parabhava instructions/index. Durmuhurta and Choghadiya therefore remain unimplemented until an authoritative rule set is approved.
 - A publisher confirmation email draft is now in `docs/PUBLISHER_CONFIRMATION_REQUEST.md`; no message has been sent.
+
+
+### Progress update — 21 December 2026 (Drik Tamil solar month and year metadata)
+
+- Added `src/astro/drik-solar-month.js` to calculate the current sidereal solar sign and Tamil Souramana month, using the first selected local sunrise after the Sun's ingress.
+- Added experimental Samvatsara (60-year cycle), Ritu and Ayana metadata. Shaka and Vikrama Samvat remain out of scope until their distinct year-boundary rules are confirmed.
+- Integrated solar month metadata into the daily Drik diagnostic.
+- Regression coverage includes representative Tamil months, the 1987 Prabhava cycle anchor and its 60-year repeat, historical/future dates, and all 17 configured locations across four seasonal dates.
+- GitHub Actions passed on commit `75586cb2ed407f3c1f647358e726e3476ae1a1cf`: 63 tests passed, 0 failed. See `docs/DRIK_SOLAR_MONTHS.md`.
+- This remains experimental and uses local-city sunrise. It is not yet the Parabhava KL-baseline city-adjustment model, and no production data has been changed.
