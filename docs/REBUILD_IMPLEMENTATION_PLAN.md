@@ -376,3 +376,13 @@ The implementation now determines the sign at the selected local sunset and appl
 - Candidate output is explicitly not a final festival date; it flags the need for publisher validation and adjacent-day selection.
 - GitHub Actions passed on commit `9a73d3752dd182d942810ebb851ab893c64c6a4b`: 86 tests passed, 0 failed.
 - Deepavali, Vinayagar Chaturthi, Skanda Sashti, Navaratri, Janmashtami and Maha Shivaratri remain pending verified time-window rules. See `docs/FESTIVAL_CANDIDATES.md`.
+
+
+### Progress update — 21 December 2026 (festival candidates expanded)
+
+- Expanded the candidate evaluator to cover Thaipusam, Vaikasi Visakam, Panguni Uthiram, Karthigai Deepam, Vinayagar Chaturthi, Janmashtami (Nishita and Rohini-overlap variants), Maha Shivaratri, Skanda Sashti, Sharad/Chaitra Navaratri, Rama Navami, Aadi Amavasai, Aadi Pooram and Vijayadashami.
+- Skanda Sashti now requires both Panchami and Sashti to occur during daylight, rather than assuming Sashti at sunrise.
+- Janmashtami has separate Nishita-Ashtami and Ashtami-plus-Rohini candidates to avoid collapsing Smarta/Vaishnava approaches into one rule.
+- Added Malaysia date-level checks: 2027 Thaipusam (Penang, 22 Jan), Panguni Uthiram (Butterworth, 22 Mar), Vaikasi Visakam (Ipoh, 20 May), and 2026 Karthigai Deepam (Penang, 24 Nov).
+- GitHub Actions passed on commit `bacf6c80eecae118d0ea98a19378d4cc080dce3b`: 99 tests passed, 0 failed.
+- All festival results remain provisional candidates, not final published dates. Deepavali still requires Arunodaya handling; publisher confirmation is required for all Malaysia/Singapore selection rules.
