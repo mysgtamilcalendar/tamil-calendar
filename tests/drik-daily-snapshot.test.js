@@ -4,16 +4,18 @@ import initSwe3 from "swe3wasm";
 import { calculateDrikDailySnapshot } from "../src/astro/drik-daily-snapshot.js";
 import { LOCATIONS } from "../src/data/locations.js";
 
-test("Drik daily snapshot samples all four angular segments at local sunrise", async () => {
+test("Drik daily snapshot samples all four angular segments at local sunrise and spans to next sunrise", async () => {
   const swe = await initSwe3();
   const kl = LOCATIONS.find(location => location.id === "kl");
   const result = calculateDrikDailySnapshot(swe, "2026-12-20", kl);
 
-  assert.equal(result.status, "experimental-sunrise-snapshot");
+  assert.equal(result.status, "experimental-sunrise-to-sunrise-intervals");
   assert.equal(result.standard, "Drik Ganita");
   assert.equal(result.date, "2026-12-20");
+  assert.equal(result.nextLocalDate, "2026-12-21");
   assert.match(result.sunrise.local, /^2026-12-20T\d{2}:\d{2}:\d{2}\+08:00$/);
   assert.match(result.sunset.local, /^2026-12-20T\d{2}:\d{2}:\d{2}\+08:00$/);
+  assert.match(result.nextSunrise.local, /^2026-12-21T\d{2}:\d{2}:\d{2}\+08:00$/);
 
   for (const [key, count] of [["tithi", 30], ["nakshatra", 27], ["yoga", 27], ["karana", 60]]) {
     const segment = result.angularSegmentsAtSunrise[key];
@@ -24,6 +26,17 @@ test("Drik daily snapshot samples all four angular segments at local sunrise", a
     assert.ok(segment.secondsUntilNextBoundary < 3 * 86400);
     assert.match(segment.nextBoundaryLocal, /^2026-12-20T|^2026-12-21T/);
     assert.ok(Number.isFinite(Date.parse(segment.nextBoundaryUtc)));
+
+    const intervals = result.angularIntervals[key];
+    assert.ok(intervals.length >= 1 && intervals.length <= 5);
+    assert.match(intervals[0].startLocal, /^2026-12-20T/);
+    assert.match(intervals.at(-1).endLocal, /^2026-12-21T/);
+    for (let index = 0; index < intervals.length; index++) {
+      assert.ok(intervals[index].endJdUt1 > intervals[index].startJdUt1);
+      if (index) {
+        assert.ok(Math.abs(intervals[index].startJdUt1 - intervals[index - 1].endJdUt1) < 1e-9);
+      }
+    }
   }
 
   assert.ok(result.warnings.some(warning => warning.includes("not a complete Panchangam")));
