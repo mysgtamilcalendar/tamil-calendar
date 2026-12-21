@@ -86,9 +86,9 @@ test("finds Maha Shivaratri candidate at Nishita", () => {
   assert.ok(result.candidates.some(item => item.id === "maha-shivaratri"));
 });
 
-test("finds Skanda Sashti candidate at sunrise in Aippasi", () => {
+test("finds Skanda Sashti candidate when Panchami transitions to Sashti during daylight", () => {
   const result = calculateFestivalCandidates(context("Aippasi",
-    [{ index: 5, startJdUt1: 10, endJdUt1: 10.2 }, { index: 6, startJdUt1: 10.2, endJdUt1: 12 }],
+    [{ index: 4, startJdUt1: 10, endJdUt1: 10.3 }, { index: 5, startJdUt1: 10.3, endJdUt1: 10.8 }, { index: 6, startJdUt1: 10.8, endJdUt1: 12 }],
     [{ index: 0, startJdUt1: 10, endJdUt1: 12 }]
   ));
   assert.ok(result.candidates.some(item => item.id === "skanda-sashti"));
@@ -108,4 +108,13 @@ test("finds Navaratri and Vijayadashami candidates in Ashvina", () => {
     "Ashvina"
   ));
   assert.ok(vijaya.candidates.some(item => item.id === "vijayadashami"));
+});
+
+
+test("does not mark Skanda Sashti when only Sashti overlaps daylight", () => {
+  const result = calculateFestivalCandidates(context("Aippasi",
+    [{ index: 5, startJdUt1: 10, endJdUt1: 10.8 }, { index: 6, startJdUt1: 10.8, endJdUt1: 12 }],
+    [{ index: 0, startJdUt1: 10, endJdUt1: 12 }]
+  ));
+  assert.equal(result.candidates.some(item => item.id === "skanda-sashti"), false);
 });
