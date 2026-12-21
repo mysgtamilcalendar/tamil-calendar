@@ -11,14 +11,18 @@ import {
   VAKYA_MOON_MANDA_PARIDHI_DEGREES,
   VAKYA_SUN_MAX_EQUATION_ARCMINUTES,
   VAKYA_MOON_MAX_EQUATION_ARCMINUTES,
-  VAKYA_SIDEREAL_SOLAR_YEAR_DAYS,
-  VAKYA_SIDEREAL_LUNAR_MONTH_DAYS,
-  VAKYA_SIDEREAL_LUNAR_APOGEE_PERIOD_DAYS,
-  VAKYA_SIDEREAL_LUNAR_NODE_PERIOD_DAYS,
+  VAKYA_TABLE_I_SIDEREAL_SOLAR_YEAR_DAYS,
+  VAKYA_TABLE_I_SIDEREAL_LUNAR_MONTH_DAYS,
+  VAKYA_TABLE_I_LUNAR_APOGEE_PERIOD_DAYS,
+  VAKYA_TABLE_I_LUNAR_NODE_PERIOD_DAYS,
+  VAKYA_SOLAR_YEAR_DAYS_FROM_MAHAYUGA_CYCLES,
+  VAKYA_LUNAR_MONTH_DAYS_FROM_MAHAYUGA_CYCLES,
+  VAKYA_LUNAR_APOGEE_PERIOD_DAYS_FROM_MAHAYUGA_CYCLES,
+  VAKYA_LUNAR_NODE_PERIOD_DAYS_FROM_MAHAYUGA_CYCLES,
   VAKYA_CONSTANTS_SOURCE
 } from "../src/astro/vakya/constants.js";
 
-test("classical Vakya Yuga constants match the critical edition tables", () => {
+test("classical Vakya Yuga constants match the critical edition Table II", () => {
   assert.equal(VAKYA_MAHAYUGA_DAYS, 1577917500);
   assert.equal(VAKYA_SUN_REVOLUTIONS, 4320000);
   assert.equal(VAKYA_MOON_REVOLUTIONS, 57753315);
@@ -26,11 +30,17 @@ test("classical Vakya Yuga constants match the critical edition tables", () => {
   assert.equal(VAKYA_MOON_NODE_REVOLUTIONS, 232307.7);
 });
 
-test("derived Vakya sidereal periods match the edition's comparison table", () => {
-  assert.ok(Math.abs(VAKYA_SIDEREAL_SOLAR_YEAR_DAYS - 365.258681) < 0.000001);
-  assert.ok(Math.abs(VAKYA_SIDEREAL_LUNAR_MONTH_DAYS - 27.321679) < 0.000001);
-  assert.ok(Math.abs(VAKYA_SIDEREAL_LUNAR_APOGEE_PERIOD_DAYS - 3232.62522) < 0.001);
-  assert.ok(Math.abs(VAKYA_SIDEREAL_LUNAR_NODE_PERIOD_DAYS - 6792.36) < 0.001);
+test("Table I sidereal periods are preserved separately from Table II cycle ratios", () => {
+  assert.equal(VAKYA_TABLE_I_SIDEREAL_SOLAR_YEAR_DAYS, 365.258681);
+  assert.equal(VAKYA_TABLE_I_SIDEREAL_LUNAR_MONTH_DAYS, 27.321679);
+  assert.equal(VAKYA_TABLE_I_LUNAR_APOGEE_PERIOD_DAYS, 3232.62522);
+  assert.equal(VAKYA_TABLE_I_LUNAR_NODE_PERIOD_DAYS, 6792.36);
+
+  assert.ok(Math.abs(VAKYA_SOLAR_YEAR_DAYS_FROM_MAHAYUGA_CYCLES - 365.258681) < 0.000001);
+  assert.ok(Math.abs(VAKYA_LUNAR_MONTH_DAYS_FROM_MAHAYUGA_CYCLES - 27.321756) < 0.000001);
+  assert.ok(Math.abs(VAKYA_LUNAR_APOGEE_PERIOD_DAYS_FROM_MAHAYUGA_CYCLES - 3232.62537) < 0.001);
+  assert.ok(Math.abs(VAKYA_LUNAR_NODE_PERIOD_DAYS_FROM_MAHAYUGA_CYCLES - 6792.35987) < 0.001);
+  assert.notEqual(VAKYA_TABLE_I_SIDEREAL_LUNAR_MONTH_DAYS, VAKYA_LUNAR_MONTH_DAYS_FROM_MAHAYUGA_CYCLES);
 });
 
 test("Vakya correction constants and source metadata are explicit", () => {
