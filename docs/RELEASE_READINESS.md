@@ -32,6 +32,7 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
 
 - Experimental Drik module exists at `src/astro/drik-panchangam.js`.
 - Current automated tests cover basic angular indexing, boundary bracketing, wraparound, supported-range finiteness and before/after boundary segment crossing at four representative dates.
+- An automated NASA/JPL Horizons capture harness now requests 11 Sun/Moon reference epochs across 1940–2100, with raw responses retained as a short-lived CI artifact. Acquisition and parser test workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/workflows/jpl-horizons-reference.yml. This capture is not yet an accuracy comparison; apparent-frame, correction and time-scale matching remain required.
 - GitHub Actions run [50615220353](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50615220353) passed the expanded self-consistency tests.
 - Additional self-consistency tests are being added for before/after boundary segment crossing.
 - Independent ephemeris comparison plan is `docs/DRIK_INDEPENDENT_VALIDATION_PLAN.md`.
