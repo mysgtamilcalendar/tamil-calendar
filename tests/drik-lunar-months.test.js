@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import initSwe3 from "swe3wasm";
 import { calculateSolarEvents } from "../src/astro/sunrise.js";
 import { calculateDrikLunarMonths } from "../src/astro/drik-lunar-months.js";
@@ -50,4 +51,15 @@ test("returns lunar month names for historical and future dates", async () => {
 test("rejects invalid lunar month inputs", async () => {
   const swe = await initSwe3();
   assert.throws(() => calculateDrikLunarMonths(swe, NaN), TypeError);
+});
+
+
+test("matches the existing Kuala Lumpur dataset's lunar-month labels on selected dates", async () => {
+  const swe = await initSwe3();
+  const dataset = JSON.parse(readFileSync(new URL("../data/panchang_kl.json", import.meta.url), "utf8"));
+  for (const date of ["2026-12-01", "2026-12-10", "2026-12-20", "2026-12-31"]) {
+    const result = await monthsAt(swe, date);
+    assert.equal(result.amanta.name, dataset[date].masa_amanta, date);
+    assert.equal(result.purnimanta.name, dataset[date].masa_purnimanta, date);
+  }
 });
