@@ -137,11 +137,11 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
   ];
 
   const seasonalDates = ["2026-03-20", "2026-06-21", "2026-09-22", "2026-12-20"];
-  const expectedMonths = {
-    "2026-03-20": "Panguni",
-    "2026-06-21": "Aani",
-    "2026-09-22": "Purattasi",
-    "2026-12-20": "Margazhi"
+  const expectedSolarMetadata = {
+    "2026-03-20": { month: "Panguni", samvatsara: "Vishvavasu", ritu: "Shishira", ayana: "Uttarayana" },
+    "2026-06-21": { month: "Aani", samvatsara: "Parabhava", ritu: "Grishma", ayana: "Uttarayana" },
+    "2026-09-22": { month: "Purattasi", samvatsara: "Parabhava", ritu: "Varsha", ayana: "Dakshinayana" },
+    "2026-12-20": { month: "Margazhi", samvatsara: "Parabhava", ritu: "Hemanta", ayana: "Dakshinayana" }
   };
   for (const state of states) {
     const fileUrl = new URL(`../data/panchang_${state}.json`, import.meta.url);
@@ -160,7 +160,10 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
         sunriseConvention: "astronomicalUpperLimb"
       });
       const context = `${state} ${date}`;
-      assert.equal(result.solarMonth.tamilMonth, expectedMonths[date], context);
+      assert.equal(result.solarMonth.tamilMonth, expectedSolarMetadata[date].month, context);
+      assert.equal(result.solarMonth.samvatsara, expectedSolarMetadata[date].samvatsara, context);
+      assert.equal(result.solarMonth.ritu, expectedSolarMetadata[date].ritu, context);
+      assert.equal(result.solarMonth.ayana, expectedSolarMetadata[date].ayana, context);
       assert.ok(result.solarMonth.monthStartDate <= date, context);
       assert.ok(result.solarMonth.monthStartSunrise.jdUt1 >= result.solarMonth.ingressJdUt1, context);
       assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1, context);
