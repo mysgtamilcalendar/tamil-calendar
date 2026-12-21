@@ -102,8 +102,10 @@ export function calculateDrikLunarMonth(swe, jdUt1, options = {}) {
   const ingresses = solarIngresses(swe, previousNewMoon, nextNewMoon, ayanamsa);
   const adhika = ingresses.length === 0;
   const kshaya = ingresses.length > 1;
-  const monthSign = adhika ? openingSolarSign : (ingresses[0]?.signIndex ?? openingSolarSign);
-  const amantaIndex = (monthSign + 1) % 12; // Mesha ingress names Vaishakha.
+  // The month is named for the solar sign at the opening New Moon.
+  // The next Sankranti during the lunation does not rename that month.
+  const monthSign = openingSolarSign;
+  const amantaIndex = (monthSign + 1) % 12; // Mesha solar month names Vaishakha.
   const tithiIndex = Math.floor(phase / 12);
   const paksha = tithiIndex < 15 ? "Shukla" : "Krishna";
   const purnimantaIndex = paksha === "Krishna" ? (amantaIndex + 1) % 12 : amantaIndex;
@@ -119,15 +121,15 @@ export function calculateDrikLunarMonth(swe, jdUt1, options = {}) {
     pakshaAtSunrise: paksha,
     tithiIndexZeroBased: tithiIndex,
     amanta: {
-      name: adhika ? `Adhika ${MONTHS[amantaIndex]}` : MONTHS[amantaIndex],
-      baseName: MONTHS[amantaIndex],
+      name: kshaya ? null : (adhika ? `Adhika ${MONTHS[amantaIndex]}` : MONTHS[amantaIndex]),
+      baseName: kshaya ? null : MONTHS[amantaIndex],
       monthIndexZeroBased: amantaIndex,
       openingNewMoonJdUt1: previousNewMoon,
       closingNewMoonJdUt1: nextNewMoon
     },
     purnimanta: {
-      name: kshaya ? `Kshaya-aware: ${MONTHS[purnimantaIndex]}` : MONTHS[purnimantaIndex],
-      baseName: MONTHS[purnimantaIndex],
+      name: kshaya ? null : MONTHS[purnimantaIndex],
+      baseName: kshaya ? null : MONTHS[purnimantaIndex],
       monthIndexZeroBased: purnimantaIndex
     },
     solarSignAtSunriseIndexZeroBased: solarSignAtSunrise,
