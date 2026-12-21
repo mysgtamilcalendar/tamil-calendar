@@ -51,7 +51,7 @@ function findPhaseBoundary(swe, startJdUt1, kind, direction, options) {
   const ayanamsa = options.ayanamsa;
   const toleranceDays = options.toleranceSeconds / 86400;
   const maxSearchDays = options.maxSearchDays ?? 35;
-  const stepDays = 0.25;
+  const stepDays = 0.5;
   const probe = 1 / 86400;
 
   if (direction === "previous" && kind !== "newMoon") {
