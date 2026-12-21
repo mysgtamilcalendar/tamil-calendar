@@ -23,8 +23,8 @@ test("marks Pradosham from Trayodashi active at local sunset", () => {
   ];
   const result = calculateTithiObservances(segments, 10, 10.5, { startJdUt1: 10.5, endJdUt1: 10.7 });
   assert.equal(result.sunsetTithiIndex, 12);
-  assert.equal(result.markers.pradosham.observed, true);
-  assert.equal(result.markers.pradosham.basis, "pradosha-window-midpoint");
+  assert.equal(result.markers.pradosham.candidate, true);
+  assert.equal(result.markers.pradosham.basis, "pradosha-window-overlap");
 });
 
 test("uses half-open tithi intervals when a tithi begins exactly at sunset", () => {
@@ -34,7 +34,7 @@ test("uses half-open tithi intervals when a tithi begins exactly at sunset", () 
   ];
   const result = calculateTithiObservances(segments, 10, 10.5, { startJdUt1: 10.5, endJdUt1: 10.7 });
   assert.equal(result.sunsetTithiIndex, 12);
-  assert.equal(result.markers.pradosham.observed, true);
+  assert.equal(result.markers.pradosham.candidate, true);
 });
 
 test("marks Amavasai and Sashti from their sunrise tithi indices", () => {
@@ -56,13 +56,27 @@ test("rejects invalid tithi coverage and solar boundaries", () => {
 });
 
 
-test("does not mark Pradosham when Trayodashi ends before the Pradosha midpoint", () => {
+test("does not mark a Pradosham candidate when Trayodashi ends before the window starts", () => {
   const segments = [
-    { index: 12, startJdUt1: 10, endJdUt1: 10.55 },
+    { index: 12, startJdUt1: 10, endJdUt1: 10.49 },
+    { index: 13, startJdUt1: 10.49, endJdUt1: 11 }
+  ];
+  const result = calculateTithiObservances(segments, 10, 10.5, {
+    startJdUt1: 10.5, endJdUt1: 10.7
+  });
+  assert.equal(result.markers.pradosham.candidate, false);
+});
+
+
+test("marks a Pradosham candidate when Trayodashi overlaps only part of the window", () => {
+  const segments = [
+    { index: 12, startJdUt1: 10.5, endJdUt1: 10.55 },
     { index: 13, startJdUt1: 10.55, endJdUt1: 11 }
   ];
   const result = calculateTithiObservances(segments, 10, 10.5, {
     startJdUt1: 10.5, endJdUt1: 10.7
   });
-  assert.equal(result.markers.pradosham.observed, false);
+  assert.equal(result.pradoshaTithiIndex, 13);
+  assert.equal(result.markers.pradosham.candidate, true);
+  assert.equal(result.markers.pradosham.requiresAdjacentDayComparison, true);
 });
