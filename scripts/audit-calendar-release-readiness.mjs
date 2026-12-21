@@ -14,9 +14,10 @@ const fileByLocation = {
   singapore: "singapore", terengganu: "terengganu"
 };
 
-const years = [2026, 2027];
+const years = [2026,  2027];
 const issues = [];
 let checkedDays = 0;
+let missingDays = 0;
 
 function expectedDateKeys(year) {
   const result = [];
@@ -27,6 +28,28 @@ function expectedDateKeys(year) {
     }
   }
   return result;
+}
+
+function isValidIsoDateTime(value) {
+  return typeof value === "string" && value.length > 0 && Number.isFinite(Date.parse(value));
+}
+
+function validateTransitionList(value, locationName, date, field) {
+  if (!Array.isArray(value) || value.length === 0) {
+    issues.push(`${locationName}: ${field} must be a non-empty array on ${date}`);
+    return;
+  }
+  for (const [index, item] of value.entries()) {
+    if (!item || typeof item !== "object" || typeof item.name !== "string" || !item.name.trim()) {
+      issues.push(`${locationName}: ${field}[${index}] has no display name on ${date}`);
+      continue;
+    }
+    if (!isValidIsoDateTime(item.start) || !isValidIsoDateTime(item.end)) {
+      issues.push(`${locationName}: ${field}[${index}] has invalid start/end timestamps on ${date}`);
+    } else if (Date.parse(item.end) <= Date.parse(item.start)) {
+      issues.push(`${locationName}: ${field}[${index}] ends before or at its start on ${date}`);
+    }
+  }
 }
 
 for (const location of LOCATIONS) {
@@ -48,6 +71,7 @@ for (const location of LOCATIONS) {
     for (const date of expectedDateKeys(year)) {
       const record = data[date];
       if (!record) {
+        missingDays++;
         issues.push(`${location.nameEn}: missing ${date}`);
         continue;
       }
@@ -55,11 +79,17 @@ for (const location of LOCATIONS) {
       if (record.date !== date) issues.push(`${location.nameEn}: record date mismatch for ${date}`);
       if (record.location?.name !== location.nameEn) issues.push(`${location.nameEn}: location name mismatch on ${date}`);
       if (record.location?.tz !== location.timeZone) issues.push(`${location.nameEn}: timezone mismatch on ${date}`);
-      for (const field of ["sunrise", "sunset", "tithi", "nakshatra", "yoga", "karana"]) {
-        const value = record[field];
-        if (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0)) {
-          issues.push(`${location.nameEn}: missing ${field} on ${date}`);
-        }
+      if (!Number.isFinite(record.location?.lat) || Math.abs(record.location.lat - location.latitude) > 0.0001) {
+        issues.push(`${location.nameEn}: latitude mismatch on ${date}`);
+      }
+      if (!Number.isFinite(record.location?.lon) || Math.abs(record.location.lon - location.longitude) > 0.0001) {
+        issues.push(`${location.nameEn}: longitude mismatch on ${date}`);
+      }
+      for (const field of ["sunrise", "sunset"]) {
+        if (!isValidIsoDateTime(record[field])) issues.push(`${location.nameEn}: invalid ${field} timestamp on ${date}`);
+      }
+      for (const field of ["tithi", "nakshatra", "yoga", "karana"]) {
+        validateTransitionList(record[field], location.nameEn, date, field);
       }
     }
   }
@@ -80,7 +110,9 @@ try {
 console.log("MY & SG CALENDAR — release data audit");
 console.log(`Locations: ${LOCATIONS.length}`);
 console.log(`Years checked: ${years.join(", ")}`);
+console.log(`Expected location-days: ${LOCATIONS.length * years.reduce((sum, year) => sum + expectedDateKeys(year).length, 0)}`);
 console.log(`Present location-days checked: ${checkedDays}`);
+console.log(`Missing location-days: ${missingDays}`);
 console.log(`Festival file: ${festivalStatus}`);
 console.log(`Issues: ${issues.length}`);
 for (const issue of issues) console.log(`- ${issue}`);
