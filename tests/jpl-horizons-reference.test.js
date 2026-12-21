@@ -27,7 +27,7 @@ test("Horizons response parser validates Sun/Moon longitude and latitude rows", 
     'A.D. 2001-Jan-01 12:00:00.0000, 281.123456789, 0.002345',
     "$$EOE",
     "footer"
-  ].join("\\n");
+  ].join("\n");
   const rows = parseHorizonsObserverResponse(raw, "10", 2);
   assert.equal(rows.length, 2);
   assert.equal(rows[0].longitudeDeg, 280.123456789);
