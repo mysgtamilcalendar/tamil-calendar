@@ -36,6 +36,11 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.deepEqual(result.solarObservances.events, []);
   assert.ok(Number.isInteger(result.tithiObservances.sunriseTithiIndex));
   assert.ok(Number.isInteger(result.tithiObservances.sunsetTithiIndex));
+  assert.ok(Number.isInteger(result.tithiObservances.pradoshaTithiIndex));
+  assert.ok(result.dayPeriods.madhyahna.endJdUt1 > result.dayPeriods.madhyahna.startJdUt1);
+  assert.ok(result.dayPeriods.aparahna.endJdUt1 > result.dayPeriods.aparahna.startJdUt1);
+  assert.ok(result.dayPeriods.pradosha.endJdUt1 > result.dayPeriods.pradosha.startJdUt1);
+  assert.ok(result.dayPeriods.nishita.endJdUt1 > result.dayPeriods.nishita.startJdUt1);
   assert.ok(result.solarMonth.monthStartDate <= result.date);
   assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
   assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
