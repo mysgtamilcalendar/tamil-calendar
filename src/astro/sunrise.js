@@ -110,12 +110,12 @@ function validateLocation(location) {
   return { latitude, longitude, elevationMeters, timeZone };
 }
 
-function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere) {
+function findRiseSetEvent(swe, jdStartUt1, location, eventFlag, convention, atmosphere, body = swe.SE_SUN) {
   const hinduMiddleLimb = convention === "hinduMiddleLimb";
   const flags = eventFlag | (hinduMiddleLimb ? swe.SE_BIT_HINDU_RISING : 0);
   const result = swe.rise_trans(
     jdStartUt1,
-    swe.SE_SUN,
+    body,
     "",
     swe.SEFLG_SWIEPH,
     flags,
@@ -125,7 +125,7 @@ function findSolarEvent(swe, jdStartUt1, location, eventFlag, convention, atmosp
   );
   if (result.retflag === -2) return null;
   if (result.retflag === swe.ERR) {
-    throw new Error(result.serr || `Swiss Ephemeris ${convention} solar event failed`);
+    throw new Error(result.serr || `Swiss Ephemeris ${convention} rise/set event failed`);
   }
   if (!Number.isFinite(result.tret)) throw new Error("Swiss Ephemeris returned an invalid event time");
   return {
@@ -154,8 +154,8 @@ export function calculateSolarEvents(swe, date, inputLocation, options = {}) {
   const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
   const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
   const calculateConvention = (convention) => ({
-    sunrise: findSolarEvent(swe, jdStartUt1, location, swe.SE_CALC_RISE, convention, atmosphere),
-    sunset: findSolarEvent(swe, jdStartUt1, location, swe.SE_CALC_SET, convention, atmosphere)
+    sunrise: findRiseSetEvent(swe, jdStartUt1, location, swe.SE_CALC_RISE, convention, atmosphere),
+    sunset: findRiseSetEvent(swe, jdStartUt1, location, swe.SE_CALC_SET, convention, atmosphere)
   });
 
   return {
@@ -169,6 +169,46 @@ export function calculateSolarEvents(swe, date, inputLocation, options = {}) {
       astronomicalUpperLimb: "apparent upper limb with atmospheric refraction",
       hinduMiddleLimb: "geocentric centre-of-disc rising/setting without atmospheric refraction or solar ecliptic latitude"
     },
+    atmosphere
+  };
+}
+
+
+// Experimental lunar rise/set calculation. This reports apparent upper-limb
+// events only; it does not apply the Hindu solar middle-limb convention.
+export function calculateLunarEvents(swe, date, inputLocation, options = {}) {
+  if (!swe || typeof swe.rise_trans !== "function" || typeof swe.utc_to_jd !== "function") {
+    throw new TypeError("an initialized Swiss Ephemeris instance is required");
+  }
+  const localDate = parseLocalDate(date);
+  const location = validateLocation(inputLocation);
+  const atmosphere = {
+    pressureHpa: options.pressureHpa ?? 0,
+    temperatureC: options.temperatureC ?? 10
+  };
+  if (!Number.isFinite(atmosphere.pressureHpa) || atmosphere.pressureHpa < 0 || atmosphere.pressureHpa > 2000) {
+    throw new RangeError("pressureHpa must be between 0 and 2000");
+  }
+  if (!Number.isFinite(atmosphere.temperatureC) || atmosphere.temperatureC < -100 || atmosphere.temperatureC > 100) {
+    throw new RangeError("temperatureC must be between -100 and 100");
+  }
+
+  const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
+  const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
+  const moonrise = findRiseSetEvent(
+    swe, jdStartUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
+  );
+  const moonset = findRiseSetEvent(
+    swe, jdStartUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere, swe.SE_MOON
+  );
+  return {
+    date,
+    location: { ...location },
+    timeScale: "UT1",
+    ephemeris: swe.version(),
+    convention: "apparent upper limb with atmospheric refraction",
+    moonrise,
+    moonset,
     atmosphere
   };
 }
