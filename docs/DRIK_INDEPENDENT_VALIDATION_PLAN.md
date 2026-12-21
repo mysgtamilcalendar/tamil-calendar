@@ -114,3 +114,24 @@ This is an encouraging boundary-level diagnostic, but it is not an independently
 The Drik self-consistency suite now checks Nakshatra and Yoga transition indexing at 11 dates spanning 1940–2100. For each sampled date it evaluates the Swiss Ephemeris sidereal angle immediately before and after the calculated boundary, and verifies that the segment index advances exactly once, including modulo-27 wraparound. This broadens software-level transition coverage beyond the earlier four-date check.
 
 **Scope limitation:** both the boundary solver and this before/after assertion use the same Swiss Ephemeris implementation and Lahiri mode. This is an internal consistency regression test, not an independent astronomical validation of absolute sidereal longitude, ayanamsa, Nakshatra/Yoga event times, or naming conventions. Those independent reference and convention checks remain release blockers.
+
+
+### Lahiri convention clarification and reference baseline (21 December 2026)
+
+The name “Lahiri” is not a sufficient precision-level specification by itself. The Swiss Ephemeris documentation distinguishes at least these relevant conventions:
+
+- **Swiss SE_SIDM_LAHIRI / IAE 1985 standard:** 23°15′00.658″ at 21 March 1956, 00:00 TDT, as described in §2.8.5.
+- **ICRC / pre-1985 IAE and IENA:** 23°15′00.000″ at the same epoch; Swiss lists this separately as SE_SIDM_LAHIRI_ICRC (mode 46).
+- Other historical Lahiri definitions also exist, including the 1940 Panchanga Darpan definition and Lahiri's 1972/1980 zero-ayanamsha epoch.
+
+The current experimental engine selects swe.SE_SIDM_LAHIRI (mode 1), not the ICRC mode. For validation, the provisional convention is therefore the **IAE 1985 standard Lahiri mode as implemented by Swiss Ephemeris 3.02.00**. This is a documented implementation choice, not yet a user-approved calendar convention. Do not silently substitute the older 23°15′00″ ICRC mode.
+
+The Swiss Ephemeris manual also explains that reproducing IAE values requires matching the historical precession/nutation convention. Its Appendix E gives sample comparisons and notes that IAE tables and explanations have inconsistencies. In particular, the manual describes a special IAU 1976/Wahr 1980 test mode for reproducing the 2019 true-ayanamsha table; that is a reference-reproduction mode and must not be confused with the engine's ordinary modern Swiss Lahiri mode.
+
+**Validation action:** create a versioned fixture set from independently published IAE/Rashtriya Panchang reference values, preserving each source's stated epoch, TT/UT convention, true-versus-mean status, precession model, nutation model, rounding precision and publication year. Compare like with like. Where the source's conventions are unclear or internally inconsistent, mark the fixture disputed and exclude it from pass/fail scoring rather than tuning the engine to it.
+
+Reference documentation:
+- Swiss Ephemeris §2.8.5, “The Spica/Citra tradition and the Lahiri ayanamsha”: https://www.astro.com/swisseph/swisseph.htm
+- Swiss Ephemeris Appendix E, “How to compare the Swiss Ephemeris Lahiri Ayanamsha with Indian Astronomical Ephemeris (IAE)”: https://www.astro.com/swisseph/swisseph.htm
+
+No independent absolute sidereal-longitude acceptance test has been added by this note. Nakshatra and Yoga remain unvalidated against an independent reference, and the Drik engine remains experimental.
