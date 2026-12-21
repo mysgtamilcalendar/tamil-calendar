@@ -76,3 +76,12 @@ Publicly downloadable PDFs are not, by themselves, permission to transcribe or r
 ## Current implementation boundary
 
 The experimental Drik diagnostic currently calculates sunrise-to-next-sunrise intervals independently for each configured location. It is useful for internal algorithm and interval tests, but it is **not yet an implementation of the Parabhava KL-baseline city-adjustment method** and is not certified against the printed Drik section. Production UI and production JSON remain unchanged.
+
+
+## Preliminary KL Drik comparison (single sample; not an accepted fixture)
+
+A temporary, non-persistent comparison run used the experimental Swiss Ephemeris 3.02.00/Lahiri diagnostic at the Kuala Lumpur coordinates for one date in the Parabhava year. The calculated Tithi and Nakshatra ending times agreed with the printed Drik section to the nearest minute. The printed sunrise table was closer to the experimental Hindu middle-limb result than to the astronomical upper-limb result.
+
+The temporary output test was removed after inspection. No printed numeric values were copied into the repository. This is only one date and one location; it does not prove the publisher's ayanamsa, sunrise convention, elevation policy or all-year agreement. Do not change the production engine or mark the source approved on this basis.
+
+Next comparison set: several dates across the Parabhava year, including Tithi/Nakshatra transitions near sunrise, month changes, and cases where a transition falls near local midnight. Obtain publisher confirmation before accepting numerical fixtures.
