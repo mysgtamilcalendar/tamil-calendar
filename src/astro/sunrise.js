@@ -172,3 +172,43 @@ export function calculateSolarEvents(swe, date, inputLocation, options = {}) {
     atmosphere
   };
 }
+
+
+// Experimental lunar rise/set calculation. This reports apparent upper-limb
+// events only; it does not apply the Hindu solar middle-limb convention.
+export function calculateLunarEvents(swe, date, inputLocation, options = {}) {
+  if (!swe || typeof swe.rise_trans !== "function" || typeof swe.utc_to_jd !== "function") {
+    throw new TypeError("an initialized Swiss Ephemeris instance is required");
+  }
+  const localDate = parseLocalDate(date);
+  const location = validateLocation(inputLocation);
+  const atmosphere = {
+    pressureHpa: options.pressureHpa ?? 0,
+    temperatureC: options.temperatureC ?? 10
+  };
+  if (!Number.isFinite(atmosphere.pressureHpa) || atmosphere.pressureHpa < 0 || atmosphere.pressureHpa > 2000) {
+    throw new RangeError("pressureHpa must be between 0 and 2000");
+  }
+  if (!Number.isFinite(atmosphere.temperatureC) || atmosphere.temperatureC < -100 || atmosphere.temperatureC > 100) {
+    throw new RangeError("temperatureC must be between -100 and 100");
+  }
+
+  const utcMidnight = localMidnightToUtcEpoch(localDate, location.timeZone);
+  const jdStartUt1 = utcEpochToJulianUt(swe, utcMidnight);
+  const moonrise = findSolarEvent(
+    swe, jdStartUt1, location, swe.SE_CALC_RISE, "astronomicalUpperLimb", atmosphere
+  );
+  const moonset = findSolarEvent(
+    swe, jdStartUt1, location, swe.SE_CALC_SET, "astronomicalUpperLimb", atmosphere
+  );
+  return {
+    date,
+    location: { ...location },
+    timeScale: "UT1",
+    ephemeris: swe.version(),
+    convention: "apparent upper limb with atmospheric refraction",
+    moonrise,
+    moonset,
+    atmosphere
+  };
+}
