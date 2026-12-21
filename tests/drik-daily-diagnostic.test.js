@@ -27,7 +27,7 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
     if (event !== null) {
       assert.ok(event.jdUt1 >= result.dayStart.jdUt1);
       assert.ok(event.jdUt1 < result.nextDayStart.jdUt1);
-      assert.match(event.localTime, /^\\d{2}:\\d{2}:\\d{2}$/);
+      assert.match(event.localTime, /^\d{2}:\d{2}:\d{2}$/);
     }
   }
 
