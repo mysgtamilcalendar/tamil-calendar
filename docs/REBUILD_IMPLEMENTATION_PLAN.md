@@ -343,3 +343,11 @@ The implementation now determines the sign at the selected local sunset and appl
 - Compared selected December 2026 Kuala Lumpur month labels with the current app dataset and added an Adhika Shravana 2023 test.
 - GitHub Actions passed on commit `51e4d92fe2880f9967c607ee74296b172c746d25`: 70 tests passed, 0 failed. Temporary ingress-scan test was removed.
 - Both month engines remain experimental. Current Kannan publisher rules and data-use permission still require written confirmation; no production JSON was modified.
+
+
+### Progress update — 21 December 2026 (tithi observance markers)
+
+- Added `src/astro/tithi-observances.js` and integrated generic Pournami, Amavasai, Sashti, Ekadashi, Chaturthi, Ashtami, Chaturdashi and Pradosham markers into the experimental daily diagnostic.
+- Pournami/Amavasai/Sashti/Ekadashi and the other listed tithi markers use the tithi at local sunrise; Pradosham uses Trayodashi active at local sunset.
+- Added tests for half-open tithi boundaries and sunset Pradosham. GitHub Actions passed on commit `6a62a34795c0d848fe53a498f3c93ee0c9a24e47`: 75 tests passed, 0 failed.
+- These are generic tithi markers only, not complete festival rules. Festival dates requiring Aparahna, Nishita, moonrise, specific nakshatra or other special criteria remain to be implemented from authoritative rules. See `docs/TITHI_OBSERVANCES.md`.
