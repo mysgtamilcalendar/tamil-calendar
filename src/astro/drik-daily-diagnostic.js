@@ -9,6 +9,7 @@ import { calculateDrikSolarMonth } from "./drik-solar-month.js";
 import { calculateDrikLunarMonths } from "./drik-lunar-months.js";
 import { calculateTithiObservances } from "./tithi-observances.js";
 import { calculateSolarObservances } from "../festivals/solar-observances.js";
+import { calculateFestivalCandidates } from "../festivals/festival-candidates.js";
 import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -227,6 +228,9 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     date, sunrise.jdUt1, sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
   const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1, dayPeriods.pradosha);
+  const festivalCandidates = calculateFestivalCandidates({
+    date, solarMonth, segments, sunrise, sunset, dayPeriods
+  });
   const solarMonth = calculateDrikSolarMonth(swe, date, location, {
     ...solarOptions,
     sunriseConvention,
@@ -257,6 +261,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     dayPeriods,
     solarMonth,
     solarObservances,
+    festivalCandidates,
     lunarMonths,
     segments
   };
