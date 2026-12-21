@@ -10,7 +10,8 @@
     "preview:wasm-poc": "vite preview --config experiments/swe3wasm-browser/vite.config.js",
     "test:wasm-browser": "node experiments/swe3wasm-browser/browser-smoke.mjs",
     "test:pwa-offline": "node experiments/swe3wasm-browser/pwa-offline-smoke.mjs",
-    "audit:release-data": "node scripts/audit-calendar-release-readiness.mjs"
+    "audit:release-data": "node scripts/audit-calendar-release-readiness.mjs",
+    "inspect:drik": "node scripts/inspect-drik-daily-snapshot.mjs"
   },
   "license": "AGPL-3.0-only",
   "dependencies": {
