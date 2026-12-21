@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import initSwe3 from "swe3wasm";
 import { calculateDrikDailyDiagnostic } from "../src/astro/drik-daily-diagnostic.js";
 
@@ -96,6 +97,50 @@ test("keeps sunrise-day Panchangam intervals valid across Malaysia, Singapore an
       for (let i = 0; i < intervals.length; i++) {
         assert.ok(intervals[i].endJdUt1 > intervals[i].startJdUt1);
         if (i > 0) assert.equal(intervals[i - 1].endJdUt1, intervals[i].startJdUt1);
+      }
+    }
+  }
+});
+
+
+test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locations", async () => {
+  const swe = await initSwe3();
+  const states = [
+    "johor", "kedah", "kelantan", "kl", "labuan", "melaka",
+    "negeri_sembilan", "pahang", "penang", "perak", "perlis",
+    "putrajaya", "sabah", "sarawak", "selangor", "singapore", "terengganu"
+  ];
+
+  for (const state of states) {
+    const fileUrl = new URL(`../data/panchang_${state}.json`, import.meta.url);
+    const data = JSON.parse(readFileSync(fileUrl, "utf8"));
+    const referenceLocation = Object.values(data)[0]?.location;
+    assert.ok(referenceLocation, `location data missing for ${state}`);
+    const location = {
+      latitude: referenceLocation.lat,
+      longitude: referenceLocation.lon,
+      elevationMeters: 0,
+      timeZone: referenceLocation.tz
+    };
+    const result = calculateDrikDailyDiagnostic(swe, "2026-12-20", location, {
+      sunriseConvention: "astronomicalUpperLimb"
+    });
+
+    assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1, state);
+    for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
+      const intervals = result.segments[metric];
+      assert.ok(intervals.length >= 1 && intervals.length <= 5, `${state}: ${metric}`);
+      assert.equal(intervals[0].startJdUt1, result.dayStart.jdUt1);
+      assert.equal(intervals.at(-1).endJdUt1, result.nextDayStart.jdUt1);
+      for (let i = 0; i < intervals.length; i++) {
+        assert.ok(intervals[i].endJdUt1 > intervals[i].startJdUt1);
+        if (i > 0) assert.equal(intervals[i - 1].endJdUt1, intervals[i].startJdUt1);
+      }
+    }
+    for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
+      if (event !== null) {
+        assert.ok(event.jdUt1 >= result.dayStart.jdUt1, `${state}: lunar event before day start`);
+        assert.ok(event.jdUt1 < result.nextDayStart.jdUt1, `${state}: lunar event after day end`);
       }
     }
   }
