@@ -17,7 +17,7 @@ if (records.length !== 68) {
 }
 
 function minuteOfDay(value) {
-  const match = /^(\\d{2}):(\\d{2})(?::\\d{2})?$/.exec(value ?? "");
+  const match = /^([0-9]{2}):([0-9]{2})(?::[0-9]{2})?$/.exec(value ?? "");
   if (!match) throw new Error("Unexpected clock value: " + value);
   return Number(match[1]) * 60 + Number(match[2]);
 }
@@ -94,7 +94,7 @@ console.log("Maximum rounded-minute lunar difference: " + maximumLunarDifference
 if (solarCompared !== 136) failures.push("Expected 136 sunrise/sunset comparisons; completed " + solarCompared);
 if (lunarPresenceChecked !== 136) failures.push("Expected 136 lunar event-presence checks; completed " + lunarPresenceChecked);
 if (failures.length) {
-  console.error(failures.join("\\n"));
+  console.error(failures.join(String.fromCharCode(10)));
   process.exitCode = 1;
 } else {
   console.log("All provisional Sun/Moon event comparisons are within the configured tolerances.");
