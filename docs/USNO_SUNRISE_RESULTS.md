@@ -81,3 +81,18 @@ This is a successful **sampled model-to-model comparison**, not a blanket accura
 - USNO one-day Sun and Moon data service: https://aa.usno.navy.mil/data/RS_OneDay
 - USNO rise/set definitions and accuracy limitations: https://aa.usno.navy.mil/faq/RST_defs
 - Drik sunrise protocol: `docs/DRIK_SUNRISE_PROTOCOL.md`
+
+
+## Expanded USNO Sun/Moon benchmark (21 December 2026)
+
+The separate repeatable CI acquisition now covers 17 locations on four dates (20 March 2026, 21 June 2026, 20 December 2026 and 29 February 2024), for 68 location/date responses.
+
+- 136 sunrise/sunset events compared; maximum rounded-minute difference: 1 minute.
+- 136 Moonrise/Moonset presence cases checked; 133 non-null lunar events compared.
+- Maximum rounded-minute Moonrise/Moonset difference: 1 minute.
+- No lunar event-presence mismatches.
+- Raw responses are retained only in the temporary CI artifact, not committed.
+
+The lunar reference uses the USNO's documented apparent upper-limb convention, including lunar semidiameter, horizontal parallax and adopted horizontal refraction. This validates the experimental Swiss apparent upper-limb implementation against USNO at the current representative coordinates. It does not validate the Hindu middle-limb sunrise convention or certify the final production Panchangam sunrise choice.
+
+Workflow: https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50783184323
