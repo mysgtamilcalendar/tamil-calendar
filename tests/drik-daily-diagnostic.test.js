@@ -21,6 +21,8 @@ test("creates a clearly marked Drik sunrise-to-next-sunrise diagnostic for Penan
   assert.equal(result.status, "experimental-diagnostic-not-production-calendar-data");
   assert.equal(result.ephemeris, "3.02.00");
   assert.equal(result.date, "2026-12-20");
+  assert.equal(result.solarMonth.tamilMonth, "Margazhi");
+  assert.ok(result.solarMonth.monthStartDate <= result.date);
   assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1);
   assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1);
 
@@ -135,6 +137,12 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
   ];
 
   const seasonalDates = ["2026-03-20", "2026-06-21", "2026-09-22", "2026-12-20"];
+  const expectedMonths = {
+    "2026-03-20": "Panguni",
+    "2026-06-21": "Aani",
+    "2026-09-22": "Purattasi",
+    "2026-12-20": "Margazhi"
+  };
   for (const state of states) {
     const fileUrl = new URL(`../data/panchang_${state}.json`, import.meta.url);
     const data = JSON.parse(readFileSync(fileUrl, "utf8"));
@@ -152,6 +160,9 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
         sunriseConvention: "astronomicalUpperLimb"
       });
       const context = `${state} ${date}`;
+      assert.equal(result.solarMonth.tamilMonth, expectedMonths[date], context);
+      assert.ok(result.solarMonth.monthStartDate <= date, context);
+      assert.ok(result.solarMonth.monthStartSunrise.jdUt1 >= result.solarMonth.ingressJdUt1, context);
       assert.ok(result.dayStart.jdUt1 < result.sunset.jdUt1, context);
       assert.ok(result.sunset.jdUt1 < result.nextDayStart.jdUt1, context);
       assert.equal(result.dayPeriods.hora.day.length, 12, context);
@@ -190,6 +201,7 @@ test("supports the explicitly selected Hindu middle-limb sunrise convention", as
   });
 
   assert.equal(middle.sunriseConvention, "hinduMiddleLimb");
+  assert.equal(middle.solarMonth.tamilMonth, "Margazhi");
   assert.ok(upper.dayStart.jdUt1 < middle.dayStart.jdUt1);
   assert.ok(middle.dayStart.jdUt1 < middle.sunset.jdUt1);
   assert.ok(middle.sunset.jdUt1 < middle.nextDayStart.jdUt1);
