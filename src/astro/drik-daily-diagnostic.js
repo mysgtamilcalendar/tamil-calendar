@@ -4,6 +4,7 @@
 // moonrise/moonset, muhurta, hora, choghadiya or festival fields.
 
 import { normalizeDegrees } from "./drik-panchangam.js";
+import { calculateDayPeriods } from "./day-periods.js";
 import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -144,6 +145,29 @@ function buildMetricSegments(swe, metric, startJd, endJd, options) {
   return segments;
 }
 
+function localizePeriod(swe, period, timeZone) {
+  return {
+    ...period,
+    start: jdUtToLocalIso(swe, period.startJdUt1, timeZone),
+    end: jdUtToLocalIso(swe, period.endJdUt1, timeZone)
+  };
+}
+
+function localizeDayPeriods(swe, periods, timeZone) {
+  return {
+    ...periods,
+    rahuKalam: localizePeriod(swe, periods.rahuKalam, timeZone),
+    yamaganda: localizePeriod(swe, periods.yamaganda, timeZone),
+    gulikaKalam: localizePeriod(swe, periods.gulikaKalam, timeZone),
+    abhijitMuhurta: localizePeriod(swe, periods.abhijitMuhurta, timeZone),
+    brahmaMuhurta: localizePeriod(swe, periods.brahmaMuhurta, timeZone),
+    hora: {
+      day: periods.hora.day.map(period => localizePeriod(swe, period, timeZone)),
+      night: periods.hora.night.map(period => localizePeriod(swe, period, timeZone))
+    }
+  };
+}
+
 export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) {
   if (!swe || typeof swe.rise_trans !== "function") throw new TypeError("initialized Swiss Ephemeris is required");
   validateLocation(location);
@@ -173,6 +197,9 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
   const lunarEvents = calculateLunarEventsBetween(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, location, solarOptions
   );
+  const dayPeriods = localizeDayPeriods(swe, calculateDayPeriods(
+    date, sunrise.jdUt1, todaySolar[options.sunriseConvention].sunset.jdUt1, nextSunrise.jdUt1
+  ), location.timeZone);
 
   return {
     standard: "Drik Ganita",
@@ -186,6 +213,7 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     sunset: todaySolar[options.sunriseConvention].sunset,
     nextDayStart: nextSunrise,
     lunarEvents,
+    dayPeriods,
     segments
   };
 }
