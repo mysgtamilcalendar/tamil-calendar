@@ -49,6 +49,7 @@ These conditions are candidate generators, not final date-selection rules. For e
 ## Tests
 
 - Synthetic tests verify simultaneous overlap, month filtering and sunset nakshatra matching.
-- GitHub Actions passed on commit `9a73d3752dd182d942810ebb851ab893c64c6a4b`: 86 tests passed, 0 failed.
+- Date-level checks match published Malaysia references for 2027 Thaipusam (Penang, 22 January), Panguni Uthiram (Butterworth, 22 March), and Vaikasi Visakam (Ipoh, 20 May), plus 2026 Karthigai Deepam (Penang, 24 November).
+- GitHub Actions passed on commit `bacf6c80eecae118d0ea98a19378d4cc080dce3b`: 99 tests passed, 0 failed.
 
 Festival-specific rules for Deepavali, Vinayagar Chaturthi, Skanda Sashti, Navaratri, Janmashtami, Maha Shivaratri and other observances are not yet included.
