@@ -14,7 +14,7 @@ test("JPL boundary comparison estimates zero offset when the reference matches t
   };
   const swe = {
     SE_SUN: 0, SE_MOON: 1, SEFLG_SWIEPH: 2, ERR: -1,
-    calc: (jd, body) => ({ retflag: 2, xx: [body === 0 ? 100 + (jd - sample.boundaryJdTT) : 220 + (jd - sample.boundaryJdTT)] })
+    calc: (jd, body) => ({ retflag: 2, xx: [body === 0 ? 100 : 220 + (jd - sample.boundaryJdTT) * 10] })
   };
   const rows = [{ inputJulianDayTT: sample.boundaryJdTT, longitudeDeg: 100 }];
   const moonRows = [{ inputJulianDayTT: sample.boundaryJdTT, longitudeDeg: 220 }];
