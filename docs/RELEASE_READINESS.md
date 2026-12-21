@@ -45,7 +45,7 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50583846892
 
 ## Stage 4 current evidence and gap
 
-- The November-only next-year visibility rule has automated regression coverage; the full 12-month year navigation still needs end-to-end UI verification.
+- The November-only next-year visibility rule has automated regression coverage, and the upper year limit is now capped at 2100 (including November/December 2100 and dates after 2100). The full 12-month year navigation still needs end-to-end UI verification.
 - All 17 location Panchangam JSON files currently contain only 1–31 December 2026. A new automated test checks that month and verifies each file's coordinates and timezone against the location registry. GitHub Actions run [50615320412](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50615320412) passed.
 - The embedded 2026 festival dataset has a limited coverage test; it is not a permission-cleared, comprehensive 1940–2100 festival/observance dataset. The standalone `data/festivals.json` file is empty.
 - This means Stage 4 is not complete. Do not present the current one-month data bundle as full-year or multi-year Panchangam coverage.
