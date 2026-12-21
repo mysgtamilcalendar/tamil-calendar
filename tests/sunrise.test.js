@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import initSwe3 from "swe3wasm";
-import { calculateSolarEvents } from "../src/astro/sunrise.js";
+import { calculateLunarEvents, calculateSolarEvents } from "../src/astro/sunrise.js";
 
 test("calculates distinct upper-limb and Hindu middle-limb solar events for Penang", async () => {
   const swe = await initSwe3();
@@ -60,4 +60,27 @@ test("rejects invalid dates, coordinates and time zones", async () => {
   assert.throws(() => calculateSolarEvents(swe, "2026-02-30", valid), RangeError);
   assert.throws(() => calculateSolarEvents(swe, "2026-12-20", { ...valid, latitude: 91 }), RangeError);
   assert.throws(() => calculateSolarEvents(swe, "2026-12-20", { ...valid, timeZone: "Not/A_Zone" }), RangeError);
+});
+
+
+test("calculates local Moon rise and set events without substituting solar events", async () => {
+  const swe = await initSwe3();
+  const result = calculateLunarEvents(swe, "2026-12-20", {
+    latitude: 5.4164,
+    longitude: 100.3327,
+    elevationMeters: 10,
+    timeZone: "Asia/Kuala_Lumpur"
+  });
+
+  assert.equal(result.ephemeris, "3.02.00");
+  assert.equal(result.convention, "apparent upper limb with atmospheric refraction");
+  for (const event of [result.moonrise, result.moonset]) {
+    if (event !== null) {
+      assert.ok(Number.isFinite(event.jdUt1));
+      assert.equal(event.localDate, "2026-12-20");
+      assert.match(event.localTime, /^\\d{2}:\\d{2}:\\d{2}$/);
+    }
+  }
+  assert.ok(result.moonrise !== undefined);
+  assert.ok(result.moonset !== undefined);
 });
