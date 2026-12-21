@@ -228,9 +228,6 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     date, sunrise.jdUt1, sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
   const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1, dayPeriods.pradosha);
-  const festivalCandidates = calculateFestivalCandidates({
-    date, solarMonth, segments, sunrise, sunset, dayPeriods
-  });
   const solarMonth = calculateDrikSolarMonth(swe, date, location, {
     ...solarOptions,
     sunriseConvention,
@@ -238,6 +235,9 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     toleranceSeconds: calculationOptions.toleranceSeconds
   });
   const solarObservances = calculateSolarObservances(solarMonth);
+  const festivalCandidates = calculateFestivalCandidates({
+    date, solarMonth, segments, sunrise, sunset, dayPeriods
+  });
   const lunarMonths = localizeLunarMonths(swe, calculateDrikLunarMonths(
     swe, sunrise.jdUt1, {
       ayanamsa: calculationOptions.ayanamsa,
