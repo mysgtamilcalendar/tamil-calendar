@@ -40,3 +40,6 @@ MY & SG CALENDAR Development Team
 
 
 13. **Solar observances:** Please confirm whether Tamil New Year is assigned to Chithirai 1, Thai Pongal to Thai 1 and Aadi Perukku to Aadi 18 in the current Malaysia/Singapore edition, including any local-date or regional exceptions.
+
+
+14. **Pradosham selection:** Please confirm the exact Pradosha Kala duration and the rule when Trayodashi overlaps two consecutive evenings (which evening is selected and what minimum puja-time overlap is required).
