@@ -288,3 +288,11 @@ https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50574046305
 - Ran a temporary, non-persistent Kuala Lumpur comparison against one date in the printed Drik section. Experimental Swiss Ephemeris 3.02.00/Lahiri Tithi and Nakshatra ending times agreed with the printed times to the nearest minute. The printed sunrise table was closer to the experimental Hindu middle-limb result than the astronomical upper-limb result.
 - Removed the temporary output test after reading its CI logs. No numerical almanac values were stored in the repository.
 - This is preliminary single-sample evidence only. Do not declare the Drik engine validated or change production settings until multiple dates are checked and the publisher confirms sunrise definition, ayanamsa and data-use permission.
+
+
+### Progress update — 21 December 2026 (five-date KL Drik cross-check)
+
+- Expanded the temporary manual comparison to five Parabhava Drik dates across December 2026 and January 2027 at Kuala Lumpur.
+- On all five sampled dates, experimental Hindu middle-limb Drik Tithi and Nakshatra ending times matched the printed section to the minute, including events occurring after midnight. The printed Kuala Lumpur sunrise table was within approximately one minute of the experimental middle-limb results.
+- Removed the temporary output test. No numeric publisher values were retained as repository fixtures.
+- This materially strengthens the middle-limb/Lahiri Drik candidate, but remains a limited manual sample, not publisher approval or full-year certification. Vakya and festival rules remain unvalidated.
