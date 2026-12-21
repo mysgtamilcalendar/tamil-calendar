@@ -8,6 +8,7 @@ import { calculateSolarEvents } from "./sunrise.js";
 import { calculateMoonEvents } from "./moon-events.js";
 import { calculateDrikLunarMonth } from "./drik-lunar-month.js";
 import { calculateDrikLunisolarYear } from "./drik-lunisolar-year.js";
+import { calculateDrikTamilSolarMonth } from "./drik-solar-month.js";
 
 function formatLocalDateTimeFromJdUt1(swe, jdUt1, timeZone) {
   const utc = swe.jdut1_to_utc(jdUt1, swe.SE_GREG_CAL);
@@ -125,6 +126,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
   const drik = calculateDrikPanchangamBoundaries(swe, sunrise.jdUt1, calculationOptions);
   const lunarMonth = calculateDrikLunarMonth(swe, sunrise.jdUt1, calculationOptions);
   const lunisolarYear = calculateDrikLunisolarYear(date, lunarMonth.amanta.monthIndexZeroBased);
+  const tamilSolarMonth = calculateDrikTamilSolarMonth(swe, sunrise.jdUt1, calculationOptions);
   const intervalResult = calculateDrikAngularIntervals(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions
   );
@@ -156,6 +158,7 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
     nextSunrise: { jdUt1: nextSunrise.jdUt1, utc: nextSunriseLocal.utc, local: nextSunriseLocal.localDateTime },
     lunarMonth,
     lunisolarYear,
+    tamilSolarMonth,
     angularSegmentsAtSunrise: {
       tithi: summarizeBoundary(swe, "tithi", drik.boundaries.tithi, location.timeZone),
       nakshatra: summarizeBoundary(swe, "nakshatra", drik.boundaries.nakshatra, location.timeZone),
@@ -174,7 +177,8 @@ export function calculateDrikDailySnapshot(swe, date, location, options = {}) {
       "Sunrise convention and location coordinates remain subject to release review.",
       "Moonrise and moonset use apparent upper-limb/refraction settings and require independent validation.",
       ...lunarMonth.warnings,
-      ...lunisolarYear.warnings
+      ...lunisolarYear.warnings,
+      ...tamilSolarMonth.warnings
     ]
   };
 }
