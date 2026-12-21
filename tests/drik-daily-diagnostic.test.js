@@ -111,6 +111,7 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
     "putrajaya", "sabah", "sarawak", "selangor", "singapore", "terengganu"
   ];
 
+  const seasonalDates = ["2026-03-20", "2026-06-21", "2026-09-22", "2026-12-20"];
   for (const state of states) {
     const fileUrl = new URL(`../data/panchang_${state}.json`, import.meta.url);
     const data = JSON.parse(readFileSync(fileUrl, "utf8"));
@@ -122,25 +123,28 @@ test("runs the Drik sunrise-day diagnostic for all 17 configured calendar locati
       elevationMeters: 0,
       timeZone: referenceLocation.tz
     };
-    const result = calculateDrikDailyDiagnostic(swe, "2026-12-20", location, {
-      sunriseConvention: "astronomicalUpperLimb"
-    });
 
-    assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1, state);
-    for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
-      const intervals = result.segments[metric];
-      assert.ok(intervals.length >= 1 && intervals.length <= 5, `${state}: ${metric}`);
-      assert.equal(intervals[0].startJdUt1, result.dayStart.jdUt1);
-      assert.equal(intervals.at(-1).endJdUt1, result.nextDayStart.jdUt1);
-      for (let i = 0; i < intervals.length; i++) {
-        assert.ok(intervals[i].endJdUt1 > intervals[i].startJdUt1);
-        if (i > 0) assert.equal(intervals[i - 1].endJdUt1, intervals[i].startJdUt1);
+    for (const date of seasonalDates) {
+      const result = calculateDrikDailyDiagnostic(swe, date, location, {
+        sunriseConvention: "astronomicalUpperLimb"
+      });
+      const context = `${state} ${date}`;
+      assert.ok(result.dayStart.jdUt1 < result.nextDayStart.jdUt1, context);
+      for (const metric of ["tithi", "nakshatra", "yoga", "karana"]) {
+        const intervals = result.segments[metric];
+        assert.ok(intervals.length >= 1 && intervals.length <= 5, `${context}: ${metric}`);
+        assert.equal(intervals[0].startJdUt1, result.dayStart.jdUt1);
+        assert.equal(intervals.at(-1).endJdUt1, result.nextDayStart.jdUt1);
+        for (let i = 0; i < intervals.length; i++) {
+          assert.ok(intervals[i].endJdUt1 > intervals[i].startJdUt1);
+          if (i > 0) assert.equal(intervals[i - 1].endJdUt1, intervals[i].startJdUt1);
+        }
       }
-    }
-    for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
-      if (event !== null) {
-        assert.ok(event.jdUt1 >= result.dayStart.jdUt1, `${state}: lunar event before day start`);
-        assert.ok(event.jdUt1 < result.nextDayStart.jdUt1, `${state}: lunar event after day end`);
+      for (const event of [result.lunarEvents.moonrise, result.lunarEvents.moonset]) {
+        if (event !== null) {
+          assert.ok(event.jdUt1 >= result.dayStart.jdUt1, `${context}: lunar event before day start`);
+          assert.ok(event.jdUt1 < result.nextDayStart.jdUt1, `${context}: lunar event after day end`);
+        }
       }
     }
   }
