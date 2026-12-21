@@ -7,6 +7,7 @@ import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateDayPeriods } from "./day-periods.js";
 import { calculateDrikSolarMonth } from "./drik-solar-month.js";
 import { calculateDrikLunarMonths } from "./drik-lunar-months.js";
+import { calculateTithiObservances } from "./tithi-observances.js";
 import { calculateLunarEventsBetween, calculateSolarEvents } from "./sunrise.js";
 
 const METRICS = ["tithi", "nakshatra", "yoga", "karana"];
@@ -200,7 +201,8 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
   const nextSolar = calculateSolarEvents(swe, nextDate, location, solarOptions);
   const sunrise = todaySolar[sunriseConvention].sunrise;
   const nextSunrise = nextSolar[sunriseConvention].sunrise;
-  if (!sunrise || !nextSunrise) throw new Error("Sunrise unavailable; refusing to synthesize a Panchangam day");
+  const sunset = todaySolar[sunriseConvention].sunset;
+  if (!sunrise || !sunset || !nextSunrise) throw new Error("Solar event unavailable; refusing to synthesize a Panchangam day");
   if (!(nextSunrise.jdUt1 > sunrise.jdUt1)) throw new Error("Next sunrise must follow today's sunrise");
 
   const calculationOptions = {
@@ -213,11 +215,12 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     metric,
     buildMetricSegments(swe, metric, sunrise.jdUt1, nextSunrise.jdUt1, calculationOptions)
   ]));
+  const tithiObservances = calculateTithiObservances(segments.tithi, sunrise.jdUt1, sunset.jdUt1);
   const lunarEvents = calculateLunarEventsBetween(
     swe, sunrise.jdUt1, nextSunrise.jdUt1, location, solarOptions
   );
   const dayPeriods = localizeDayPeriods(swe, calculateDayPeriods(
-    date, sunrise.jdUt1, todaySolar[options.sunriseConvention].sunset.jdUt1, nextSunrise.jdUt1
+    date, sunrise.jdUt1, sunset.jdUt1, nextSunrise.jdUt1
   ), location.timeZone);
   const solarMonth = calculateDrikSolarMonth(swe, date, location, {
     ...solarOptions,
@@ -241,9 +244,10 @@ export function calculateDrikDailyDiagnostic(swe, date, location, options = {}) 
     location: { ...location },
     sunriseConvention,
     dayStart: sunrise,
-    sunset: todaySolar[options.sunriseConvention].sunset,
+    sunset,
     nextDayStart: nextSunrise,
     lunarEvents,
+    tithiObservances,
     dayPeriods,
     solarMonth,
     lunarMonths,
