@@ -116,3 +116,36 @@ The same instructions describe local Rahu Kalam and other timing adjustments by 
 The PDF text search did not identify an explicit ayanamsa name or a precise upper-limb/middle-limb sunrise definition. These remain unresolved. Its statements about the method are the publisher's own description, not an independent proof of astronomical accuracy.
 
 Source: https://kannanpanchangam.com/download/1617/ (English instructions, printed pages 3-5; index identifies Vakya pages 12-35 and Drik pages 48-71).
+
+
+### Confirmed edition-specific base and regional adjustment rules — 2026-2027 Parabhava
+
+The full publisher-hosted Parabhava PDF was opened and its index, English instructions and method descriptions were inspected:
+https://kannanpanchangam.com/download/2382/
+
+Its index confirms:
+- Panchangam matters — Vakkiyam: printed pages 18-41.
+- Panchangam matters — Drik: printed pages 74-97.
+- Sunrise difference table: page 169.
+- Sunrise/sunset tables: pages 174-175.
+- City longitude/latitude table: pages 145-146.
+
+The English instructions (printed pages 3-5) state that this Kannan Almanac is calculated in Malaysian Standard Time using Kuala Lumpur latitude, longitude and sunrise. Its Tamil date runs from sunrise on that date to sunrise on the next date. Tithi and Nakshatra end times are printed as clock times with a second traditional time notation.
+
+The same instructions distinguish the Kuala Lumpur base almanac from regional timing:
+- For other Malaysian cities, the book describes city sunrise-difference adjustments for Lagna and local timing. It says Tithi, Nakshatra and planetary positions in the horoscope do not change city-to-city under the stated method.
+- Rahu Kalam, other good/bad times and Horai are not fixed clock times. They are to be calculated using each city's daily sunrise and sunset, with the book's Kuala Lumpur values and city sunrise-difference table as the reference. It directs users to the author for accurate times for major cities.
+- For other countries, the instructions describe time-zone differences for Tithi, Nakshatra, Yoga, Karana and planetary positions, while local Lagna and daily timing periods depend on the destination city's sunrise and sunset. It warns against applying a simple sunrise offset in places where day length changes substantially.
+
+This is an edition-specific convention, not a universal rule for all Tamil Panchangams. Do not silently replace it with a fully independent per-city calculation, or vice versa. The project must decide which product it is reproducing: the KL-baseline Kannan Almanac with its stated city adjustments, or the publisher's separate world-city calendars.
+
+The publisher's homepage makes the distinction visible: it describes the Malaysia/Singapore Kannan Panchangam as KL-sunrise based, while separately describing its 2027 world-city calendars as customized to each city's sunrise, sunset and local time zone:
+https://kannanpanchangam.com/
+
+Still unresolved for both Vakya and Drik sections:
+- exact sunrise limb definition (upper edge or middle limb);
+- exact ayanamsa and planetary calculation configuration;
+- the detailed numeric rules and any corrections used in the Vakya tables;
+- written permission to store, test against and redistribute reference values.
+
+The edition is therefore a strong, directly inspected reference candidate, but not yet an approved production specification or a licence to reproduce its contents.
