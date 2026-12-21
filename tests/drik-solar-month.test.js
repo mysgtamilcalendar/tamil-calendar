@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import initSwe3 from "swe3wasm";
+import { calculateDrikSolarMonth } from "../src/astro/drik-solar-month.js";
+
+const kualaLumpur = {
+  latitude: 3.139,
+  longitude: 101.6869,
+  elevationMeters: 0,
+  timeZone: "Asia/Kuala_Lumpur"
+};
+
+test("calculates Drik Souramana month names for reference dates", async () => {
+  const swe = await initSwe3();
+  const cases = [
+    { date: "2026-04-20", month: "Chithirai", sign: "Mesha", index: 0 },
+    { date: "2026-06-21", month: "Aani", sign: "Mithuna", index: 2 },
+    { date: "2026-12-20", month: "Margazhi", sign: "Dhanus", index: 8 },
+    { date: "2027-01-15", month: "Thai", sign: "Makara", index: 9 }
+  ];
+
+  for (const item of cases) {
+    const result = calculateDrikSolarMonth(swe, item.date, kualaLumpur, {
+      sunriseConvention: "hinduMiddleLimb"
+    });
+    assert.equal(result.status, "experimental-drik-solar-month-not-production-data");
+    assert.equal(result.tamilMonth, item.month);
+    assert.equal(result.signName, item.sign);
+    assert.equal(result.signIndex, item.index);
+    assert.ok(result.monthStartDate <= item.date);
+    assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
+    assert.equal(result.monthStartSunrise.localDate, result.monthStartDate);
+  }
+});
+
+test("supports the full historical and future year range", async () => {
+  const swe = await initSwe3();
+  for (const date of ["1940-06-15", "2100-12-31"]) {
+    const result = calculateDrikSolarMonth(swe, date, kualaLumpur, {
+      sunriseConvention: "astronomicalUpperLimb"
+    });
+    assert.ok(result.signIndex >= 0 && result.signIndex < 12);
+    assert.ok(result.monthStartDate <= date);
+    assert.ok(result.monthStartSunrise.jdUt1 >= result.ingressJdUt1);
+  }
+});
+
+test("requires an explicit sunrise convention", async () => {
+  const swe = await initSwe3();
+  assert.throws(
+    () => calculateDrikSolarMonth(swe, "2026-12-20", kualaLumpur),
+    /sunriseConvention must explicitly/
+  );
+});
