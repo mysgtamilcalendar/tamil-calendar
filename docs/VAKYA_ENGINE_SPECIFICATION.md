@@ -95,6 +95,7 @@ A shared, neutral date/time utility may be reused only if it contains no ephemer
 - Explicit tests proving the Vakya dependency graph does not import Drik or Swiss Ephemeris modules.
 - Separate expected outputs for classical source-faithful Vakya and any later regional profile.
 - All output records carry `standard: "Vakya"`, a source/profile identifier, source edition, and warnings where the source's rounded tables limit precision.
+- `tests/vakya-isolation.test.js` enforces that modules under `src/astro/vakya/` do not import Drik calculation modules or Swiss Ephemeris.
 
 ## Release policy
 
