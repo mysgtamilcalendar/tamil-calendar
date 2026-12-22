@@ -37,7 +37,7 @@ test("service worker pre-caches the app shell on installation", async () => {
   let pending;
   worker.listeners.install({ waitUntil: (promise) => { pending = promise; } });
   await pending;
-  assert.deepEqual(worker.opened, ["my-sg-calendar-shell-v2"]);
+  assert.deepEqual(worker.opened, ["my-sg-calendar-shell-v3"]);
   assert.deepEqual(worker.added, [
     "/tamil-calendar/",
     "/tamil-calendar/index.html",
