@@ -1,8 +1,8 @@
-# MY & SG CALENDAR — Store Release Gates
+# UTHIRA Tamil Calendar MY SG — Store Release Gates
 
 **Status:** Not ready for public store submission.  
 **Last reviewed:** 22 December 2026 (latest main-branch verification)  
-**Working display name:** MY & SG CALENDAR (provisional; publisher will provide the replacement name before store metadata is finalized)
+**Working display name:** UTHIRA Tamil Calendar MY SG (provisional; publisher will provide the replacement name before store metadata is finalized)
 
 This document is the release checklist for the existing web app and future Android/iOS packages. A passing website build is not evidence that the product is store-ready.
 
