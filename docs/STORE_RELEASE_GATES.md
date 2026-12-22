@@ -92,7 +92,7 @@ This document is the release checklist for the existing web app and future Andro
 - The regional data integrity test passes, including timezone-qualified event timestamp checks and allowance for legitimately absent (`null`) moonrise/moonset events.
 - The November-only next-year visibility rule has automated regression tests; service-worker cache cleanup is scoped to this app's cache-name prefix.
 - A detailed code/platform audit is recorded in `docs/RELEASE_READINESS_AUDIT_2026-12-22.md`. It identifies the missing raster store-icon assets, incomplete store projects, selected inline-app feature quality issues and remaining calculation/data blockers.
-- A feature-level logic audit is recorded in `docs/FEATURE_LOGIC_AUDIT_2026-12-22.md`. It documents generated rather than curated baby-name combinations, approximate live birth-chart astronomy, and simplified marriage matching with silent unknown-place fallback.
+- A feature-level logic audit is recorded in `docs/FEATURE_LOGIC_AUDIT_2026-12-22.md`. The baby-name generator has since been changed to stop synthetic name generation and clearly disclose unavailable language records; its remaining Tamil candidates still need curation and meaning/source verification. Approximate live birth-chart astronomy and simplified marriage matching remain blockers. The marriage compatibility form now rejects unsupported birth places rather than silently substituting George Town.
 
 **Important limit on the offline result:** all 17 cached regional files currently contain only 1–31 December 2026. The offline test proves availability of those existing files; it does not prove full-year 2026, 1940–2100, or complete festival/Muhurtham coverage. See `docs/CURRENT_DATA_COVERAGE_AUDIT.md`.
 
