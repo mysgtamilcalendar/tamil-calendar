@@ -1,0 +1,13 @@
+name = "uthira-horoscope-api"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Create a KV namespace and bind it here before deployment:
+# [[kv_namespaces]]
+# binding = "HOROSCOPE_CACHE"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Add GEMINI_API_KEY with: npx wrangler secret put GEMINI_API_KEY
