@@ -118,3 +118,53 @@ test("requires offset-qualified timestamps and a valid tolerance", () => {
   assert.throws(() => compareDrikReferenceFixture(reference, diagnostic()), /explicit UTC offset/);
   assert.throws(() => compareDrikReferenceFixture(fixture(), diagnostic(), { toleranceMs: -1 }), /non-negative/);
 });
+
+
+test("honors the timestamp tolerance and reports differences outside it", () => {
+  const reference = fixture();
+  reference.daily_values.sunrise.normalized_iso = "2026-12-20T00:00:00Z";
+  const computed = diagnostic();
+  computed.dayStart.utc = "2026-12-20T00:00:00.500Z";
+  const within = compareDrikReferenceFixture(reference, computed, { toleranceMs: 500 });
+  assert.equal(within.results.find(item => item.field === "daily_values.sunrise").status, "pass");
+
+  computed.dayStart.utc = "2026-12-20T00:00:00.501Z";
+  const outside = compareDrikReferenceFixture(reference, computed, { toleranceMs: 500 });
+  assert.equal(outside.results.find(item => item.field === "daily_values.sunrise").status, "fail");
+});
+
+test("does not silently pass interval-count mismatches", () => {
+  const computed = diagnostic();
+  computed.segments.tithi.push({ index: 15, start: later, end: "2026-12-20T02:00:00Z" });
+  const result = compareDrikReferenceFixture(fixture(), computed);
+  assert.equal(result.results.find(item => item.field === "elements.tithi.count").status, "fail");
+  assert.equal(result.summary.failed, 1);
+});
+
+test("reports absent computed events and empty element intervals as not comparable", () => {
+  const computed = diagnostic();
+  computed.lunarEvents.moonset = null;
+  computed.segments.yoga = [];
+  const result = compareDrikReferenceFixture(fixture(), computed);
+  assert.equal(result.results.find(item => item.field === "daily_values.moonset").status, "not-comparable");
+  assert.equal(result.results.find(item => item.field === "elements.yoga").status, "not-comparable");
+  assert.equal(result.summary.notComparable, 2);
+});
+
+test("rejects date and sunrise-convention mismatches", () => {
+  const wrongDate = fixture();
+  wrongDate.place_and_day.local_date = "2026-12-21";
+  assert.throws(() => compareDrikReferenceFixture(wrongDate, diagnostic()), /local dates do not match/);
+
+  const wrongConvention = fixture();
+  wrongConvention.place_and_day.sunrise_convention = "apparentUpperLimb";
+  assert.throws(() => compareDrikReferenceFixture(wrongConvention, diagnostic()), /sunrise conventions do not match/);
+});
+
+test("marks missing element indices as not comparable", () => {
+  const reference = fixture();
+  reference.elements.karana[0].index = null;
+  const result = compareDrikReferenceFixture(reference, diagnostic());
+  assert.equal(result.results.find(item => item.field === "elements.karana[0].index").status, "not-comparable");
+  assert.equal(result.summary.notComparable, 1);
+});
