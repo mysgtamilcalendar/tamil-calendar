@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mysgtamilcalendar.github.io/tamil-calendar/schemas/baby-name-record.schema.json",
+  "title": "MY & SG CALENDAR baby-name record",
+  "description": "A provenance-first record for a reviewed baby-name catalogue. This schema does not certify the truth of a name or meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "display_name",
+    "canonical_script",
+    "romanized",
+    "language",
+    "gender_usage",
+    "meaning",
+    "meaning_language",
+    "region",
+    "source",
+    "review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_script": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name in its original or canonical writing system; do not invent a script form."
+    },
+    "romanized": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Roman transliteration, with the chosen transliteration convention documented."
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "Tamil",
+        "Telugu",
+        "Malayalam",
+        "Kannada",
+        "Hindi",
+        "Bengali",
+        "Sanskrit",
+        "Arabic",
+        "Other"
+      ]
+    },
+    "gender_usage": {
+      "type": "string",
+      "enum": [
+        "boy",
+        "girl",
+        "unisex",
+        "varies",
+        "unknown"
+      ]
+    },
+    "pronunciation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "meaning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meaning_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "publisher_or_author",
+        "reference",
+        "permission_status"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher_or_author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Page, entry, DOI, stable URL or other traceable locator."
+        },
+        "accessed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "license_or_permission": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permission_status": {
+          "type": "string",
+          "enum": [
+            "public-domain",
+            "licensed",
+            "written-permission",
+            "private-review-only",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "needs-second-review",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "reviewed_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewed_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "properties": {
+              "permission_status": {
+                "enum": [
+                  "public-domain",
+                  "licensed",
+                  "written-permission",
+                  "private-review-only"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "reviewed_by",
+          "reviewed_on"
+        ]
+      }
+    }
+  ]
+}
