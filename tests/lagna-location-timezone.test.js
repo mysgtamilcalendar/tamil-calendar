@@ -75,3 +75,31 @@ test("Birth-place timezone keeps Peninsular Malaysia and Singapore zones distinc
   assert.equal(birthZone("penang"), "Asia/Kuala_Lumpur");
   assert.equal(birthZone("singapore"), "Asia/Singapore");
 });
+
+test("Every configured birth place resolves to a supported region and IANA timezone", () => {
+  const stnStart = html.indexOf("var STN=");
+  const placesStart = html.indexOf("var BIRTH_PLACES=");
+  const placesEnd = html.indexOf("\n\nvar RAS=", placesStart);
+  assert.ok(stnStart >= 0 && placesStart > stnStart && placesEnd > placesStart);
+  const declarations = html.slice(stnStart, placesEnd);
+  const context = {};
+  vm.runInNewContext(declarations, context);
+  const stateFn = vm.runInNewContext("(" + extractFunction("birthPlaceState", "birthPlaceTimeZone") + ")", context);
+  const zoneFn = vm.runInNewContext("(" + extractFunction("birthPlaceTimeZone", "birthWallTimeToUtc") + ")", context);
+  const expectedZones = {
+    perlis: "Asia/Kuala_Lumpur", kedah: "Asia/Kuala_Lumpur",
+    penang: "Asia/Kuala_Lumpur", perak: "Asia/Kuala_Lumpur",
+    selangor: "Asia/Kuala_Lumpur", kl: "Asia/Kuala_Lumpur",
+    putrajaya: "Asia/Kuala_Lumpur", ns: "Asia/Kuala_Lumpur",
+    melaka: "Asia/Kuala_Lumpur", johor: "Asia/Kuala_Lumpur",
+    pahang: "Asia/Kuala_Lumpur", terengganu: "Asia/Kuala_Lumpur",
+    kelantan: "Asia/Kuala_Lumpur", labuan: "Asia/Kuching",
+    sabah: "Asia/Kuching", sarawak: "Asia/Kuching",
+    singapore: "Asia/Singapore"
+  };
+  for (const placeKey of Object.keys(context.BIRTH_PLACES)) {
+    const state = stateFn(placeKey);
+    assert.ok(expectedZones[state], placeKey + " must resolve to a supported state");
+    assert.equal(zoneFn(placeKey), expectedZones[state], placeKey + " must use its region's IANA timezone");
+  }
+});
