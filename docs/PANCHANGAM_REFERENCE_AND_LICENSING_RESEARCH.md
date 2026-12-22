@@ -12,9 +12,9 @@ Source: https://kannanpanchangam.com/
 
 The same site describes the Malaysia/Singapore almanac as historically calculated using Kuala Lumpur sunrise. It also describes its newer 2027 world-city calendar as customized to each city's sunrise, sunset and local time zone. These statements describe different publication contexts and should not be collapsed into one universal rule.
 
-The publisher's 2024 English user guide gives examples of applying Kuala Lumpur sunrise differences to other Malaysian cities for Lagna and good/bad time periods such as Rahu Kalam. It also says daily tithi, nakshatra and planetary positions are not changed in the same way in those horoscope examples.
+The publisher's 2024 English user guide is more specific for that edition: it describes the almanac as calculated in Malaysian Standard Time using Kuala Lumpur's latitude, longitude and sunrise; it defines the Tamil date as sunrise-to-next-sunrise; and it explains that the tithi/nakshatra end times are expressed within that sunrise-day. It gives examples of applying Kuala Lumpur sunrise differences to other Malaysian cities for Lagna and good/bad time periods such as Rahu Kalam. It also says daily tithi, nakshatra and planetary positions are not changed in the same way in those horoscope examples.
 
-Source: https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A9%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf
+Source: https://kannanpanchangam.com/wp-content/uploads/2024/05/%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%8B%E0%AE%A4%E0%AE%BF-%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%9F-%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%A9%E0%AF%8D-%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%86%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.pdf
 
 ### What this does not establish
 
