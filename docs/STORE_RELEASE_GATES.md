@@ -1,7 +1,7 @@
 # MY & SG CALENDAR — Store Release Gates
 
 **Status:** Not ready for public store submission.  
-**Last reviewed:** 20 December 2026  
+**Last reviewed:** 22 December 2026  
 **Product name:** MY & SG CALENDAR
 
 This document is the release checklist for the existing web app and future Android/iOS packages. A passing website build is not evidence that the product is store-ready.
@@ -84,11 +84,14 @@ This document is the release checklist for the existing web app and future Andro
 
 ## Current verified items
 
-- Calendar core Node tests pass on the latest completed test run recorded in GitHub Actions.
-- The isolated Swiss Ephemeris WASM proof of concept passed headless Chromium and WebKit runtime tests.
-- GitHub Pages deployment passed on a tested commit.
-- The calendar's November-only next-year visibility rule now has automated regression tests.
-- Service-worker cache cleanup is scoped to this app's cache-name prefix, with unit tests added.
+- On commit `c8ffa881632b095e83a17284b7eecc8a86c13734`, GitHub Actions run [50965103138](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50965103138) completed successfully: both `node-tests` and `browser-smoke` jobs passed.
+- The `browser-smoke` job built the isolated Swiss Ephemeris WASM proof of concept and passed its Chromium and WebKit runtime checks.
+- The same browser job passed the PWA installation/offline-reopening test, including offline retrieval and JSON parsing of all 17 currently configured regional data files.
+- GitHub Pages deployment run [50965101790](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50965101790) completed successfully for the same commit.
+- The regional data integrity test passes, including timezone-qualified event timestamp checks and allowance for legitimately absent (`null`) moonrise/moonset events.
+- The November-only next-year visibility rule has automated regression tests; service-worker cache cleanup is scoped to this app's cache-name prefix.
+
+**Important limit on the offline result:** all 17 cached regional files currently contain only 1–31 December 2026. The offline test proves availability of those existing files; it does not prove full-year 2026, 1940–2100, or complete festival/Muhurtham coverage. See `docs/CURRENT_DATA_COVERAGE_AUDIT.md`.
 
 ## Publication decision
 
