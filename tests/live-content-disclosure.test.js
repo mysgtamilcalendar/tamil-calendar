@@ -21,6 +21,11 @@ test("Muhurtham date listings are not presented as exact ceremony times", () => 
   assert.match(html, /சரியான திருமண நேரம் அல்ல/);
 });
 
+test("Muhurtham guidance uses Malaysia and Singapore without naming an individual state", () => {
+  assert.match(html, /Verify the time for Malaysia or Singapore with the local Panchangam or temple before confirming the wedding\./);
+  assert.doesNotMatch(html, /Verify the time for Penang\/Malaysia or Singapore/);
+});
+
 test("unpublished annual Muhurtham schedules are not guessed from another year", () => {
   assert.match(html, /The calendar will not guess or repeat dates from another year/i);
   assert.match(html, /வேறு ஆண்டின் தேதிகளை ஊகித்து மீண்டும் பயன்படுத்தமாட்டோம்/);
