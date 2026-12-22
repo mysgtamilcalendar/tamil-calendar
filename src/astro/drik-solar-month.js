@@ -1,6 +1,7 @@
 // Experimental Drik Souramana/Tamil solar-month boundaries.
-// The month changes on the first local sunrise after the Sun's sidereal ingress.
-// Not connected to the production calendar UI.
+// Provisional assignment: ingress before local sunset uses that civil date;
+// ingress at/after sunset uses the following civil date. The publisher-specific
+// convention still needs independent confirmation. Not production calendar data.
 
 import { normalizeDegrees } from "./drik-panchangam.js";
 import { calculateSolarEvents } from "./sunrise.js";
@@ -112,8 +113,9 @@ export function calculateDrikSolarMonth(swe, date, inputLocation, options = {}) 
   const sunset = solarEvents[sunriseConvention].sunset;
   if (!sunset) throw new Error("Sunset is unavailable for the selected local date and location");
 
-  // The documented Tamil solar-month rule assigns the month to the civil date
-  // when Sankranti occurs before sunset; otherwise it starts on the next date.
+  // This module's provisional sunset-based assignment rule: use the ingress
+  // civil date when it occurs before local sunset; otherwise use the next date.
+  // Do not treat this as a publisher-validated rule.
   const referenceJdUt1 = sunset.jdUt1 - 1 / 86400;
   const signIndex = signIndexAt(swe, referenceJdUt1, ayanamsa);
   const ingressJdUt1 = findPreviousIngress(swe, referenceJdUt1, signIndex, ayanamsa, options);
