@@ -85,6 +85,7 @@ test("Every configured birth place resolves to a supported region and IANA timez
   const context = {};
   vm.runInNewContext(declarations, context);
   const stateFn = vm.runInNewContext("(" + extractFunction("birthPlaceState", "birthPlaceTimeZone") + ")", context);
+  context.birthPlaceState = stateFn;
   const zoneFn = vm.runInNewContext("(" + extractFunction("birthPlaceTimeZone", "birthWallTimeToUtc") + ")", context);
   const expectedZones = {
     perlis: "Asia/Kuala_Lumpur", kedah: "Asia/Kuala_Lumpur",
