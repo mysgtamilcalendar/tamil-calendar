@@ -75,10 +75,10 @@ function compareElementMetric(metric, referenceItems, actualItems, toleranceMs) 
 }
 
 function computedSolarInstant(diagnostic, field) {
-  if (field === "sunrise") return diagnostic.dayStart?.localTime ?? null;
-  if (field === "sunset") return diagnostic.sunset?.localTime ?? null;
-  if (field === "moonrise") return diagnostic.lunarEvents?.moonrise?.localTime ?? null;
-  if (field === "moonset") return diagnostic.lunarEvents?.moonset?.localTime ?? null;
+  if (field === "sunrise") return diagnostic.dayStart?.utc ?? null;
+  if (field === "sunset") return diagnostic.sunset?.utc ?? null;
+  if (field === "moonrise") return diagnostic.lunarEvents?.moonrise?.utc ?? null;
+  if (field === "moonset") return diagnostic.lunarEvents?.moonset?.utc ?? null;
   return null;
 }
 
