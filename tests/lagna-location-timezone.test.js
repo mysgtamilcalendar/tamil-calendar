@@ -55,3 +55,23 @@ test("Lagna rejects an unknown location instead of silently using Penang coordin
   const date = new Date(2026, 11, 20);
   assert.equal(calculate(date, "12:00", "unknown-location"), null);
 });
+
+const birthZoneSource = extractFunction("birthPlaceTimeZone", "birthWallTimeToUtc");
+function birthZone(location) {
+  return vm.runInNewContext("(" + birthZoneSource + ")(\"place\")", {
+    BIRTH_PLACES: { place: ["Example", "உதாரணம்"] },
+    birthPlaceState: () => location,
+    $: () => ({ value: location })
+  });
+}
+
+test("Birth-place timezone uses Asia/Kuching for Labuan, Sabah and Sarawak", () => {
+  for (const location of ["labuan", "sabah", "sarawak"]) {
+    assert.equal(birthZone(location), "Asia/Kuching");
+  }
+});
+
+test("Birth-place timezone keeps Peninsular Malaysia and Singapore zones distinct", () => {
+  assert.equal(birthZone("penang"), "Asia/Kuala_Lumpur");
+  assert.equal(birthZone("singapore"), "Asia/Singapore");
+});
