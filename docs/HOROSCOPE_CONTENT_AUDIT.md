@@ -29,3 +29,16 @@ The Chromium app smoke test checks all 12 Rasi for all six categories in both la
 ## Release gate
 
 Do not call the current horoscope feature live AI. A secure server-side provider and publisher-approved credentials are required before a genuine live AI endpoint can be deployed. The existing deterministic bilingual content should remain available offline.
+
+## AI implementation progress (22 December 2026)
+
+- Added a Cloudflare Worker endpoint in `workers/horoscope/src/index.js`.
+- The endpoint accepts a calendar date from 1940–2100, one of 12 Rasis, and English or Tamil.
+- It requests six distinct sections from Gemini: overview, work, money, love, health and advice.
+- Optional Workers KV caching retains validated responses for 30 days.
+- The browser now has a **Generate AI Horoscope** action. It keeps the existing offline reading visible and displays an AI result separately when the endpoint is reachable.
+- Added Worker validation tests in `tests/horoscope-worker.test.js`.
+
+**Not live yet:** the Worker has not been deployed, no Gemini secret has been configured, and the public app route `/api/horoscope` is not connected. Until those publisher-owned Cloudflare steps are completed, the AI button will report that the service is not connected and the offline fallback remains available.
+
+The generated content is general cultural/entertainment guidance. It does not calculate or claim verified planetary transits, and it does not use birth details.
