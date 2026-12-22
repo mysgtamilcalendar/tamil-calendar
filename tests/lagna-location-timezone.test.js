@@ -50,3 +50,8 @@ test("Lagna defaults to the selected location and rejects invalid local times", 
   assert.equal(selected, defaulted);
   assert.equal(calculate(date, "25:70", "penang"), null);
 });
+
+test("Lagna rejects an unknown location instead of silently using Penang coordinates", () => {
+  const date = new Date(2026, 11, 20);
+  assert.equal(calculate(date, "12:00", "unknown-location"), null);
+});
