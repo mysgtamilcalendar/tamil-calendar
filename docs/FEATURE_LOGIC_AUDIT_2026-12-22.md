@@ -2,7 +2,7 @@
 
 **Review date:** 22 December 2026  
 **Initial audit commit:** `7b47748edb345eac7702f14377096e2ce46f7689`  
-**Follow-up implementation:** `0cc0e6423bf7cf0529c2acf76365429d080c1b27` and `ed02adcd3f5d0793e94296052b14e03987662524`  
+**Follow-up implementation:** `0cc0e6423bf7cf0529c2acf76365429d080c1b27`, `ed02adcd3f5d0793e94296052b14e03987662524`, `ab263ed3e2c19ebf5b9a442e0d85eb497d93f030` and `f800b6c4aff239e5cdd2d24360f4a65408ad62c7`  
 **Scope:** Static inspection of the main inline application in `index.html`.  
 **Production changes:** None. This document records findings; it does not change user-facing behaviour.
 
@@ -46,7 +46,7 @@ The current `calcM()` obtains date-derived Nakshatra and Rasi values through `ge
 
 The interface itself describes the rules as simplified. The calculation is not a complete, edition-specific marriage-matching engine. It does not yet calculate and verify full D1/D9 charts, all tradition-specific exceptions, or the additional factors listed in the UI.
 
-The birth-place resolver also silently falls back to George Town for an unrecognized place string. If a user enters a city not present in the configured lookup, the result can therefore use a different location without an explicit correction. The birth time is optional; without it, the date-derived star is based on the approximate morning fallback in `getPanch()`.
+The birth-place resolver originally silently fell back to George Town for an unrecognized place string; a follow-up fix now rejects unsupported nonblank places rather than substituting a different location. A further safeguard now requires birth time whenever either person's Nakshathiram remains on Auto; users without a birth time must select the known star manually. This prevents the compatibility result from silently relying on the approximate morning fallback in `getPanch()`.
 
 **Required remediation:**
 1. Make location resolution explicit: accept a known city/coordinate/time-zone record or ask the user to select a supported place; never silently substitute George Town.
