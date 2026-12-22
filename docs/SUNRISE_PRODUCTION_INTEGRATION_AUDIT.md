@@ -17,7 +17,7 @@ The module is currently not imported by the production `index.html` application.
 
 1. **No production integration:** The experimental module is not wired into the live calendar. This is safer than silently promoting an unvalidated calculation.
 2. **Separate location implementations:** The live application contains its own `STATE_COORDS` and timezone selection logic, separate from `src/data/locations.js`. This creates drift risk. The new location-registry tests do not yet prove that the live UI consumes the registry.
-3. **Birth-place timezone logic:** `birthPlaceTimeZone()` currently selects Singapore's zone for Singapore and Kuala Lumpur's zone for other birth places. This does not explicitly distinguish Sabah/Sarawak/Labuan using `Asia/Kuching`. Modern civil time is UTC+08:00 across Malaysia, but historical time-zone conversion must use the correct IANA zone and be validated before birth-chart results are treated as accurate.
+3. **Birth-place timezone logic:** `birthPlaceTimeZone()` now selects `Asia/Kuching` for Labuan, Sabah and Sarawak, `Asia/Singapore` for Singapore, and `Asia/Kuala_Lumpur` for Peninsular Malaysia. Regression tests cover all five representative region cases. This improves historical IANA-zone selection, but does not by itself validate the full birth-chart calculation.
 4. **Fallback coordinates:** The audit found that `lagnaLongitude()` fell back to Penang when an unknown location key was supplied. This was corrected: unknown keys now return no Lagna result, and a regression test protects this behaviour. The rest of the production app still needs to consume the shared location registry.
 5. **Time-scale wording:** The experimental module labels its returned Julian day as UT1, but its conversion path begins with UTC and Swiss Ephemeris UTC conversion. The exact time-scale treatment and delta-T handling must be reviewed against the chosen ephemeris API and documented precisely before production use.
 6. **Convention decision:** The correct sunrise convention for the selected Drik or Traditional Vakya edition must be confirmed with the publisher. Astronomical upper-limb and Hindu middle-limb values are not interchangeable.
@@ -27,7 +27,7 @@ The module is currently not imported by the production `index.html` application.
 ## Safe next implementation sequence
 
 1. Make the production app resolve selected location from the shared location registry, with no silent fallback for unknown keys.
-2. Make birth-place time-zone resolution use the same registry and IANA time-zone identifiers.
+2. Keep birth-place time-zone resolution aligned with the shared registry and add historical timezone regression coverage.
 3. Add unit tests for every location and historical timezone edge cases.
 4. Agree and document Drik and Vakya sunrise conventions with a permission-cleared reference source.
 5. Expand independent sunrise/sunset reference comparisons across locations and dates.
