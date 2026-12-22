@@ -1,28 +1,41 @@
 {
-  "id": "/tamil-calendar/",
   "name": "UTHIRA Tamil Calendar MY SG",
-  "short_name": "UTHIRA MY SG",
-  "description": "UTHIRA Tamil Calendar for Malaysia and Singapore, with Panchangam, festivals, Rasi horoscope and traditional calendar tools.",
-  "lang": "en-MY",
-  "start_url": "/tamil-calendar/",
-  "scope": "/tamil-calendar/",
+  "short_name": "UTHIRA",
+  "description": "Tamil calendar, panchang, festivals, Lagna, horoscope, baby names and marriage compatibility for Malaysia and Singapore.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFF6E0",
+  "background_color": "#FFF8E6",
   "theme_color": "#8B0000",
-  "categories": ["lifestyle", "books", "education"],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["lifestyle", "productivity", "utilities"],
   "icons": [
     {
-      "src": "/tamil-calendar/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/tamil-calendar/icon.svg",
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
