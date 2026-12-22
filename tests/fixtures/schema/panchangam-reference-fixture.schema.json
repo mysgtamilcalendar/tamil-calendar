@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mysgtamilcalendar.github.io/tamil-calendar/tests/fixtures/schema/panchangam-reference-fixture.schema.json",
+  "title": "MY & SG CALENDAR independent Panchangam reference fixture",
+  "description": "A provenance-first validation record. This schema defines structure only; it does not assert calendar values or source accuracy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fixture_id",
+    "calculation_standard",
+    "source",
+    "capture",
+    "place_and_day",
+    "elements",
+    "daily_values",
+    "time_periods",
+    "observances",
+    "source_notes"
+  ],
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calculation_standard": {
+      "enum": [
+        "drik",
+        "vakya"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "edition",
+        "page_or_url",
+        "published_at",
+        "accessed_at",
+        "permission"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_or_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "accessed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "permission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "private_test_use",
+            "public_display",
+            "redistribution",
+            "evidence_reference"
+          ],
+          "properties": {
+            "private_test_use": {
+              "enum": [
+                "unknown",
+                "permitted",
+                "prohibited",
+                "permission_pending"
+              ]
+            },
+            "public_display": {
+              "enum": [
+                "unknown",
+                "permitted",
+                "prohibited",
+                "permission_pending"
+              ]
+            },
+            "redistribution": {
+              "enum": [
+                "unknown",
+                "permitted",
+                "prohibited",
+                "permission_pending"
+              ]
+            },
+            "evidence_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captured_at",
+        "captured_by",
+        "review_status",
+        "reviewer",
+        "notes"
+      ],
+      "properties": {
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "captured_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "transcribed",
+            "independently_checked",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "place_and_day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "city_name",
+        "country",
+        "latitude",
+        "longitude",
+        "timezone",
+        "local_date",
+        "day_assignment_rule",
+        "sunrise_convention",
+        "time_basis"
+      ],
+      "properties": {
+        "city_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "local_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "day_assignment_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sunrise_convention": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tithi",
+        "nakshatra",
+        "yoga",
+        "karana"
+      ],
+      "properties": {
+        "tithi": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementInterval"
+          }
+        },
+        "nakshatra": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementInterval"
+          }
+        },
+        "yoga": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementInterval"
+          }
+        },
+        "karana": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementInterval"
+          }
+        }
+      }
+    },
+    "daily_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sunrise",
+        "sunset",
+        "moonrise",
+        "moonset",
+        "paksha",
+        "amanta_month",
+        "purnimanta_month",
+        "tamil_solar_month",
+        "tamil_year",
+        "samvatsara",
+        "shaka_year",
+        "samvat_year",
+        "ayana",
+        "ritu"
+      ],
+      "properties": {
+        "sunrise": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "sunset": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "moonrise": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "moonset": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "paksha": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "amanta_month": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "purnimanta_month": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "tamil_solar_month": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "tamil_year": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "samvatsara": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "shaka_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "samvat_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ayana": {
+          "$ref": "#/$defs/nullableText"
+        },
+        "ritu": {
+          "$ref": "#/$defs/nullableText"
+        }
+      }
+    },
+    "time_periods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rahu_kalam",
+        "yamagandam",
+        "gulikai",
+        "abhijit",
+        "brahma_muhurta",
+        "durmuhurta",
+        "hora",
+        "choghadiya"
+      ],
+      "properties": {
+        "rahu_kalam": {
+          "$ref": "#/$defs/nullableInterval"
+        },
+        "yamagandam": {
+          "$ref": "#/$defs/nullableInterval"
+        },
+        "gulikai": {
+          "$ref": "#/$defs/nullableInterval"
+        },
+        "abhijit": {
+          "$ref": "#/$defs/nullableInterval"
+        },
+        "brahma_muhurta": {
+          "$ref": "#/$defs/nullableInterval"
+        },
+        "durmuhurta": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nullableInterval"
+          }
+        },
+        "hora": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nullableInterval"
+          }
+        },
+        "choghadiya": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nullableInterval"
+          }
+        }
+      }
+    },
+    "observances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observance"
+      }
+    },
+    "source_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "nullableText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_text",
+        "normalized_iso",
+        "precision"
+      ],
+      "properties": {
+        "source_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized_iso": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "precision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "nullableInterval": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "notes"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/sourceTime"
+        },
+        "end": {
+          "$ref": "#/$defs/sourceTime"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "elementInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_name",
+        "normalized_name",
+        "index",
+        "start",
+        "end",
+        "assigned_local_date",
+        "continues_from_previous_day",
+        "continues_into_next_day",
+        "notes"
+      ],
+      "properties": {
+        "source_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "start": {
+          "$ref": "#/$defs/sourceTime"
+        },
+        "end": {
+          "$ref": "#/$defs/sourceTime"
+        },
+        "assigned_local_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "continues_from_previous_day": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "continues_into_next_day": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "observed_local_date",
+        "rule_id",
+        "source_explanation",
+        "notes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_local_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "rule_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_explanation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
