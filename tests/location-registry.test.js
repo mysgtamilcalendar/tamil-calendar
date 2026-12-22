@@ -57,3 +57,15 @@ test("each regional dataset uses the same reference coordinates and time zone as
 test("unknown location identifiers return null rather than a guessed region", () => {
   assert.equal(getLocation("not-a-real-region"), null);
 });
+
+test("live birth-chart coordinates match the shared location registry", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const match = html.match(/var STATE_COORDS=(\{[^;]+\});/);
+  assert.ok(match, "live STATE_COORDS must be present");
+  const liveCoordinates = JSON.parse(match[1].replace(/([a-zA-Z_][a-zA-Z0-9_]*):/g, '"$1":'));
+  for (const location of LOCATIONS) {
+    assert.ok(liveCoordinates[location.id], "missing live coordinates for " + location.id);
+    assert.equal(liveCoordinates[location.id][0], location.latitude, "latitude mismatch for " + location.id);
+    assert.equal(liveCoordinates[location.id][1], location.longitude, "longitude mismatch for " + location.id);
+  }
+});
