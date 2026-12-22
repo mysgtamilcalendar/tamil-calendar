@@ -29,7 +29,8 @@ const requiredFields = [
   "vara", "paksha", "tithi", "nakshatra", "yoga", "karana"
 ];
 const intervalFields = ["tithi", "nakshatra", "yoga", "karana"];
-const eventFields = ["sunrise", "sunset", "moonrise", "moonset"];
+const requiredEventFields = ["sunrise", "sunset"];
+const optionalEventFields = ["moonrise", "moonset"];
 
 for (const [region, expectedTimezone] of regions) {
   test(`regional dataset ${region} has consistent dates, location and Panchangam structure`, () => {
