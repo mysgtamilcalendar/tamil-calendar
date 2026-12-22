@@ -9,7 +9,24 @@ const files = new Map([
   ["/tamil-calendar/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/tamil-calendar/sw.js", ["sw.js", "text/javascript; charset=utf-8"]],
   ["/tamil-calendar/app.webmanifest", ["app.webmanifest", "application/manifest+json; charset=utf-8"]],
-  ["/tamil-calendar/icon.svg", ["icon.svg", "image/svg+xml"]]
+  ["/tamil-calendar/icon.svg", ["icon.svg", "image/svg+xml"]],
+  ["/tamil-calendar/data/panchang_johor.json", ["data/panchang_johor.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_kedah.json", ["data/panchang_kedah.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_kelantan.json", ["data/panchang_kelantan.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_kl.json", ["data/panchang_kl.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_labuan.json", ["data/panchang_labuan.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_melaka.json", ["data/panchang_melaka.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_negeri.json", ["data/panchang_negeri.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_pahang.json", ["data/panchang_pahang.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_penang.json", ["data/panchang_penang.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_perak.json", ["data/panchang_perak.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_perlis.json", ["data/panchang_perlis.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_putrajaya.json", ["data/panchang_putrajaya.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_sabah.json", ["data/panchang_sabah.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_sarawak.json", ["data/panchang_sarawak.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_selangor.json", ["data/panchang_selangor.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_singapore.json", ["data/panchang_singapore.json", "application/json"]],
+  ["/tamil-calendar/data/panchang_terengganu.json", ["data/panchang_terengganu.json", "application/json"]]
 ]);
 
 const server = createServer(async (request, response) => {
@@ -43,6 +60,18 @@ try {
   if (!firstLoad?.ok()) throw new Error(`Initial app load failed: HTTP ${firstLoad?.status()}`);
   await page.locator("#tab-calendar").waitFor({ state: "attached" });
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  const requiredOfflineData = ["/tamil-calendar/data/panchang_johor.json","/tamil-calendar/data/panchang_kedah.json","/tamil-calendar/data/panchang_kelantan.json","/tamil-calendar/data/panchang_kl.json","/tamil-calendar/data/panchang_labuan.json","/tamil-calendar/data/panchang_melaka.json","/tamil-calendar/data/panchang_negeri.json","/tamil-calendar/data/panchang_pahang.json","/tamil-calendar/data/panchang_penang.json","/tamil-calendar/data/panchang_perak.json","/tamil-calendar/data/panchang_perlis.json","/tamil-calendar/data/panchang_putrajaya.json","/tamil-calendar/data/panchang_sabah.json","/tamil-calendar/data/panchang_sarawak.json","/tamil-calendar/data/panchang_selangor.json","/tamil-calendar/data/panchang_singapore.json","/tamil-calendar/data/panchang_terengganu.json"];
+  const uncachedData = await page.evaluate(async paths => {
+    const cacheNames = await caches.keys();
+    const cache = await caches.open(cacheNames.find(name => name.startsWith("my-sg-calendar-")));
+    const missing = [];
+    for (const path of paths) {
+      if (!await cache.match(path)) missing.push(path);
+    }
+    return missing;
+  }, requiredOfflineData);
+  if (uncachedData.length) throw new Error(`Location datasets missing from offline cache: ${uncachedData.join(", ")}`);
+
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 15000 });
   if (!(await page.locator("#yearSel").count())) throw new Error("Calendar year selector is missing");
