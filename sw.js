@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'my-sg-calendar-';
-const CACHE_NAME = CACHE_PREFIX + 'shell-v2';
+const CACHE_NAME = CACHE_PREFIX + 'shell-v3';
 const APP_SHELL = [
   '/tamil-calendar/',
   '/tamil-calendar/index.html',
