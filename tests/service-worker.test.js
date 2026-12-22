@@ -42,7 +42,24 @@ test("service worker pre-caches the app shell on installation", async () => {
     "/tamil-calendar/",
     "/tamil-calendar/index.html",
     "/tamil-calendar/app.webmanifest",
-    "/tamil-calendar/icon.svg"
+    "/tamil-calendar/icon.svg",
+    "/tamil-calendar/data/panchang_johor.json",
+    "/tamil-calendar/data/panchang_kedah.json",
+    "/tamil-calendar/data/panchang_kelantan.json",
+    "/tamil-calendar/data/panchang_kl.json",
+    "/tamil-calendar/data/panchang_labuan.json",
+    "/tamil-calendar/data/panchang_melaka.json",
+    "/tamil-calendar/data/panchang_negeri.json",
+    "/tamil-calendar/data/panchang_pahang.json",
+    "/tamil-calendar/data/panchang_penang.json",
+    "/tamil-calendar/data/panchang_perak.json",
+    "/tamil-calendar/data/panchang_perlis.json",
+    "/tamil-calendar/data/panchang_putrajaya.json",
+    "/tamil-calendar/data/panchang_sabah.json",
+    "/tamil-calendar/data/panchang_sarawak.json",
+    "/tamil-calendar/data/panchang_selangor.json",
+    "/tamil-calendar/data/panchang_singapore.json",
+    "/tamil-calendar/data/panchang_terengganu.json"
   ]);
 });
 
