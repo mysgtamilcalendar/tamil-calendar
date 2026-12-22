@@ -24,7 +24,7 @@ Use a Trusted Web Activity (TWA) as the first candidate because the current prod
 ## Required publisher-owned actions before a signed release
 
 1. Confirm final Android app display name and unique application ID.
-2. Confirm access to the Google Play Console developer account and the legal publisher details.
+2. Google Play Console developer account: publisher confirmed an account exists. Still verify that it is the intended publishing account, active, and has the required owner/admin access; do not record credentials in the repository.
 3. Decide who controls the upload key and secure backup; never share the private key or passwords in chat or commit them to Git.
 4. After the first Play App Signing setup, provide the public SHA-256 App Signing certificate fingerprint for Digital Asset Links. This is a public certificate fingerprint, not a secret.
 5. Approve the final store listing, privacy policy, target audience and Data safety declarations.
