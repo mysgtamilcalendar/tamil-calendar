@@ -140,6 +140,23 @@ try {
   }
 
   await context.setOffline(true);
+  const offlineDatasetResults = await page.evaluate(async paths => {
+    const results = [];
+    for (const path of paths) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`Offline dataset request failed for ${path}: HTTP ${response.status}`);
+      const dataset = await response.json();
+      const dates = Object.keys(dataset);
+      if (!dates.length || !dataset[dates[0]]?.date) {
+        throw new Error(`Offline dataset is empty or has an unexpected structure: ${path}`);
+      }
+      results.push({ path, days: dates.length });
+    }
+    return results;
+  }, requiredOfflineData);
+  if (offlineDatasetResults.length !== 17) {
+    throw new Error(`Expected 17 offline regional datasets, loaded ${offlineDatasetResults.length}`);
+  }
   const offlineLoad = await page.reload({ waitUntil: "domcontentloaded" });
   if (!offlineLoad?.ok()) throw new Error(`Offline navigation did not return a successful cached response: ${offlineLoad?.status()}`);
   await page.locator("#tab-calendar").waitFor({ state: "attached" });
