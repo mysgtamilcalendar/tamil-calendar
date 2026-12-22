@@ -755,7 +755,7 @@ function getTime(){try{return $('timeInp').value||''}catch(e){return ''}}
 function lagnaLongitude(d,t,locationKey){
  if(!t)return null;
  var st=locationKey||( $('state')?$('state').value:'penang');
- var geo=STATE_COORDS[st]||STATE_COORDS.penang,lat=geo[0],lon=geo[1];
+ var geo=STATE_COORDS[st];if(!geo)return null;var lat=geo[0],lon=geo[1];
  var zone=st==='singapore'?'Asia/Singapore':((st==='sabah'||st==='sarawak')?'Asia/Kuching':'Asia/Kuala_Lumpur');
  var utcMs;try{utcMs=birthWallTimeToUtc(d,t,zone)}catch(e){return null}
  var jd=utcMs/86400000+2440587.5,Tc=(jd-2451545.0)/36525;
