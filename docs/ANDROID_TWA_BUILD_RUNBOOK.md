@@ -1,6 +1,7 @@
 # MY & SG CALENDAR — Android TWA build runbook
 
 **Status:** Preparation guide only. No Android package or signing key has been created.
+**CI verification:** Commit `ceb2076bf41393a24a4c5546e92022950afc12da` passed core workflow run [50979831969](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50979831969) and GitHub Pages deployment run [50979829015](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50979829015) on 22 December 2026. These validate repository tests and website deployment, not store readiness.
 **Website:** https://mysgtamilcalendar.github.io/tamil-calendar/
 **Manifest:** https://mysgtamilcalendar.github.io/tamil-calendar/app.webmanifest
 **Display name:** Provisional. The publisher will supply the final calendar name.
