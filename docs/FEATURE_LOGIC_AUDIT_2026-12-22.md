@@ -1,15 +1,16 @@
 # MY & SG CALENDAR — Feature Logic Audit: Names, Birth Charts and Compatibility
 
 **Review date:** 22 December 2026  
-**Reviewed commit:** `7b47748edb345eac7702f14377096e2ce46f7689`  
+**Initial audit commit:** `7b47748edb345eac7702f14377096e2ce46f7689`  
+**Follow-up implementation:** `0cc0e6423bf7cf0529c2acf76365429d080c1b27` and `ed02adcd3f5d0793e94296052b14e03987662524`  
 **Scope:** Static inspection of the main inline application in `index.html`.  
 **Production changes:** None. This document records findings; it does not change user-facing behaviour.
 
 ## 1. Baby-name generator — do not treat the current list as a curated catalogue
 
-The current implementation contains a hand-entered A-list and letter-specific `BABY_BASE` arrays, but it expands these arrays to as many as 100 entries by concatenating generic suffixes. For letters without a base array, it fabricates entries in the form `<letter> Name <number>`.
+The original implementation expanded letter-specific arrays with generic suffixes, fabricated placeholder names for unsupported letters, and generated non-Tamil strings by appending language suffixes to Romanized names. This inflated counts and could display combinations that were not verified names.
 
-The non-Tamil language path also appends language suffix arrays to Romanized base names. For the A-list it constructs combinations of language stems and suffixes, and can add numeric disambiguators. These operations do not establish that the resulting strings are real, culturally appropriate names, that they belong to the selected language, or that their meanings are correct.
+**Follow-up correction committed:** the Baby Names UI now deduplicates the exact stored candidates, does not generate suffix combinations or numbered placeholders, and displays a clear message when a language/letter has no records. Non-Tamil catalogues are currently reported as unavailable instead of being synthetically generated. Existing Tamil entries are labelled as candidate names; meanings, pronunciation and regional usage remain unverified. This is a containment fix, not completion of the multilingual name directory.
 
 Additional data-quality concerns visible in the current arrays:
 - Some arrays contain repeated names.
