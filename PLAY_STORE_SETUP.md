@@ -12,6 +12,10 @@
 ## What this repository change prepares
 The website now has installable-web-app metadata and a service worker that caches the application shell for offline reopening. This is a PWA preparation step; it is not yet an Android App Bundle and does not itself publish the app to Google Play.
 
+## Naming status
+- `MY & SG CALENDAR` is a temporary working display name only. The publisher will provide a replacement calendar name before store metadata and branding are finalized.
+- Keep the Android application ID independent from the display name. The suggested `com.mysgcalendar.app` is provisional and must be checked and confirmed before creating a signed release.
+
 ## Android packaging route
 Use a Trusted Web Activity (TWA) with Bubblewrap to package the HTTPS website as an Android App Bundle (AAB). Before building:
 1. Confirm the final Android application ID.
