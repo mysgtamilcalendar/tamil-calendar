@@ -53,12 +53,12 @@ for (const [region, expectedTimezone] of regions) {
       }
       for (const field of requiredEventFields) {
         assert.ok(Number.isFinite(Date.parse(day[field])), `invalid ${field} timestamp on ${date}`);
-        assert.match(day[field], /(?:Z|[+-]\\d{2}:\\d{2})$/, `${field} must include a timezone offset`);
+        assert.match(day[field], /(?:Z|[+-]\d{2}:\d{2})$/, `${field} must include a timezone offset`);
       }
       for (const field of optionalEventFields) {
         if (day[field] === null) continue;
         assert.ok(Number.isFinite(Date.parse(day[field])), `invalid ${field} timestamp on ${date}`);
-        assert.match(day[field], /(?:Z|[+-]\\d{2}:\\d{2})$/, `${field} must include a timezone offset`);
+        assert.match(day[field], /(?:Z|[+-]\d{2}:\d{2})$/, `${field} must include a timezone offset`);
       }
       for (const field of intervalFields) {
         assert.ok(Array.isArray(day[field]) && day[field].length > 0, `${field} must contain intervals on ${date}`);
