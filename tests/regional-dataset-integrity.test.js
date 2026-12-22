@@ -40,7 +40,7 @@ for (const [region, expectedTimezone] of regions) {
     assert.ok(dates.length > 0, "dataset must not be empty");
     for (const date of dates) {
       const day = dataset[date];
-      assert.match(date, /^\\d{4}-\\d{2}-\\d{2}$/);
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(day.date, date, "date key and record date must match");
       assert.ok(day.location && Number.isFinite(day.location.lat) && Number.isFinite(day.location.lon));
       assert.ok(day.location.lat >= -90 && day.location.lat <= 90);
@@ -52,7 +52,7 @@ for (const [region, expectedTimezone] of regions) {
       }
       for (const field of eventFields) {
         assert.ok(Number.isFinite(Date.parse(day[field])), `invalid ${field} timestamp on ${date}`);
-        assert.match(day[field], /(?:Z|[+-]\\d{2}:\\d{2})$/, `${field} must include a timezone offset`);
+        assert.match(day[field], /(?:Z|[+-]\d{2}:\d{2})$/, `${field} must include a timezone offset`);
       }
       for (const field of intervalFields) {
         assert.ok(Array.isArray(day[field]) && day[field].length > 0, `${field} must contain intervals on ${date}`);
