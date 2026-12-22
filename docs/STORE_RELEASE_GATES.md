@@ -1,7 +1,7 @@
 # MY & SG CALENDAR — Store Release Gates
 
 **Status:** Not ready for public store submission.  
-**Last reviewed:** 22 December 2026  
+**Last reviewed:** 22 December 2026 (latest main-branch verification)  
 **Product name:** MY & SG CALENDAR
 
 This document is the release checklist for the existing web app and future Android/iOS packages. A passing website build is not evidence that the product is store-ready.
@@ -83,6 +83,11 @@ This document is the release checklist for the existing web app and future Andro
 - [ ] Run final regression tests against the exact release commit and signed package.
 
 ## Current verified items
+
+- Latest main-branch commit reviewed for this update: `e3487aa9631741915eab3d42940695aeb036b4c6`.
+- Latest Calendar core tests run [50970714372](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50970714372) completed successfully for that commit.
+- Latest GitHub Pages deployment run [50970712464](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50970712464) completed successfully for that commit.
+- These latest checks confirm repository tests and website deployment only; they do not change the store-release decision or certify calendar calculations, full-year data coverage, licensing, or mobile packages.
 
 - Reviewed commit `b6843af23a1c4bf7084a30ef1019bec5812459a3`: GitHub Actions run [50966656050](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50966656050) completed successfully. Both `node-tests` and `browser-smoke` jobs passed.
 - The `browser-smoke` job built the isolated Swiss Ephemeris WASM proof of concept and passed its Chromium and WebKit runtime checks.
