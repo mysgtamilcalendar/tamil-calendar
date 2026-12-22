@@ -11,7 +11,7 @@ This directory is reserved for independently sourced, permission-cleared referen
 5. Have a second reviewer verify the transcription against the source.
 6. Mark the fixture `accepted` only after provenance, location, timezone, sunrise convention, and permissions are checked.
 
-See [the fixture schema](./schema/panchangam-reference-fixture.schema.json) and [the schema and capture specification](../../../docs/REFERENCE_FIXTURE_SCHEMA.md).
+See [the fixture schema](./schema/panchangam-reference-fixture.schema.json) and [the schema and capture specification](../../docs/REFERENCE_FIXTURE_SCHEMA.md).
 
 ## Comparison harness
 
