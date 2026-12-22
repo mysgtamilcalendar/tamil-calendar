@@ -14,7 +14,7 @@ Use a Trusted Web Activity (TWA) as the first candidate because the current prod
 
 ## Work that can proceed without final branding
 
-- Keep the display name provisional; do not alter final store branding yet.
+- Publisher confirmed the display name as UTHIRA Tamil Calendar MY SG on 22 December 2026; update Android branding assets and metadata to match.
 - Keep `com.mysgcalendar.app` provisional; do not generate the production package or signing key until the publisher confirms the application ID.
 - Maintain the TWA build runbook and record the exact CI results.
 - Prepare a root-origin Digital Asset Links hosting solution. Current GitHub Pages project URL is under `/tamil-calendar/`; DAL must be served from the origin root. A custom domain or separate root-hosted endpoint is required.
