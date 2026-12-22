@@ -1164,7 +1164,7 @@ async function loadAIHoroscope(i){
  var date=dateISO(sel),parts=date.split('-').map(Number);
  box.innerHTML='<p>'+T('Generating a fresh AI-assisted reading…','புதிய AI தினசரி ராசி பலன் உருவாக்கப்படுகிறது…')+'</p>';
  try{
-  var response=await fetch('/api/horoscope',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({year:parts[0],month:parts[1],day:parts[2],rasi:i,language:lang})});
+  var response=await fetch('https://uthira-horoscope-api.mysgtamilcalendar.workers.dev/api/horoscope',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({year:parts[0],month:parts[1],day:parts[2],rasi:i,language:lang})});
   var data=await response.json();
   if(!response.ok||!data.reading)throw new Error(data.error||'AI service unavailable');
   var labels=lang==='ta'?['இன்றைய பார்வை','வேலை & தொழில்','பணம் & செலவுகள்','காதல் & உறவுகள்','உடல்நலம் & நலன்','நடைமுறை வழிகாட்டல்']:['Today’s overview','Career & work','Money & spending','Love & relationships','Health & wellbeing','Practical guidance'];
