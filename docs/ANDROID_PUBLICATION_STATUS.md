@@ -51,3 +51,12 @@ Use a Trusted Web Activity (TWA) as the first candidate because the current prod
 ## Release rule
 
 Do not submit the app to Google Play until the blocking product, legal, packaging and real-device test gates are complete. Do not treat a successful GitHub Pages deployment as evidence of Android release readiness.
+
+
+## AI horoscope deployment status (22 December 2026)
+
+- AI Worker source and configuration added under `workers/horoscope/`.
+- Browser AI request action added with offline fallback.
+- Worker request validation tests added.
+- Gemini API secret, Worker deployment, optional KV binding and public `/api/horoscope` route are still pending publisher Cloudflare setup.
+- AI horoscope must not be described as live until deployment and end-to-end verification pass.
