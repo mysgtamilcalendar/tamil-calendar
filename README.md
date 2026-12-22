@@ -49,6 +49,8 @@ Run the app install/offline/mobile and bilingual horoscope browser checks:
 
 - docs/REBUILD_IMPLEMENTATION_PLAN.md — implementation progress and next steps.
 - docs/STORE_RELEASE_GATES.md — complete Android/iOS release checklist.
+- docs/PANCHANGAM_PUBLISHER_PERMISSION_REQUEST.md — draft technical clarification and permission request; not sent.
+- docs/STORE_LISTING_DRAFT.md — cautious Google Play and Apple App Store listing copy; not approved for submission.
 - docs/PRIVACY_POLICY_DRAFT.md — draft privacy policy; publisher details still required.
 - docs/HOROSCOPE_CONTENT_AUDIT.md — current bilingual Rasi content and secure live-AI requirements.
 - docs/ADR-001-SWISSEPH-WASM.md — Swiss Ephemeris browser architecture decision.
