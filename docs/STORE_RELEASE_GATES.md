@@ -82,6 +82,12 @@ This document is the release checklist for the existing web app and future Andro
 - [ ] Maintain a tested backup and recovery process for signing keys and store access.
 - [ ] Run final regression tests against the exact release commit and signed package.
 
+## External dependency — publisher clarification and permission
+
+- Prepared `docs/PANCHANGAM_PUBLISHER_PERMISSION_REQUEST.md` with edition-specific technical questions and a written permission request for private validation fixtures and any future public redistribution.
+- This is a draft only. It has not been sent. Publisher confirmation, explicit rights, and the developer's verified reply-to identity remain external dependencies.
+- Do not copy almanac numeric values into repository fixtures or redistribute them in the app until the permitted scope is confirmed in writing.
+
 ## Current verified items
 
 - Latest main-branch commit reviewed for this update: `e3487aa9631741915eab3d42940695aeb036b4c6`.
