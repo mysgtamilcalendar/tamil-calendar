@@ -1,0 +1,41 @@
+name: Generate app icons
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install SVG converter
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Create PNG icons from icon.svg
+        run: |
+          rsvg-convert --width=192 --height=192 --background-color="#8B0000" icon.svg --output=icon-192.png
+          rsvg-convert --width=512 --height=512 --background-color="#8B0000" icon.svg --output=icon-512.png
+          rsvg-convert --width=180 --height=180 --background-color="#8B0000" icon.svg --output=apple-touch-icon.png
+          rsvg-convert --width=410 --height=410 --page-width=512 --page-height=512 --left=51 --top=51 --background-color="#8B0000" icon.svg --output=icon-maskable-512.png
+
+      - name: Save PNG icons to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png
+          if git diff --cached --quiet; then
+            echo "Icons are already up to date"
+          else
+            git commit -m "Add PNG app icons"
+            git push origin HEAD:main
+          fi
