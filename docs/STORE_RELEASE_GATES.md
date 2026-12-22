@@ -2,7 +2,7 @@
 
 **Status:** Not ready for public store submission.  
 **Last reviewed:** 22 December 2026 (latest main-branch verification)  
-**Product name:** MY & SG CALENDAR
+**Working display name:** MY & SG CALENDAR (provisional; publisher will provide the replacement name before store metadata is finalized)
 
 This document is the release checklist for the existing web app and future Android/iOS packages. A passing website build is not evidence that the product is store-ready.
 
@@ -89,6 +89,8 @@ This document is the release checklist for the existing web app and future Andro
 - Do not copy almanac numeric values into repository fixtures or redistribute them in the app until the permitted scope is confirmed in writing.
 
 ## Current verified items
+
+- Latest Android runbook commit `ceb2076bf41393a24a4c5546e92022950afc12da` passed core workflow run [50979831969](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50979831969) and Pages deployment run [50979829015](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50979829015). Both workflow runs completed successfully on 22 December 2026. This confirms CI and Pages deployment only.
 
 - Latest verified main-branch commit: `85b1f7b0c6ff7c56d623b6b959e2d267797f692d` (22 December 2026).
 - Calendar core tests run [50977809735](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50977809735) completed successfully for that exact commit.
