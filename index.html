@@ -1158,7 +1158,25 @@ function resetCalendarSettings(){chartStyle='North';clockFormat='12';lang='ta';s
 function setRasiPreference(v){selectedRasi=(v==='auto'?'auto':String(v));render();saveCalendarSettings()}
 function setChart(s){chartStyle=s;render();saveCalendarSettings()}
 function setFest(f){festF=f;render()}
-function openHoro(i){var b=$('horoBox');if(b)b.innerHTML='<div class="card"><h3>'+RAS[i][2]+' '+T(RAS[i][0],RAS[i][1])+'</h3><p style="color:#805b3b;font-size:13px">'+T('Rasi lord: ','ராசி அதிபதி: ')+T(RAS[i][3],RAS[i][4])+'</p>'+horoscopeCard(i)+'</div>'}
+function horoscopeEscape(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+async function loadAIHoroscope(i){
+ var box=$('aiHoroResult');if(!box)return;
+ var date=dateISO(sel),parts=date.split('-').map(Number);
+ box.innerHTML='<p>'+T('Generating a fresh AI-assisted reading…','புதிய AI தினசரி ராசி பலன் உருவாக்கப்படுகிறது…')+'</p>';
+ try{
+  var response=await fetch('/api/horoscope',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({year:parts[0],month:parts[1],day:parts[2],rasi:i,language:lang})});
+  var data=await response.json();
+  if(!response.ok||!data.reading)throw new Error(data.error||'AI service unavailable');
+  var labels=lang==='ta'?['இன்றைய பார்வை','வேலை & தொழில்','பணம் & செலவுகள்','காதல் & உறவுகள்','உடல்நலம் & நலன்','நடைமுறை வழிகாட்டல்']:['Today’s overview','Career & work','Money & spending','Love & relationships','Health & wellbeing','Practical guidance'];
+  var keys=['overview','work','money','love','health','advice'],icons=['✨','💼','💰','❤️','🌿','🧭'],html='<div class="horoDateLine">✨ '+T('AI-assisted reading · ','AI உதவியுடன் உருவாக்கப்பட்டது · ')+horoscopeEscape(data.date)+'</div><div class="horoDetails">';
+  for(var j=0;j<keys.length;j++)html+='<section class="horoDetail"><span>'+icons[j]+'</span><div><b>'+labels[j]+'</b><p>'+horoscopeEscape(data.reading[keys[j]])+'</p></div></section>';
+  html+='</div><p class="horoDisclaimer">'+T('General cultural and entertainment guidance only; not a verified planetary forecast.','பொதுவான கலாசார மற்றும் பொழுதுபோக்கு வழிகாட்டல் மட்டுமே; சரிபார்க்கப்பட்ட கிரகப் பலன் அல்ல.')+'</p>';
+  box.innerHTML=html;
+ }catch(err){
+  box.innerHTML='<p>'+T('AI reading is not connected yet or is temporarily unavailable. The offline reading remains available above.','AI சேவை இன்னும் இணைக்கப்படவில்லை அல்லது தற்காலிகமாக கிடைக்கவில்லை. மேலே உள்ள இணையமில்லா வாசிப்பைப் பயன்படுத்தலாம்.')+'</p>';
+ }
+}
+function openHoro(i){var b=$('horoBox');if(b)b.innerHTML='<div class="card"><h3>'+RAS[i][2]+' '+T(RAS[i][0],RAS[i][1])+'</h3><p style="color:#805b3b;font-size:13px">'+T('Rasi lord: ','ராசி அதிபதி: ')+T(RAS[i][3],RAS[i][4])+'</p>'+horoscopeCard(i)+'<button type="button" onclick="loadAIHoroscope('+i+')">✨ '+T('Generate AI Horoscope','AI ராசி பலன் உருவாக்கு')+'</button><div id="aiHoroResult" aria-live="polite"></div></div>'}
 function openDate(y,m,d){
  sel=new Date(y,m,d);
  $('dateInp').value=y+'-'+pad(m+1)+'-'+pad(d);
