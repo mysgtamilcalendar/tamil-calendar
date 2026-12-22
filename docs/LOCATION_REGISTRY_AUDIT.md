@@ -34,3 +34,9 @@
 ## Release-gate impact
 
 This audit and its tests improve internal data consistency only. Gate 1 (calendar correctness), Gate 2 (regional behaviour), and Gate 3 (offline coverage) remain open. Production Panchangam accuracy and store submission are not approved by this audit.
+
+## Follow-up correction — sunrise location matrix
+
+The sunrise matrix originally maintained a second hard-coded copy of regional coordinates and passed `Asia/Kuala_Lumpur` for every location, including Singapore and East Malaysia. This could allow the test to drift from the location registry and would not exercise the registered regional IANA time zones.
+
+The matrix now imports `LOCATIONS` and uses each entry's latitude, longitude and `timeZone`. It still checks three seasonal dates and both explicit sunrise conventions for all 17 entries. This is a test-coverage correction; it does not connect the experimental sunrise module to the production UI or certify the coordinates.
