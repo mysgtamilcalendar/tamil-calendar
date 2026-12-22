@@ -90,10 +90,11 @@ This document is the release checklist for the existing web app and future Andro
 
 ## Current verified items
 
-- Latest main-branch commit reviewed for this update: `e3487aa9631741915eab3d42940695aeb036b4c6`.
-- Latest Calendar core tests run [50970714372](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50970714372) completed successfully for that commit.
-- Latest GitHub Pages deployment run [50970712464](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50970712464) completed successfully for that commit.
-- These latest checks confirm repository tests and website deployment only; they do not change the store-release decision or certify calendar calculations, full-year data coverage, licensing, or mobile packages.
+- Latest verified main-branch commit: `85b1f7b0c6ff7c56d623b6b959e2d267797f692d` (22 December 2026).
+- Calendar core tests run [50977809735](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50977809735) completed successfully for that exact commit.
+- GitHub Pages deployment run [50977808878](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50977808878) completed successfully for that exact commit.
+- The test fixes included sharing the birth-place state resolver with the timezone test VM context and explicitly mapping the Negeri Sembilan registry ID (`negeri`) to the live coordinate key (`ns`) in the location consistency test.
+- These checks confirm repository CI and Pages deployment only; they do not certify astronomical/Panchangam accuracy, full-year data coverage, licensing, or mobile packages.
 
 - Reviewed commit `b6843af23a1c4bf7084a30ef1019bec5812459a3`: GitHub Actions run [50966656050](https://github.com/mysgtamilcalendar/tamil-calendar/actions/runs/50966656050) completed successfully. Both `node-tests` and `browser-smoke` jobs passed.
 - The `browser-smoke` job built the isolated Swiss Ephemeris WASM proof of concept and passed its Chromium and WebKit runtime checks.
