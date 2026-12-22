@@ -298,16 +298,16 @@
       ],
       "properties": {
         "sunrise": {
-          "$ref": "#/$defs/nullableText"
+          "$ref": "#/$defs/sourceTime"
         },
         "sunset": {
-          "$ref": "#/$defs/nullableText"
+          "$ref": "#/$defs/sourceTime"
         },
         "moonrise": {
-          "$ref": "#/$defs/nullableText"
+          "$ref": "#/$defs/sourceTime"
         },
         "moonset": {
-          "$ref": "#/$defs/nullableText"
+          "$ref": "#/$defs/sourceTime"
         },
         "paksha": {
           "$ref": "#/$defs/nullableText"
