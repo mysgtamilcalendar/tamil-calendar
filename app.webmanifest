@@ -11,7 +11,11 @@
   "theme_color": "#8B0000",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["lifestyle", "productivity", "utilities"],
+  "categories": [
+    "lifestyle",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
