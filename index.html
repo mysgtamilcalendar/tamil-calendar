@@ -2422,7 +2422,7 @@ function submitPayoutClaim(){var st=refStats();if(eligibleClaims(st)<1){alert(T(
  else{$('payResult').innerHTML='<p><b>Saved in app. Google Sheet Web App URL not connected yet.</b></p>'}}
 
 function postToSheet(data){if(!GOOGLE_SHEET_WEBAPP_URL)return;try{fetch(GOOGLE_SHEET_WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).catch(function(){})}catch(e){}}
-function myDateKey(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'})}catch(e){return new Date().toDateString()}}
+function syncMemberToSheet(){var m=uthiraMember();if(!m||!m.contact)return;try{if(localStorage.getItem('uthira.memberSyncV2')===myDateKey())return;localStorage.setItem('uthira.memberSyncV2',myDateKey())}catch(e){}if(!m.country)m.country=String(m.contact).indexOf('+65')===0?'Singapore':'Malaysia';postToSheet(Object.assign({type:'member_registration'},m))} function myDateKey(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'})}catch(e){return new Date().toDateString()}}
 function weekKey(){var d=new Date();var day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('en-CA')}
 function weekLabel(){var d=new Date();var day=(d.getDay()+6)%7;var mon=new Date(d);mon.setDate(d.getDate()-day);var sun=new Date(mon);sun.setDate(mon.getDate()+6);var f=function(x){return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};return f(mon)+' - '+f(sun)}
 function weeklyPoints(){try{var w=JSON.parse(localStorage.getItem('uthira.weekPoints')||'{}');return w.week===weekKey()?(w.pts||0):0}catch(e){return 0}}
@@ -2437,7 +2437,7 @@ function submitMember(){var name=$('memName').value.trim(),code=$('memCode').val
  if(code==='+65'&&!(num.length===8&&(num.charAt(0)==='8'||num.charAt(0)==='9'))){alert('Singapore mobile: +65 8XXX XXXX / 9XXX XXXX');return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert(T('Please check email address, or leave it empty.','மின்னஞ்சல் முகவரியை சரிபார்க்கவும், அல்லது காலியாக விடவும்.'));return}
  if(!$('memAdult').checked){alert(T('Please tick: I confirm I am 18 years old or above.','தயவுசெய்து குறிக்கவும்: நான் 18 வயது அல்லது அதற்கு மேல் என உறுதிப்படுத்துகிறேன்.'));return}
- var member={name:name,contact:code+num,email:email,ageRange:age,state:state,language:lang,referredBy:uthiraReferredBy(),referralCode:uthiraRefCode(),appUpdates:$('memUpdates').checked?'Yes':'No',marketingConsent:$('memMarketing').checked?'Yes':'No',consentDate:new Date().toISOString(),status:'Pending Verification'};
+ var member={name:name,contact:code+num,country:code==='+65'?'Singapore':'Malaysia',email:email,ageRange:age,state:state,language:lang,referredBy:uthiraReferredBy(),referralCode:uthiraRefCode(),appUpdates:$('memUpdates').checked?'Yes':'No',marketingConsent:$('memMarketing').checked?'Yes':'No',consentDate:new Date().toISOString(),status:'Pending Verification'};
  var first=!uthiraMember();
  try{localStorage.setItem('uthira.member',JSON.stringify(member))}catch(e){}
  postToSheet(Object.assign({type:'member_registration'},member));recordReferralActivity(true);
@@ -2728,6 +2728,6 @@ function showInstallBanner(){try{
  d.innerHTML='<b>📲 '+T('Download UTHIRA App','UTHIRA செயலியை பதிவிறக்கவும்')+'</b><br><small>'+T('Install the app, register, and use it on 3 different days every month for 6 months to complete referral.','செயலியை நிறுவி, பதிவு செய்து, 6 மாதங்கள் ஒவ்வொரு மாதமும் 3 வெவ்வேறு நாட்கள் பயன்படுத்தவும்.')+'</small><br><button onclick="installUthiraApp()" style="margin-top:8px;background:#FFC107;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer">⬇️ '+T('Install App','செயலியை நிறுவவும்')+'</button>';
  document.body.insertBefore(d,document.body.firstChild);
 }catch(e){}}
-setTimeout(function(){try{recordReferralActivity();removeMiddleUthiraEmblem();showInstallBanner();ensureRewardsShortcut();showDailyLoginPopup();showLuckyDrawPromo()}catch(e){var eb=$('err');if(eb){eb.style.display='block';eb.textContent='Rewards header error: '+e.message}}},1200);
+setTimeout(function(){try{recordReferralActivity();removeMiddleUthiraEmblem();showInstallBanner();ensureRewardsShortcut();showDailyLoginPopup();showLuckyDrawPromo();syncMemberToSheet()}catch(e){var eb=$('err');if(eb){eb.style.display='block';eb.textContent='Rewards header error: '+e.message}}},1200);
 
 </script></body></html>
