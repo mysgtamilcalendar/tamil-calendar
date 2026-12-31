@@ -857,6 +857,18 @@ input.dateCustom{cursor:pointer;background:#fffdf8}
  #tab-calendar .eventTag .karinalMark{width:15px;height:15px;font-size:9px;margin:0}
 }
 </style><style>
+/* Final compact check-in and unified lucky wheel layout */
+#uthiraLoginBanner{padding:7px 12px;margin:7px auto 3px;width:min(920px,calc(100% - 28px))}
+.uthiraLoginBannerHead{font-size:13px}.uthiraLoginBannerActions .rewardBtn{padding:5px 10px;font-size:11px;margin-top:2px}
+.uthiraTrainRoute{margin:5px 2px 4px;padding-top:0;gap:2px}.uthiraTrainRoute .trainLine{top:14px;height:4px}.uthiraStation .stationDot{width:25px;height:25px}.uthiraStation b,.uthiraStation small{font-size:10px}.uthiraHeaderStatus{gap:8px;margin-top:2px}.uthiraHeaderHint{display:none}
+.uthiraSpinCard{text-align:center;background:radial-gradient(circle at 50% 0%,#fff2bd,#fff 68%);border:2px solid #e3bd57;box-shadow:0 8px 24px rgba(128,76,12,.13)}
+.uthiraSpinCard .spinWrap{display:block!important;visibility:visible!important;opacity:1!important;width:min(290px,76vw);height:min(290px,76vw);margin:18px auto 14px}
+.uthiraSpinCard #spinWheel{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden}
+.uthiraSpinCard #spinWheel span{position:absolute;display:block;left:50%;top:50%;width:30px;height:22px;margin-left:-15px;margin-top:-11px;text-align:center;font-weight:900;font-size:15px;transform-origin:50% 50%;}
+.spinPrizeExamples{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:8px auto 12px;max-width:850px}.spinPrizeExamples b{width:100%;font-size:13px;color:#6b4a12}.spinPrizeExamples span{display:inline-block;padding:7px 10px;border:1px solid #e4c779;border-radius:999px;background:#fff8e7;color:#6b3216;font-size:12px;font-weight:800}
+@media(max-width:600px){#uthiraLoginBanner{padding:6px 9px}.uthiraStation b,.uthiraStation small{font-size:9px}.uthiraSpinCard .spinWrap{width: min(260px,72vw);height:min(260px,72vw)}}
+</style>
+<style>
 /* Daily check-in compact box: no empty right space */
 #uthiraLoginBanner{width:fit-content!important;max-width:calc(100% - 16px)!important;margin:6px auto 4px!important;padding:7px 10px 8px!important;border-radius:13px!important;display:grid!important;grid-template-columns:auto auto;grid-template-areas:"head head" "card actions";column-gap:12px;align-items:center}
 #uthiraLoginBanner .uthiraLoginBannerHead{grid-area:head;display:flex;justify-content:space-between;align-items:center;font-size:12px!important;line-height:1.1;margin:0!important}
@@ -2712,14 +2724,3 @@ function showInstallBanner(){try{
 setTimeout(function(){try{recordReferralActivity();removeMiddleUthiraEmblem();showInstallBanner();ensureRewardsShortcut();showDailyLoginPopup();showLuckyDrawPromo()}catch(e){var eb=$('err');if(eb){eb.style.display='block';eb.textContent='Rewards header error: '+e.message}}},1200);
 
 </script></body></html>
-
-/* Final compact check-in and unified lucky wheel layout */
-#uthiraLoginBanner{padding:7px 12px;margin:7px auto 3px;width:min(920px,calc(100% - 28px))}
-.uthiraLoginBannerHead{font-size:13px}.uthiraLoginBannerActions .rewardBtn{padding:5px 10px;font-size:11px;margin-top:2px}
-.uthiraTrainRoute{margin:5px 2px 4px;padding-top:0;gap:2px}.uthiraTrainRoute .trainLine{top:14px;height:4px}.uthiraStation .stationDot{width:25px;height:25px}.uthiraStation b,.uthiraStation small{font-size:10px}.uthiraHeaderStatus{gap:8px;margin-top:2px}.uthiraHeaderHint{display:none}
-.uthiraSpinCard{text-align:center;background:radial-gradient(circle at 50% 0%,#fff2bd,#fff 68%);border:2px solid #e3bd57;box-shadow:0 8px 24px rgba(128,76,12,.13)}
-.uthiraSpinCard .spinWrap{display:block!important;visibility:visible!important;opacity:1!important;width:min(290px,76vw);height:min(290px,76vw);margin:18px auto 14px}
-.uthiraSpinCard #spinWheel{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden}
-.uthiraSpinCard #spinWheel span{position:absolute;display:block;left:50%;top:50%;width:30px;height:22px;margin-left:-15px;margin-top:-11px;text-align:center;font-weight:900;font-size:15px;transform-origin:50% 50%;}
-.spinPrizeExamples{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:8px auto 12px;max-width:850px}.spinPrizeExamples b{width:100%;font-size:13px;color:#6b4a12}.spinPrizeExamples span{display:inline-block;padding:7px 10px;border:1px solid #e4c779;border-radius:999px;background:#fff8e7;color:#6b3216;font-size:12px;font-weight:800}
-@media(max-width:600px){#uthiraLoginBanner{padding:6px 9px}.uthiraStation b,.uthiraStation small{font-size:9px}.uthiraSpinCard .spinWrap{width: min(260px,72vw);height:min(260px,72vw)}}
