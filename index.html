@@ -1007,7 +1007,7 @@ function applyStaticLanguage(){
  set('yearLabel',T('Year','ஆண்டு'));set('monthLabel',T('Month','மாதம்'));
  set('goBtn',T('Go →','செல் →'));set('todayBtn',T('📅 Today','📅 இன்று'));
  set('popScroll',T('⬇ Scroll down for full info ⬇','⬇ முழு விவரங்களுக்கு கீழே செல்லவும் ⬇'));
- var tabs={calendar:['📅 Calendar','📅 நாட்காட்டி'],lagna:['✨ Lagna','✨ லக்னம்'],horo:['⭐ Horoscope','⭐ ராசி பலன்'],panch:['🔥 Panchang','🔥 பஞ்சாங்கம்'],fest:['🎊 Festival','🎊 திருநாட்கள்'],baby:['👶 Baby Names','👶 குழந்தைப் பெயர்கள்'],marriage:['💍 Marriage','💍 திருமணப் பொருத்தம்'],settings:['⚙️ Settings','⚙️ அமைப்புகள்']};
+ var tabs={calendar:['📅 Calendar','📅 நாட்காட்டி'],lagna:['✨ Lagna','✨ லக்னம்'],horo:['⭐ Horoscope','⭐ ராசி பலன்'],panch:['🔥 Panchang','🔥 பஞ்சாங்கம்'],fest:['🎊 Festival','🎊 திருநாட்கள்'],baby:['👶 Baby Names','👶 குழந்தைப் பெயர்கள்'],marriage:['💍 Marriage','💍 திருமணப் பொருத்தம்'],rewards:['🎁 Rewards','🎁 பரிசுகள்'],settings:['⚙️ Settings','⚙️ அமைப்புகள்']};
  for(var k in tabs)set('b-'+k,T(tabs[k][0],tabs[k][1]));
  var ms=$('monthSel');if(ms){for(var i=0;i<ms.options.length&&i<12;i++)ms.options[i].textContent=T(GMON[i],GMONT[i])}
  var sels=[$('state'),$('settingLocation')];
@@ -1240,6 +1240,12 @@ function setLang(l){
  try{var mids=['boyName','boyDate','boyTime','boyPlace','boyStar','girlName','girlDate','girlTime','girlPlace','girlStar'];keep.marriage={};for(var mi=0;mi<mids.length;mi++)keep.marriage[mids[mi]]=$(mids[mi])?((mids[mi]==='boyDate'||mids[mi]==='girlDate')?dateFieldISO($(mids[mi])):$(mids[mi]).value):''}catch(e){}
  lang=l;var be=$('btnEN'),bt=$('btnTA');if(be)be.className=lang==='en'?'on':'';if(bt)bt.className=lang==='ta'?'on':'';
  applyStaticLanguage();buildYear();render();
+ try{var sl=$('settingLanguage');if(sl)sl.value=lang}catch(e){}
+ try{var lb=$('uthiraLoginBanner');if(lb&&lb.style.display!=='none'&&window.showDailyLoginPopup)showDailyLoginPopup()}catch(e){}
+ try{var lp=$('uthiraLuckyPromo');if(lp&&lp.classList.contains('show')&&window.showLuckyDrawPromo)showLuckyDrawPromo()}catch(e){}
+ try{if(window.ensureRewardsShortcut)ensureRewardsShortcut()}catch(e){}
+ try{if($('installBanner')&&window.showInstallBanner)showInstallBanner()}catch(e){}
+ try{if(cur==='rewards'&&window.renderRewards){var keepR={},nodes=document.querySelectorAll('#tab-rewards input,#tab-rewards select,#tab-rewards textarea');for(var ri=0;ri<nodes.length;ri++){if(nodes[ri].id)keepR[nodes[ri].id]={v:nodes[ri].value,c:nodes[ri].checked}}renderRewards();for(var rk in keepR){var rel=$(rk);if(rel){rel.value=keepR[rk].v;rel.checked=keepR[rk].c}}}}catch(e){}
  try{if(keep.festivalYear&&window.renderFestivalYear)renderFestivalYear(keep.festivalYear)}catch(e){}
  try{if($('babyLang')&&keep.baby.lang)$('babyLang').value=keep.baby.lang;if($('babyGender')&&keep.baby.gender)$('babyGender').value=keep.baby.gender;if($('babyLetter')&&keep.baby.letter)$('babyLetter').value=keep.baby.letter;if($('babySearch'))$('babySearch').value=keep.baby.search||'';renderBaby()}catch(e){}
  try{for(var mk in keep.marriage){if($(mk)){if(mk==='boyDate'||mk==='girlDate')setDateField($(mk),keep.marriage[mk]);else $(mk).value=keep.marriage[mk]}}calcM()}catch(e){}
@@ -2640,6 +2646,7 @@ function showDailyLoginPopup(){
   banner.innerHTML='<div class="uthiraLoginBannerHead"><b>✨ '+T('Daily check-in','தினசரி வருகை பதிவு')+'</b><button type="button" onclick="closeDailyLoginPopup()" aria-label="Close daily check-in">×</button></div><div id="uthiraHeaderLoginCard"></div><div class="uthiraLoginBannerActions"><button class="rewardBtn" id="uthiraHeaderClaimBtn" onclick="claimDailyLoginPoints()">'+T('Collect points','புள்ளிகளைப் பெறுங்கள்')+'</button></div>';
   host.appendChild(banner);
  }
+ var head=banner.querySelector('.uthiraLoginBannerHead b');if(head)head.textContent='✨ '+T('Daily check-in','தினசரி வருகை பதிவு');
  var card=$('uthiraHeaderLoginCard');
  if(card){
   var state=dailyLoginState(),days='';
@@ -2659,17 +2666,15 @@ function openLuckyDrawPromo(){closeLuckyDrawPromo();openUthiraRewards();}
 function showLuckyDrawPromo(){
  /* v2 key intentionally resets the old dismissed flag so the restored promo appears after this update. */
  try{if(sessionStorage.getItem('uthira.luckyPromoClosed.v2')===myDateKey())return}catch(e){}
- var p=$('uthiraLuckyPromo');if(!p){p=document.createElement('div');p.id='uthiraLuckyPromo';p.setAttribute('role','button');p.setAttribute('tabindex','0');p.onclick=openLuckyDrawPromo;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLuckyDrawPromo()}};
+ var p=$('uthiraLuckyPromo');if(!p){p=document.createElement('div');p.id='uthiraLuckyPromo';p.setAttribute('role','button');p.setAttribute('tabindex','0');p.onclick=openLuckyDrawPromo;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLuckyDrawPromo()}};document.body.appendChild(p);}
   p.innerHTML='<button class="promoClose" type="button" aria-label="Close lucky draw notice" onclick="event.stopPropagation();closeLuckyDrawPromo()">×</button><div class="promoVisual">🎁 🏆 ✨</div><div class="promoTitle">'+T('Monthly Lucky Draw is here!','மாதாந்திர அதிர்ஷ்ட குலுக்கல் வந்துவிட்டது!')+'</div><p class="promoText">'+T('Collect points, redeem your draw entry and explore this month’s prizes. Tap to visit UTHIRA Rewards.','புள்ளிகளைச் சேகரித்து குலுக்கல் நுழைவைப் பெற்று இந்த மாதப் பரிசுகளைப் பாருங்கள். UTHIRA Rewards-ஐ திறக்க தட்டவும்.')+'</p><span class="promoAction">'+T('VIEW PRIZES & REWARDS →','பரிசுகள் மற்றும் வெகுமதிகளைப் பார்க்க →')+'</span>';
-  document.body.appendChild(p);
- }
  p.classList.add('show');
 }
 
 function ensureRewardsShortcut(){
- if(!$('uthiraRewardsShortcut')){
-  var b=document.createElement('button');b.id='uthiraRewardsShortcut';b.type='button';b.textContent='🎁 '+T('Check Rewards','பரிசுகளைப் பார்க்க');b.onclick=openUthiraRewards;document.body.appendChild(b);
- }
+ var b=$('uthiraRewardsShortcut');
+ if(!b){b=document.createElement('button');b.id='uthiraRewardsShortcut';b.type='button';b.onclick=openUthiraRewards;document.body.appendChild(b);}
+ b.textContent='🎁 '+T('Check Rewards','பரிசுகளைப் பார்க்க');
 }
 
 function renderRewards(){var el=$('tab-rewards');if(!el)return;var p=getPanch(sel);
@@ -2722,8 +2727,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 window.addEventListener('appinstalled',function(){try{localStorage.setItem('uthira.installedAt',myDateKey())}catch(e){}var b=document.getElementById('installBanner');if(b)b.remove();recordReferralActivity()});
 function installUthiraApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.then(function(){deferredInstallPrompt=null})}else{alert(T('To install: Android Chrome tap menu (3 dots) then Install app / Add to Home screen. iPhone Safari tap Share then Add to Home Screen. Then open UTHIRA from home screen and register.','நிறுவ: Android Chrome மெனு (3 புள்ளிகள்) பின் Install app / Add to Home screen. iPhone Safari Share பின் Add to Home Screen. பின் முகப்புத் திரையில் இருந்து UTHIRA திறந்து பதிவு செய்யவும்.'))}}
 function showInstallBanner(){try{
- var q=new URLSearchParams(location.search);if(!(q.get('install')||q.get('ref')))return;if(isStandaloneApp())return;if(document.getElementById('installBanner'))return;
- var d=document.createElement('div');d.id='installBanner';
+ var q=new URLSearchParams(location.search);if(!(q.get('install')||q.get('ref')))return;if(isStandaloneApp())return;var d=document.getElementById('installBanner');if(!d){d=document.createElement('div');d.id='installBanner';}
  d.style.cssText='position:sticky;top:0;z-index:9999;background:linear-gradient(135deg,#4A0000,#8B0000);color:#fff;padding:12px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25)';
  d.innerHTML='<b>📲 '+T('Download UTHIRA App','UTHIRA செயலியை பதிவிறக்கவும்')+'</b><br><small>'+T('Install the app, register, and use it on 3 different days every month for 6 months to complete referral.','செயலியை நிறுவி, பதிவு செய்து, 6 மாதங்கள் ஒவ்வொரு மாதமும் 3 வெவ்வேறு நாட்கள் பயன்படுத்தவும்.')+'</small><br><button onclick="installUthiraApp()" style="margin-top:8px;background:#FFC107;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer">⬇️ '+T('Install App','செயலியை நிறுவவும்')+'</button>';
  document.body.insertBefore(d,document.body.firstChild);
