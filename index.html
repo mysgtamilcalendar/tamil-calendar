@@ -974,7 +974,7 @@ input.dateCustom{cursor:pointer;background:#fffdf8}
  #goBtn,#todayBtn{height:38px!important;min-height:38px!important}
  .tabs{gap:4px!important;padding:5px!important}
  .tabs button{min-height:34px!important;padding:3px 1px!important;font-size:10.5px!important}
- #uthiraLuckyPromo{left:10px!important;right:10px!important;bottom:56px!important;width:auto!important;max-height:38vh!important;overflow:auto!important;padding:10px 12px 11px!important;border-radius:15px!important}
+ #uthiraLuckyPromo{left:10px!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:46dvh!important;overflow:auto!important;padding:10px 12px 11px!important;border-radius:15px!important;z-index:10050!important} #uthiraLuckyPromo.show{display:block!important;visibility:visible!important;opacity:1!important}
  #uthiraLuckyPromo .promoVisual{font-size:22px!important;line-height:1!important;margin:0 34px 3px 0!important}
  #uthiraLuckyPromo .promoTitle{font-size:17px!important;line-height:1.15!important;margin:0 30px 4px 0!important}
  #uthiraLuckyPromo .promoText{font-size:12px!important;line-height:1.35!important;margin:0 0 8px!important}
@@ -1379,7 +1379,7 @@ function setLang(l){
  try{for(var mk in keep.marriage){if($(mk)){if(mk==='boyDate'||mk==='girlDate')setDateField($(mk),keep.marriage[mk]);else $(mk).value=keep.marriage[mk]}}calcM()}catch(e){}
  try{saveCalendarSettings()}catch(e){}
 }
-function goToday(){var n=new Date();sel=new Date(n.getFullYear(),n.getMonth(),n.getDate());$('dateInp').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());sync();render()}
+function goToday(){try{var key=(typeof myDateKey==='function')?myDateKey():'';var pp=String(key).split('-').map(Number);if(pp.length===3&&pp[0]&&pp[1]&&pp[2])sel=new Date(pp[0],pp[1]-1,pp[2]);else{var n=new Date();sel=new Date(n.getFullYear(),n.getMonth(),n.getDate())}try{buildYear()}catch(e){}try{sync()}catch(e){}try{if(window.closePop)closePop()}catch(e){}try{showTab('calendar')}catch(e){try{render()}catch(e2){}}setTimeout(function(){try{var card=document.querySelector('#tab-calendar .calendarHead')||document.querySelector('#tab-calendar .card');if(card)card.scrollIntoView({behavior:'smooth',block:'start'});var cell=document.querySelector('#tab-calendar .calendarDay.today');if(cell){cell.style.outline='4px solid #f59e0b';cell.style.outlineOffset='-4px';setTimeout(function(){cell.style.outline='';cell.style.outlineOffset=''},2200)}}catch(e){}},80)}catch(e){try{var n2=new Date();sel=new Date(n2.getFullYear(),n2.getMonth(),n2.getDate());sync();showTab('calendar')}catch(e2){}}}
 function stepDateField(id,unit,step,callbackName){var el=$(id);if(!el)return;var value=dateFieldISO(el);if(!value){if(id==='dateInp'||id==='calendarDateInp'){value=sel.getFullYear()+'-'+pad(sel.getMonth()+1)+'-'+pad(sel.getDate());}else{return;}}var parts=value.split('-').map(Number);if(parts.length!==3||!parts[0]||!parts[1]||!parts[2])return;var y=parts[0],m=parts[1]-1,d=parts[2];if(unit==='year')y+=step;else if(unit==='month'){m+=step;if(m<0){m=11;y--;}else if(m>11){m=0;y++;}}var minYear=(id==='boyDate'||id==='girlDate')?1900:1940,maxYear=(id==='boyDate'||id==='girlDate')?2100:calendarMaxYear();if(y<minYear||y>maxYear)return;var lastDay=new Date(y,m+1,0).getDate();d=Math.min(d,lastDay);setDateField(el,y+'-'+pad(m+1)+'-'+pad(d));if(typeof window[callbackName]==='function')window[callbackName]();}
 
 function calendarMaxYear(){var now=new Date();return now.getFullYear()+(now.getMonth()>=10?1:0);}
@@ -1637,7 +1637,7 @@ uthiraNotifyApplyInstallDefaults();
 window.addEventListener('load',function(){uthiraNotifyApplyInstallDefaults();setTimeout(function(){var p=uthiraNotifyPrefs();if(p.enabled){uthiraNotifyCacheSave(p);checkUthiraDueNotifications();}},3500);});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(checkUthiraDueNotifications,800);});
 
-function showTab(id){cur=id;var ids=['calendar','lagna','horo','panch','fest','baby','marriage','rewards','settings'];for(var i=0;i<ids.length;i++){var el=$('tab-'+ids[i]);if(el)el.style.display=ids[i]===id?'block':'none';var b=$('b-'+ids[i]);if(b)b.className=ids[i]===id?'on':''}render();try{if(id==='lagna')renderLagna();}catch(e){}try{if(id==='baby')renderBaby();}catch(e){}try{if(id==='marriage')calcM();}catch(e){}try{if(id==='rewards')renderRewards();}catch(e){}try{if(window.ensureRewardsShortcut)ensureRewardsShortcut()}catch(e){}try{if(id==='rewards'){var lp=$('uthiraLuckyPromo');if(lp)lp.classList.remove('show')}}catch(e){}}
+function showTab(id){cur=id;var ids=['calendar','lagna','horo','panch','fest','baby','marriage','rewards','settings'];for(var i=0;i<ids.length;i++){var el=$('tab-'+ids[i]);if(el)el.style.display=ids[i]===id?'block':'none';var b=$('b-'+ids[i]);if(b)b.className=ids[i]===id?'on':''}render();try{if(id==='lagna')renderLagna();}catch(e){}try{if(id==='baby')renderBaby();}catch(e){}try{if(id==='marriage')calcM();}catch(e){}try{if(id==='rewards')renderRewards();}catch(e){}try{if(window.ensureRewardsShortcut)ensureRewardsShortcut()}catch(e){}try{if(id==='rewards'){var lp=$('uthiraLuckyPromo');if(lp)lp.classList.remove('show')}else if(window.showLuckyDrawPromo){setTimeout(function(){try{showLuckyDrawPromo()}catch(e){}},450)}}catch(e){}}
 var birthTimeValue='';
 function getTime(){try{var v=$('timeInp')?$('timeInp').value:'';if(v){birthTimeValue=v;return v}if(birthTimeValue)return birthTimeValue;try{birthTimeValue=localStorage.getItem('uthira.birthTime')||''}catch(e){}return birthTimeValue||''}catch(e){return birthTimeValue||''}}
 function setBirthTime(v){birthTimeValue=v||'';try{if(birthTimeValue)localStorage.setItem('uthira.birthTime',birthTimeValue);else localStorage.removeItem('uthira.birthTime')}catch(e){}var top=$('timeInp');if(top&&top.value!==birthTimeValue)top.value=birthTimeValue;renderLagna()}
@@ -3115,11 +3115,11 @@ function showDailyLoginPopup(){
  banner.style.display='block';
 }
 function refreshDailyLoginBanner(){var b=$('uthiraLoginBanner');if(!b)return;var wasHidden=b.style.display==='none';showDailyLoginPopup();if(wasHidden)b.style.display='none'}
-function closeLuckyDrawPromo(){var p=$('uthiraLuckyPromo');if(p)p.classList.remove('show');try{localStorage.setItem('uthira.luckyPromoClosed.v3',myDateKey())}catch(e){}}
+function closeLuckyDrawPromo(){var p=$('uthiraLuckyPromo');if(p)p.classList.remove('show');try{localStorage.setItem('uthira.luckyPromoClosed.v4',myDateKey())}catch(e){}}
 function openLuckyDrawPromo(){closeLuckyDrawPromo();openUthiraRewards();}
 function showLuckyDrawPromo(){
  if(typeof cur!=='undefined'&&cur==='rewards'){var oldP=$('uthiraLuckyPromo');if(oldP)oldP.classList.remove('show');return}
- try{if(localStorage.getItem('uthira.luckyPromoClosed.v3')===myDateKey())return}catch(e){}
+ try{if(localStorage.getItem('uthira.luckyPromoClosed.v4')===myDateKey())return}catch(e){}
  var p=$('uthiraLuckyPromo');if(!p){p=document.createElement('div');p.id='uthiraLuckyPromo';p.setAttribute('role','button');p.setAttribute('tabindex','0');p.onclick=openLuckyDrawPromo;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLuckyDrawPromo()}};document.body.appendChild(p);}
   p.innerHTML='<button class="promoClose" type="button" aria-label="Close lucky draw notice" onclick="event.stopPropagation();closeLuckyDrawPromo()">×</button><div class="promoVisual">🎁 🏆 ✨</div><div class="promoTitle">'+T('Monthly Lucky Draw is here!','மாதாந்திர அதிர்ஷ்ட குலுக்கல் வந்துவிட்டது!')+'</div><p class="promoText">'+T('Collect points, redeem your draw entry and explore this month’s prizes. Tap to visit UTHIRA Rewards.','புள்ளிகளைச் சேகரித்து குலுக்கல் நுழைவைப் பெற்று இந்த மாதப் பரிசுகளைப் பாருங்கள். UTHIRA Rewards-ஐ திறக்க தட்டவும்.')+'</p><span class="promoAction">'+T('VIEW PRIZES & REWARDS →','பரிசுகள் மற்றும் வெகுமதிகளைப் பார்க்க →')+'</span>';
  p.classList.add('show');
@@ -3198,6 +3198,6 @@ function showInstallBanner(){try{
  document.body.insertBefore(d,document.body.firstChild);
 }catch(e){}}
 window.addEventListener('online',function(){retryPendingMemberSync();syncMemberToSheet()});
-setTimeout(function(){try{recordReferralActivity();removeMiddleUthiraEmblem();showInstallBanner();ensureRewardsShortcut();showDailyLoginPopup();showLuckyDrawPromo();retryPendingMemberSync();syncMemberToSheet()}catch(e){var eb=$('err');if(eb){eb.style.display='block';eb.textContent='Rewards header error: '+e.message}}},1200);
+setTimeout(function(){try{recordReferralActivity()}catch(e){}try{removeMiddleUthiraEmblem()}catch(e){}try{showInstallBanner()}catch(e){}try{ensureRewardsShortcut()}catch(e){}try{showDailyLoginPopup()}catch(e){}try{showLuckyDrawPromo()}catch(e){}try{retryPendingMemberSync()}catch(e){}try{syncMemberToSheet()}catch(e){}},700);setTimeout(function(){try{showLuckyDrawPromo()}catch(e){}},2200);setTimeout(function(){try{showLuckyDrawPromo()}catch(e){}},4200);
 
 </script></body></html>
