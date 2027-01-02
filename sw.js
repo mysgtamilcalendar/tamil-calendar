@@ -147,4 +147,3 @@ self.addEventListener("periodicsync", (event) => {
     }
   })());
 });
-
