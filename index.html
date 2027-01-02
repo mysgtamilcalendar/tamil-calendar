@@ -1602,7 +1602,7 @@ async function disableUthiraNotifications(){
 function uthiraNotifyToggle(cat,on){
  var p=uthiraNotifyPrefs();p[cat]=!!on;if(on)p.enabled=true;
  saveUthiraNotifyPrefs(p);
- try{if(!on&&cat==='rewards'){var _lp=$('uthiraLuckyPromo');if(_lp)_lp.classList.remove('show')}if(!on&&cat==='daily'){var _lb=$('uthiraLoginBanner');if(_lb)_lb.style.display='none'}}catch(e){}
+ try{if(on&&cat==='rewards'){window.__uthiraRewardsPopupShownThisLoad=false;setTimeout(function(){try{showLuckyDrawPromo()}catch(e){}},350)}if(!on&&cat==='rewards'){var _lp=$('uthiraLuckyPromo');if(_lp)_lp.classList.remove('show')}if(!on&&cat==='daily'){var _lb=$('uthiraLoginBanner');if(_lb)_lb.style.display='none'}}catch(e){}
  if(on&&uthiraNotifyPermission()!=='granted')enableUthiraNotifications();
  else if(on)setTimeout(checkUthiraDueNotifications,600);
 }
@@ -3168,12 +3168,13 @@ function showDailyLoginPopup(){
  banner.style.display='block';
 }
 function refreshDailyLoginBanner(){var b=$('uthiraLoginBanner');if(!b)return;var wasHidden=b.style.display==='none';showDailyLoginPopup();if(wasHidden)b.style.display='none'}
-function closeLuckyDrawPromo(){var p=$('uthiraLuckyPromo');if(p)p.classList.remove('show')}
+function closeLuckyDrawPromo(){try{window.__uthiraRewardsPopupShownThisLoad=true}catch(e){}var p=$('uthiraLuckyPromo');if(p)p.classList.remove('show')}
 function openLuckyDrawPromo(){closeLuckyDrawPromo();openUthiraRewards();}
 function showLuckyDrawPromo(){
  try{var _p=(typeof uthiraNotifyPrefs==='function')?uthiraNotifyPrefs():null;if(_p&&_p.rewards===false){var _off=$('uthiraLuckyPromo');if(_off)_off.classList.remove('show');return}}catch(e){}
- try{var _cur=$('uthiraLuckyPromo');var _today=(typeof myDateKey==='function')?myDateKey():new Date().toDateString();if(!(_cur&&_cur.classList.contains('show'))&&localStorage.getItem('uthira.rewardsPopupShownDate')===_today)return;localStorage.setItem('uthira.rewardsPopupShownDate',_today)}catch(e){}
+ try{var _cur=$('uthiraLuckyPromo');if(!(_cur&&_cur.classList.contains('show'))&&window.__uthiraRewardsPopupShownThisLoad)return}catch(e){}
  if(typeof cur!=='undefined'&&cur==='rewards'){var oldP=$('uthiraLuckyPromo');if(oldP)oldP.classList.remove('show');return}
+ try{window.__uthiraRewardsPopupShownThisLoad=true}catch(e){}
  var p=$('uthiraLuckyPromo');if(!p){p=document.createElement('div');p.id='uthiraLuckyPromo';p.setAttribute('role','button');p.setAttribute('tabindex','0');p.onclick=openLuckyDrawPromo;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLuckyDrawPromo()}};document.body.appendChild(p);}
   p.innerHTML='<button class="promoClose" type="button" aria-label="Close lucky draw notice" onclick="event.stopPropagation();closeLuckyDrawPromo()">×</button><div class="promoVisual">🎁 🏆 ✨</div><div class="promoTitle">'+T('Monthly Lucky Draw is here!','மாதாந்திர அதிர்ஷ்ட குலுக்கல் வந்துவிட்டது!')+'</div><p class="promoText">'+T('Collect points, redeem your draw entry and explore this month’s prizes. Tap to visit UTHIRA Rewards.','புள்ளிகளைச் சேகரித்து குலுக்கல் நுழைவைப் பெற்று இந்த மாதப் பரிசுகளைப் பாருங்கள். UTHIRA Rewards-ஐ திறக்க தட்டவும்.')+'</p><span class="promoAction">'+T('VIEW PRIZES & REWARDS →','பரிசுகள் மற்றும் வெகுமதிகளைப் பார்க்க →')+'</span>';
  p.classList.add('show');
@@ -3205,6 +3206,7 @@ function renderRewards(){var el=$('tab-rewards');if(!el)return;try{enforceRememb
  +'<div class="card" id="payoutCard"><h2>🏦 '+T('Section B: Referral Payout Claim','பிரிவு B: பரிந்துரை கட்டண கோரிக்கை')+'</h2><p>'+T('Malaysia RM6 / Singapore SGD2 for every 5 successful referrals. This form unlocks automatically when you are eligible. Bank/e-wallet details are collected only when eligible to claim.','ஒவ்வொரு 5 வெற்றிகரமான பரிந்துரைகளுக்கும் Malaysia RM6 / Singapore SGD2. தகுதி பெற்றதும் இந்த படிவம் தானாக திறக்கும். கோர தகுதி பெற்ற பின் மட்டுமே bank/e-wallet விவரங்கள் சேகரிக்கப்படும்.')+'</p>'
  +'<button class="rewardBtn" onclick="togglePayoutTerms()">📜 '+T('Terms & Conditions','விதிமுறைகள்')+'</button>'
  +'<div id="payoutTerms" style="display:block;margin-top:10px;padding:12px;background:#fff;border:1px solid #e6c87a;border-radius:14px;text-align:left"><b>'+T('Payout Claim Terms & Conditions','கட்டண கோரிக்கை விதிமுறைகள்')+'</b><ol style="margin:8px 0 0 18px;padding:0;line-height:1.6">'
+ +'<li>'+T('Existing member referral points: +10 points are calculated only once, after your friend successfully installs UTHIRA app, registers and verifies email. No points for sharing, clicking the link, or browser-only use. Successful referrals for this Section B also count only installed-app activity under these Terms & Conditions.','ஏற்கனவே உள்ள உறுப்பினர் பரிந்துரை புள்ளிகள்: உங்கள் நண்பர் UTHIRA செயலியை வெற்றிகரமாக நிறுவி, பதிவு செய்து, மின்னஞ்சலை உறுதிப்படுத்திய பின் மட்டுமே ஒருமுறை +10 புள்ளிகள் கணக்கிடப்படும். பகிர்வதற்கு, இணைப்பை தட்டுவதற்கு அல்லது browser மட்டும் பயன்படுத்துவதற்கு புள்ளிகள் இல்லை. இந்த பிரிவு B வெற்றிகரமான பரிந்துரைகளும் இந்த விதிமுறைகளின் கீழ் நிறுவிய செயலி பயன்பாட்டை மட்டுமே கணக்கிடும்.')+'</li>'
  +'<li>'+T('Claim unlocks only after every 5 successful referrals are verified and approved by admin. Next 5 successful referrals unlock another claim.','ஒவ்வொரு 5 வெற்றிகரமான பரிந்துரைகளும் சரிபார்க்கப்பட்டு நிர்வாகி அங்கீகரித்த பின் மட்டுமே கோரிக்கை திறக்கும். அடுத்த 5 வெற்றிகரமான பரிந்துரைகளுக்கு மற்றொரு கோரிக்கை திறக்கும்.')+'</li>'
  +'<li>'+T('Payout amount: Malaysia RM6 / Singapore SGD2 for each milestone. Amount follows the country selected in the claim form and may be verified by admin.','கட்டண தொகை: ஒவ்வொரு மைல்கல்லுக்கும் Malaysia RM6 / Singapore SGD2. தொகை கோரிக்கை படிவத்தில் தேர்ந்தெடுத்த நாட்டின்படி இருக்கும்; நிர்வாகி சரிபார்க்கலாம்.')+'</li>'
  +'<li>'+T('One claim per milestone only. Self-referrals, duplicate/fake accounts and suspicious activity will be disqualified and the claim may be rejected.','ஒரு மைல்கல்லுக்கு ஒரு கோரிக்கை மட்டும். சுய பரிந்துரை, நகல்/போலி கணக்கு மற்றும் சந்தேக செயல்பாடு தகுதி நீக்கம் செய்யப்படும்; கோரிக்கை நிராகரிக்கப்படலாம்.')+'</li>'
@@ -3244,10 +3246,12 @@ function recordReferralActivity(force){try{
 var deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstallPrompt=e;showInstallBanner()});
 window.addEventListener('appinstalled',function(){try{localStorage.setItem('uthira.installedAt',myDateKey())}catch(e){}var b=document.getElementById('installBanner');if(b)b.remove();recordReferralActivity()});
-function installUthiraApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.then(function(){deferredInstallPrompt=null})}else{uthiraAlert(T('To install: Android Chrome tap menu (3 dots) then Install app / Add to Home screen. iPhone Safari tap Share then Add to Home Screen. Then open UTHIRA from home screen and register.','நிறுவ: Android Chrome மெனு (3 புள்ளிகள்) பின் Install app / Add to Home screen. iPhone Safari Share பின் Add to Home Screen. பின் முகப்புத் திரையில் இருந்து UTHIRA திறந்து பதிவு செய்யவும்.'))}}
-function closeInstallMiniPopup(){var d=document.getElementById('installBanner');if(d)d.remove()}
+function installUthiraApp(){if(deferredInstallPrompt){var _dp=deferredInstallPrompt;deferredInstallPrompt=null;_dp.prompt();_dp.userChoice.then(function(_c){if(_c&&_c.outcome==='accepted'){try{localStorage.setItem('uthira.installedAt',myDateKey())}catch(e){}closeInstallMiniPopup()}})}else{try{localStorage.setItem('uthira.installClickedDate',myDateKey())}catch(e){}closeInstallMiniPopup();uthiraAlert(T('To install: Android Chrome tap menu (3 dots) then Install app / Add to Home screen. iPhone Safari tap Share then Add to Home Screen. Then open UTHIRA from home screen and register.','நிறுவ: Android Chrome மெனு (3 புள்ளிகள்) பின் Install app / Add to Home screen. iPhone Safari Share பின் Add to Home Screen. பின் முகப்புத் திரையில் இருந்து UTHIRA திறந்து பதிவு செய்யவும்.'))}}
+function closeInstallMiniPopup(){try{window.__uthiraInstallPopupClosedThisLoad=true}catch(e){}var d=document.getElementById('installBanner');if(d)d.remove()}
 function showInstallBanner(){try{
- if(isStandaloneApp())return;
+ if(isStandaloneApp()){try{localStorage.setItem('uthira.installedAt',myDateKey())}catch(e){}return}
+ try{if(localStorage.getItem('uthira.installedAt')){var _done=document.getElementById('installBanner');if(_done)_done.remove();return}}catch(e){}
+ try{if(window.__uthiraInstallPopupClosedThisLoad)return;if(localStorage.getItem('uthira.installClickedDate')===myDateKey())return}catch(e){}
  var _q=new URLSearchParams(location.search),_refLanding=!!(_q.get('ref')||_q.get('install'));
  var today=(typeof myDateKey==='function')?myDateKey():new Date().toDateString();
  if(!_refLanding&&!document.getElementById('installBanner')&&localStorage.getItem('uthira.installPopupTopShownDate')===today)return;
